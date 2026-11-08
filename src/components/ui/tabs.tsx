@@ -62,7 +62,7 @@ const TabsList = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "inline-flex h-11 items-center justify-start rounded-lg bg-zinc-900/90 p-1 text-zinc-400 border border-zinc-800/80 gap-1 overflow-x-auto max-w-full",
+      "inline-flex h-11 items-center justify-start rounded-lg bg-zinc-100 p-1 text-zinc-600 border border-zinc-200 dark:bg-zinc-900/90 dark:text-zinc-400 dark:border-zinc-800/80 gap-1 overflow-x-auto max-w-full transition-colors",
       className
     )}
     {...props}
@@ -88,10 +88,10 @@ const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>(
         aria-selected={isActive}
         onClick={() => onValueChange(value)}
         className={cn(
-          "inline-flex items-center justify-center whitespace-nowrap rounded-md px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 disabled:pointer-events-none disabled:opacity-50",
+          "inline-flex items-center justify-center whitespace-nowrap rounded-md px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
           isActive
-            ? "bg-zinc-800 text-zinc-100 shadow-sm border border-zinc-700/60 font-semibold"
-            : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/40",
+            ? "bg-white text-zinc-950 shadow-sm border border-zinc-200 font-semibold dark:bg-zinc-800 dark:text-zinc-100 dark:border-zinc-700/60"
+            : "text-zinc-600 hover:text-zinc-950 hover:bg-zinc-200/60 dark:text-zinc-400 dark:hover:text-zinc-200 dark:hover:bg-zinc-800/40",
           className
         )}
         {...props}
