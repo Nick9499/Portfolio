@@ -5,7 +5,7 @@ import { motion } from "framer-motion"
 import { CASE_STUDIES_PLACEHOLDER } from "@/data/portfolio-data"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
-import { ArrowRight, CheckCircle2 } from "lucide-react"
+import { ChevronRight, CheckCircle2 } from "lucide-react"
 
 export function CaseStudyGrid() {
   return (
@@ -108,7 +108,7 @@ export function CaseStudyGrid() {
                     className="flex w-full items-center justify-between text-xs font-semibold text-zinc-700 group-hover:text-zinc-950 dark:text-zinc-300 dark:group-hover:text-white transition-colors pt-3"
                   >
                     <span>Read Architecture Spec & PoC</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-zinc-500 group-hover:text-zinc-950 dark:text-zinc-400 dark:group-hover:text-white group-hover:translate-x-1 transition-all" />
+                    <ChevronRight className="h-4 w-4 text-zinc-500 group-hover:text-zinc-950 dark:text-zinc-400 dark:group-hover:text-white group-hover:translate-x-1 transition-all" />
                   </Link>
                 </CardFooter>
               </Card>

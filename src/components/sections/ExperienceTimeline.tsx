@@ -3,7 +3,7 @@
 import * as React from "react"
 import { motion } from "framer-motion"
 import { EXPERIENCE_DATA } from "@/data/portfolio-data"
-import { Briefcase, Calendar, ChevronDown, ChevronUp, MapPin } from "lucide-react"
+import { BriefcaseBusiness, Calendar, ChevronDown, ChevronUp, MapPin } from "lucide-react"
 
 export function ExperienceTimeline() {
   const [expandedIndex, setExpandedIndex] = React.useState<number | null>(0)
@@ -45,7 +45,7 @@ export function ExperienceTimeline() {
               >
                 {/* Timeline node */}
                 <span className="absolute -left-3 top-1 flex h-6 w-6 items-center justify-center rounded-full border border-zinc-300 bg-white text-emerald-600 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-emerald-400">
-                  <Briefcase className="h-3 w-3" />
+                  <BriefcaseBusiness className="h-3 w-3" />
                 </span>
 
                 <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm hover:border-zinc-300 dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:shadow-none dark:hover:border-zinc-700 transition-all">

@@ -8,8 +8,8 @@ import { DesignSystemDemo } from "@/components/demos/DesignSystemDemo"
 import { GenAiStreamDemo } from "@/components/demos/GenAiStreamDemo"
 import { HierarchyStateDemo } from "@/components/demos/HierarchyStateDemo"
 import {
-  ArrowLeft,
-  Briefcase,
+  ChevronLeft,
+  BriefcaseBusiness,
   CheckCircle2,
   Clock,
   Workflow,
@@ -43,7 +43,7 @@ export default async function CaseStudyPage({
             href="/#case-studies"
             className="inline-flex items-center gap-2 text-xs font-mono text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <ChevronLeft className="h-4 w-4" />
             <span>Back to Case Studies</span>
           </Link>
         </div>
@@ -54,7 +54,7 @@ export default async function CaseStudyPage({
             <span className="font-semibold text-emerald-600 dark:text-emerald-400">{study.id}</span>
             <span>•</span>
             <span className="flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300">
-              <Briefcase className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
+              <BriefcaseBusiness className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
               {study.role}
             </span>
             <span>•</span>

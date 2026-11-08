@@ -15,7 +15,7 @@ import {
   Mail,
   SunMoon,
   FolderGit2,
-  Briefcase,
+  BriefcaseBusiness,
   Layers,
   ExternalLink,
   Check,
@@ -103,7 +103,7 @@ export function CommandMenu({ open, setOpen }: CommandMenuProps) {
                 <CommandShortcut>#work</CommandShortcut>
               </CommandItem>
               <CommandItem onSelect={() => scrollTo("experience")}>
-                <Briefcase className="mr-2 h-4 w-4 text-zinc-400" />
+                <BriefcaseBusiness className="mr-2 h-4 w-4 text-zinc-400" />
                 <span>Jump to Experience</span>
                 <CommandShortcut>#career</CommandShortcut>
               </CommandItem>

@@ -3,7 +3,7 @@
 import { motion } from "framer-motion"
 import { PROFILE_DATA } from "@/data/portfolio-data"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, FileDown, Mail, ShieldCheck } from "lucide-react"
+import { ChevronRight, FileDown, Mail, ShieldCheck } from "lucide-react"
 import Link from "next/link"
 
 export function Hero() {
@@ -62,7 +62,7 @@ export function Hero() {
             >
               <Link href="#case-studies">
                 <span>Explore Case Studies</span>
-                <ArrowRight className="h-4 w-4" />
+                <ChevronRight className="h-4 w-4" />
               </Link>
             </Button>
 
