@@ -22,6 +22,7 @@ import {
   Code2,
 } from "lucide-react"
 import { useRouter } from "next/navigation"
+import { useTheme } from "@/components/theme/ThemeProvider"
 
 interface CommandMenuProps {
   open: boolean
@@ -30,6 +31,7 @@ interface CommandMenuProps {
 
 export function CommandMenu({ open, setOpen }: CommandMenuProps) {
   const router = useRouter()
+  const { resolvedTheme, toggleTheme: cycleTheme } = useTheme()
   const [copiedEmail, setCopiedEmail] = React.useState(false)
 
   React.useEffect(() => {
@@ -75,12 +77,7 @@ export function CommandMenu({ open, setOpen }: CommandMenuProps) {
 
   const toggleTheme = () => {
     setOpen(false)
-    const isDark = document.documentElement.classList.contains("dark")
-    if (isDark) {
-      document.documentElement.classList.remove("dark")
-    } else {
-      document.documentElement.classList.add("dark")
-    }
+    cycleTheme()
   }
 
   if (!open) return null
@@ -171,7 +168,9 @@ export function CommandMenu({ open, setOpen }: CommandMenuProps) {
               </CommandItem>
               <CommandItem onSelect={toggleTheme}>
                 <SunMoon className="mr-2 h-4 w-4 text-zinc-400" />
-                <span>Toggle Theme Mode</span>
+                <span>
+                  {resolvedTheme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                </span>
                 <CommandShortcut>Theme</CommandShortcut>
               </CommandItem>
             </CommandGroup>

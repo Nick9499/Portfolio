@@ -3,8 +3,7 @@
 import * as React from "react"
 import { motion } from "framer-motion"
 import { EXPERIENCE_DATA } from "@/data/portfolio-data"
-import { Badge } from "@/components/ui/badge"
-import { Briefcase, Calendar, ChevronDown, ChevronUp, MapPin, Sparkles } from "lucide-react"
+import { Briefcase, Calendar, ChevronDown, ChevronUp, MapPin } from "lucide-react"
 
 export function ExperienceTimeline() {
   const [expandedIndex, setExpandedIndex] = React.useState<number | null>(0)
@@ -14,24 +13,24 @@ export function ExperienceTimeline() {
   }
 
   return (
-    <section id="experience" className="py-20 border-t border-zinc-800/80 bg-zinc-950/40">
+    <section id="experience" className="py-20 border-t border-zinc-200 dark:border-zinc-800/80 bg-zinc-100/40 dark:bg-zinc-950/40 transition-colors duration-200">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mb-12">
-          <div className="flex items-center gap-2 font-mono text-xs text-emerald-400 mb-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          <div className="flex items-center gap-2 font-mono text-xs text-emerald-600 dark:text-emerald-400 mb-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             <span>CAREER TRAJECTORY</span>
           </div>
-          <h2 className="text-3xl font-bold tracking-tight text-zinc-100 sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-4xl">
             Engineering Leadership & Experience
           </h2>
-          <p className="mt-2 text-zinc-400 max-w-2xl text-sm sm:text-base">
+          <p className="mt-2 text-zinc-600 dark:text-zinc-400 max-w-2xl text-sm sm:text-base">
             Track record directing engineering squads, driving HLD/LLD architectural initiatives, and shipping across multi-platform release cycles.
           </p>
         </div>
 
         {/* Timeline */}
-        <div className="relative border-l border-zinc-800 ml-4 sm:ml-6 space-y-10">
+        <div className="relative border-l border-zinc-300 dark:border-zinc-800 ml-4 sm:ml-6 space-y-10">
           {EXPERIENCE_DATA.map((exp, index) => {
             const isExpanded = expandedIndex === index
 
@@ -45,29 +44,29 @@ export function ExperienceTimeline() {
                 className="relative pl-6 sm:pl-8"
               >
                 {/* Timeline node */}
-                <span className="absolute -left-3 top-1 flex h-6 w-6 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900 text-emerald-400 shadow-md">
+                <span className="absolute -left-3 top-1 flex h-6 w-6 items-center justify-center rounded-full border border-zinc-300 bg-white text-emerald-600 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-emerald-400">
                   <Briefcase className="h-3 w-3" />
                 </span>
 
-                <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-6 transition-all hover:border-zinc-700">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-zinc-800/60">
+                <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm hover:border-zinc-300 dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:shadow-none dark:hover:border-zinc-700 transition-all">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-zinc-200 dark:border-zinc-800/60">
                     <div>
-                      <h3 className="text-xl font-bold text-zinc-100">
+                      <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
                         {exp.company}
                       </h3>
-                      <p className="text-sm font-medium text-emerald-400 mt-0.5">
+                      <p className="text-sm font-medium text-emerald-600 dark:text-emerald-400 mt-0.5">
                         {exp.role}
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-zinc-400">
+                    <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-zinc-500 dark:text-zinc-400">
                       <span className="inline-flex items-center gap-1">
-                        <Calendar className="h-3.5 w-3.5 text-zinc-500" />
+                        <Calendar className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
                         {exp.period}
                       </span>
-                      <span className="text-zinc-600">•</span>
+                      <span className="text-zinc-400 dark:text-zinc-600">•</span>
                       <span className="inline-flex items-center gap-1">
-                        <MapPin className="h-3.5 w-3.5 text-zinc-500" />
+                        <MapPin className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
                         {exp.location}
                       </span>
                     </div>
@@ -76,8 +75,8 @@ export function ExperienceTimeline() {
                   {/* Highlights list */}
                   <div className="mt-4 space-y-2.5">
                     {exp.highlights.slice(0, isExpanded ? exp.highlights.length : 3).map((item, i) => (
-                      <div key={i} className="flex items-start gap-2.5 text-sm text-zinc-300 leading-relaxed">
-                        <span className="text-emerald-400 font-mono text-xs mt-1">▹</span>
+                      <div key={i} className="flex items-start gap-2.5 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                        <span className="text-emerald-600 dark:text-emerald-400 font-mono text-xs mt-1">▹</span>
                         <span>{item}</span>
                       </div>
                     ))}
@@ -87,7 +86,7 @@ export function ExperienceTimeline() {
                   {exp.highlights.length > 3 && (
                     <button
                       onClick={() => toggleExpand(index)}
-                      className="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-medium text-zinc-400 hover:text-zinc-200 transition-colors focus:outline-none"
+                      className="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200 transition-colors focus:outline-none"
                     >
                       <span>{isExpanded ? "Collapse highlights" : `View all ${exp.highlights.length} achievements`}</span>
                       {isExpanded ? (

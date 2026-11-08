@@ -4,20 +4,20 @@ import { Mail, Phone, MapPin, Terminal } from "lucide-react"
 
 export function Footer() {
   return (
-    <footer className="border-t border-zinc-800/80 bg-zinc-950 text-zinc-400 py-12 px-4 sm:px-6 lg:px-8">
+    <footer className="border-t border-zinc-200 bg-white text-zinc-600 dark:border-zinc-800/80 dark:bg-zinc-950 dark:text-zinc-400 py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
       <div className="mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-zinc-800/60">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-zinc-200 dark:border-zinc-800/60">
           <div className="md:col-span-2 space-y-3">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-sm font-bold text-zinc-100">
+              <span className="font-mono text-sm font-bold text-zinc-900 dark:text-zinc-100">
                 {PROFILE_DATA.name}
               </span>
-              <span className="text-xs text-zinc-500">•</span>
-              <span className="text-xs text-zinc-400 font-mono">
+              <span className="text-xs text-zinc-400 dark:text-zinc-500">•</span>
+              <span className="text-xs text-zinc-500 dark:text-zinc-400 font-mono">
                 {PROFILE_DATA.title}
               </span>
             </div>
-            <p className="text-sm text-zinc-400 max-w-md leading-relaxed">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 max-w-md leading-relaxed">
               Architecting high-performance web systems, scalable Chrome extension ecosystems, and cross-platform Flutter applications.
             </p>
             <div className="flex items-center gap-2 text-xs text-zinc-500 font-mono pt-1">
@@ -27,14 +27,14 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-xs font-semibold text-zinc-200 uppercase tracking-wider font-mono mb-3">
+            <h4 className="text-xs font-semibold text-zinc-900 dark:text-zinc-200 uppercase tracking-wider font-mono mb-3">
               Navigation
             </h4>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
                   href="/#case-studies"
-                  className="hover:text-zinc-100 transition-colors"
+                  className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
                 >
                   Case Studies
                 </Link>
@@ -42,7 +42,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/#experience"
-                  className="hover:text-zinc-100 transition-colors"
+                  className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
                 >
                   Experience Timeline
                 </Link>
@@ -50,7 +50,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/#skills"
-                  className="hover:text-zinc-100 transition-colors"
+                  className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
                 >
                   Technical Matrix
                 </Link>
@@ -60,7 +60,7 @@ export function Footer() {
                   href="/Subhajit_Sarkar_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-zinc-100 transition-colors"
+                  className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
                 >
                   Resume (PDF)
                 </a>
@@ -69,14 +69,14 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-xs font-semibold text-zinc-200 uppercase tracking-wider font-mono mb-3">
+            <h4 className="text-xs font-semibold text-zinc-900 dark:text-zinc-200 uppercase tracking-wider font-mono mb-3">
               Connect
             </h4>
             <ul className="space-y-2 text-sm font-mono text-xs">
               <li>
                 <a
                   href={`mailto:${PROFILE_DATA.email}`}
-                  className="flex items-center gap-2 hover:text-zinc-100 transition-colors"
+                  className="flex items-center gap-2 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
                 >
                   <Mail className="h-3.5 w-3.5 text-zinc-400" />
                   <span className="truncate">{PROFILE_DATA.email}</span>
@@ -85,7 +85,7 @@ export function Footer() {
               <li>
                 <a
                   href={`tel:${PROFILE_DATA.phone}`}
-                  className="flex items-center gap-2 hover:text-zinc-100 transition-colors"
+                  className="flex items-center gap-2 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
                 >
                   <Phone className="h-3.5 w-3.5 text-zinc-400" />
                   <span>{PROFILE_DATA.phone}</span>
