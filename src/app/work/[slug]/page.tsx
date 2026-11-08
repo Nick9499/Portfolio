@@ -77,7 +77,11 @@ export default async function CaseStudyPage({
 
           <div className="flex flex-wrap gap-2 pt-2">
             {study.tags.map((tag) => (
-              <Badge key={tag} variant="secondary" className="bg-zinc-100 border border-zinc-200 text-zinc-800 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300 font-mono text-xs">
+              <Badge
+                key={tag}
+                variant="secondary"
+                className="bg-zinc-100 border border-zinc-200 text-zinc-800 transition-all duration-200 cursor-default select-none hover:bg-black hover:text-white hover:border-black dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-black dark:hover:text-white dark:hover:border-zinc-700 font-mono text-xs"
+              >
                 {tag}
               </Badge>
             ))}

@@ -88,9 +88,9 @@ export function TechArchitecture() {
                   {cat.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-mono text-xs text-zinc-800 hover:border-zinc-300 hover:text-black dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white transition-all"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-mono text-xs text-zinc-800 transition-all duration-200 cursor-default select-none hover:bg-black hover:text-white hover:border-black dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-200 dark:hover:bg-black dark:hover:text-white dark:hover:border-zinc-700 group/chip"
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-zinc-400 dark:bg-zinc-600" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-zinc-400 group-hover/chip:bg-white dark:bg-zinc-600 dark:group-hover/chip:bg-white transition-colors" />
                       <span>{skill}</span>
                     </span>
                   ))}

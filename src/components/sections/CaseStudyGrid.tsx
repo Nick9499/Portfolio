@@ -74,7 +74,7 @@ export function CaseStudyGrid() {
                     {study.tags.slice(0, 4).map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border border-zinc-200 bg-zinc-100 px-2 py-0.5 font-mono text-[11px] text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-300"
+                        className="rounded-md border border-zinc-200 bg-zinc-100 px-2 py-0.5 font-mono text-[11px] text-zinc-700 transition-all duration-200 cursor-default select-none hover:bg-black hover:text-white hover:border-black dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-300 dark:hover:bg-black dark:hover:text-white dark:hover:border-zinc-700"
                       >
                         {tag}
                       </span>
