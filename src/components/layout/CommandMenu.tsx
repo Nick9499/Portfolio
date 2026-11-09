@@ -83,14 +83,14 @@ export function CommandMenu({ open, setOpen }: CommandMenuProps) {
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 sm:pt-28">
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 px-3 sm:pt-28 sm:px-4">
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-black/70 backdrop-blur-sm transition-opacity"
         onClick={() => setOpen(false)}
       />
 
-      <div className="relative z-50 w-full max-w-xl rounded-xl border border-zinc-800 bg-zinc-950 shadow-2xl shadow-black/60 overflow-hidden ring-1 ring-zinc-800">
+      <div className="relative z-50 w-full max-w-xl rounded-xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 shadow-black/20 dark:shadow-black/60 overflow-hidden ring-1 ring-zinc-200 dark:ring-zinc-800">
         <Command>
           <CommandInput placeholder="Type a command or search..." autoFocus />
           <CommandList>

@@ -35,13 +35,13 @@ export default async function CaseStudyPage({
   }
 
   return (
-    <main className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
+    <main className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
       <div className="mx-auto max-w-5xl">
         {/* Back Link */}
-        <div className="mb-8">
+        <div className="mb-6 sm:mb-8">
           <Link
             href="/#case-studies"
-            className="inline-flex items-center gap-2 text-xs font-mono text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors"
           >
             <ChevronLeft className="h-4 w-4" />
             <span>Back to Case Studies</span>
@@ -49,33 +49,33 @@ export default async function CaseStudyPage({
         </div>
 
         {/* Case Study Header */}
-        <div className="border-b border-zinc-200 dark:border-zinc-800 pb-8 space-y-4">
-          <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+        <div className="border-b border-zinc-200 dark:border-zinc-800 pb-6 sm:pb-8 space-y-4">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-xs text-zinc-500 dark:text-zinc-400">
             <span className="font-semibold text-emerald-600 dark:text-emerald-400">{study.id}</span>
             <span>•</span>
-            <span className="flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300">
-              <BriefcaseBusiness className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
-              {study.role}
+            <span className="flex items-center gap-1 text-zinc-700 dark:text-zinc-300">
+              <BriefcaseBusiness className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500 shrink-0" />
+              <span>{study.role}</span>
             </span>
-            <span>•</span>
-            <span className="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400">
-              <Clock className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
-              {study.timeline}
+            <span className="hidden xs:inline">•</span>
+            <span className="hidden xs:flex items-center gap-1 text-zinc-600 dark:text-zinc-400">
+              <Clock className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500 shrink-0" />
+              <span>{study.timeline}</span>
             </span>
-            <Badge variant="outline" className="border-emerald-500/40 text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 text-[11px]">
+            <Badge variant="outline" className="border-emerald-500/40 text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 text-[11px] ml-auto xs:ml-0">
               Architecture Case Study
             </Badge>
           </div>
 
-          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-zinc-900 dark:text-zinc-100 leading-tight">
+          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 leading-tight">
             {study.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-3xl leading-relaxed">
+          <p className="text-sm sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-3xl leading-relaxed">
             {study.subtitle}
           </p>
 
-          <div className="flex flex-wrap gap-2 pt-2">
+          <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
             {study.tags.map((tag) => (
               <Badge
                 key={tag}
@@ -89,11 +89,11 @@ export default async function CaseStudyPage({
         </div>
 
         {/* Case Study Content Tabs */}
-        <Tabs defaultValue="overview" className="mt-8">
-          <TabsList className="bg-zinc-100 border border-zinc-200 text-zinc-700 dark:bg-zinc-900/80 dark:border-zinc-800/80 dark:text-zinc-400 w-full sm:w-auto">
-            <TabsTrigger value="overview">1. Problem & Impact</TabsTrigger>
-            <TabsTrigger value="architecture">2. HLD / LLD Architecture</TabsTrigger>
-            <TabsTrigger value="demo">3. Interactive PoC Sandbox</TabsTrigger>
+        <Tabs defaultValue="overview" className="mt-6 sm:mt-8">
+          <TabsList className="bg-zinc-100 border border-zinc-200 text-zinc-700 dark:bg-zinc-900/80 dark:border-zinc-800/80 dark:text-zinc-400 w-full overflow-x-auto justify-start h-auto p-1 gap-1">
+            <TabsTrigger value="overview" className="shrink-0 text-xs sm:text-sm py-2 px-3">1. Problem & Impact</TabsTrigger>
+            <TabsTrigger value="architecture" className="shrink-0 text-xs sm:text-sm py-2 px-3">2. HLD / LLD Architecture</TabsTrigger>
+            <TabsTrigger value="demo" className="shrink-0 text-xs sm:text-sm py-2 px-3">3. Interactive PoC Sandbox</TabsTrigger>
           </TabsList>
 
           {/* TAB 1: Problem & Impact */}

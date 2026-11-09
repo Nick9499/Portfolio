@@ -41,36 +41,36 @@ export function DesignSystemDemo() {
   return (
     <div className="space-y-6">
       {/* Controls Bar */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-xl border border-zinc-200 bg-zinc-50/90 p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-950/70 dark:shadow-none transition-colors">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 rounded-xl border border-zinc-200 bg-zinc-50/90 p-3.5 sm:p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-950/70 dark:shadow-none transition-colors">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400 uppercase">Architecture:</span>
           <div className="inline-flex rounded-lg border border-zinc-200 bg-zinc-200/60 p-1 dark:border-zinc-800 dark:bg-zinc-900">
             <button
               onClick={() => setActiveSystem("tailwind")}
-              className={`rounded-md px-3 py-1 text-xs font-medium transition-all ${
+              className={`rounded-md px-2.5 sm:px-3 py-1 text-xs font-medium transition-all ${
                 activeSystem === "tailwind"
                   ? "bg-white text-emerald-700 border border-emerald-500/30 shadow-sm dark:bg-emerald-500/20 dark:text-emerald-300"
                   : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-200"
               }`}
             >
-              Tailwind CSS (Target)
+              Tailwind CSS
             </button>
             <button
               onClick={() => setActiveSystem("mui")}
-              className={`rounded-md px-3 py-1 text-xs font-medium transition-all ${
+              className={`rounded-md px-2.5 sm:px-3 py-1 text-xs font-medium transition-all ${
                 activeSystem === "mui"
                   ? "bg-white text-amber-700 border border-amber-500/30 shadow-sm dark:bg-amber-500/20 dark:text-amber-300"
                   : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-200"
               }`}
             >
-              Legacy MUI v4 (Baseline)
+              Legacy MUI v4
             </button>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between sm:justify-end gap-3 pt-1 sm:pt-0">
           <div className="flex items-center gap-1.5">
-            <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400">Token Palette:</span>
+            <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400">Tokens:</span>
             {(["zinc", "emerald", "amber"] as const).map((t) => (
               <button
                 key={t}

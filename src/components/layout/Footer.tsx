@@ -4,10 +4,10 @@ import { Mail, Phone, MapPin, Terminal } from "lucide-react"
 
 export function Footer() {
   return (
-    <footer className="border-t border-zinc-200 bg-white text-zinc-600 dark:border-zinc-800/80 dark:bg-zinc-950 dark:text-zinc-400 py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
+    <footer className="border-t border-zinc-200 bg-white text-zinc-600 dark:border-zinc-800/80 dark:bg-zinc-950 dark:text-zinc-400 py-10 sm:py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
       <div className="mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-zinc-200 dark:border-zinc-800/60">
-          <div className="md:col-span-2 space-y-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-zinc-200 dark:border-zinc-800/60">
+          <div className="sm:col-span-2 space-y-3">
             <div className="flex items-center gap-2">
               <span className="font-mono text-sm font-bold text-zinc-900 dark:text-zinc-100">
                 {PROFILE_DATA.name}
@@ -21,7 +21,7 @@ export function Footer() {
               Architecting high-performance web systems, scalable Chrome extension ecosystems, and cross-platform Flutter applications.
             </p>
             <div className="flex items-center gap-2 text-xs text-zinc-500 font-mono pt-1">
-              <MapPin className="h-3.5 w-3.5 text-zinc-400" />
+              <MapPin className="h-3.5 w-3.5 text-zinc-400 shrink-0" />
               <span>{PROFILE_DATA.location}</span>
             </div>
           </div>
@@ -78,8 +78,8 @@ export function Footer() {
                   href={`mailto:${PROFILE_DATA.email}`}
                   className="flex items-center gap-2 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
                 >
-                  <Mail className="h-3.5 w-3.5 text-zinc-400" />
-                  <span className="truncate">{PROFILE_DATA.email}</span>
+                  <Mail className="h-3.5 w-3.5 text-zinc-400 shrink-0" />
+                  <span className="truncate max-w-[200px] xs:max-w-none">{PROFILE_DATA.email}</span>
                 </a>
               </li>
               <li>
@@ -87,7 +87,7 @@ export function Footer() {
                   href={`tel:${PROFILE_DATA.phone}`}
                   className="flex items-center gap-2 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
                 >
-                  <Phone className="h-3.5 w-3.5 text-zinc-400" />
+                  <Phone className="h-3.5 w-3.5 text-zinc-400 shrink-0" />
                   <span>{PROFILE_DATA.phone}</span>
                 </a>
               </li>
@@ -96,9 +96,9 @@ export function Footer() {
         </div>
 
         {/* Colophon */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
-          <div className="flex items-center gap-2">
-            <Terminal className="h-3.5 w-3.5 text-emerald-500" />
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500 text-center sm:text-left">
+          <div className="flex items-center justify-center sm:justify-start gap-2">
+            <Terminal className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
             <span>
               Built with Next.js (App Router), Tailwind CSS, shadcn/ui & Framer Motion
             </span>

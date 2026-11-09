@@ -68,11 +68,11 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
           {/* Theme Toggle */}
           <ThemeToggle />
 
-          {/* Single clean Resume CTA */}
+          {/* Single clean Resume CTA (desktop & tablet) */}
           <Button
             size="sm"
             asChild
-            className="h-8 px-3 text-xs bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-medium rounded-lg ml-1"
+            className="hidden sm:inline-flex h-8 px-3 text-xs bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-medium rounded-lg ml-1"
           >
             <a
               href="/Subhajit_Sarkar_Resume.pdf"
@@ -88,7 +88,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
           {/* Mobile hamburger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden ml-1 rounded-md p-1.5 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900"
+            className="md:hidden ml-0.5 rounded-md p-1.5 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 focus:outline-none"
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -98,7 +98,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-zinc-200 bg-white/95 dark:border-zinc-800 dark:bg-zinc-950/95 backdrop-blur-md px-4 py-3 space-y-2">
+        <div className="md:hidden border-b border-zinc-200 bg-white/95 dark:border-zinc-800 dark:bg-zinc-950/95 backdrop-blur-md px-4 py-3 space-y-2.5 animate-in slide-in-from-top-2 duration-200">
           <Link
             href="/#case-studies"
             onClick={() => setMobileMenuOpen(false)}
@@ -120,13 +120,30 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
           >
             Architecture
           </Link>
-          <div className="pt-2 border-t border-zinc-200 dark:border-zinc-800">
-            <a
-              href="mailto:sarkarsubhajit9499@gmail.com"
-              className="block py-1 text-xs text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+          <div className="pt-2.5 border-t border-zinc-200 dark:border-zinc-800 flex gap-2">
+            <Button
+              size="sm"
+              asChild
+              className="flex-1 h-8 text-xs bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-medium rounded-lg"
             >
-              Contact: sarkarsubhajit9499@gmail.com
-            </a>
+              <a
+                href="/Subhajit_Sarkar_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1.5"
+              >
+                <FileDown className="h-3.5 w-3.5" />
+                <span>Download Resume</span>
+              </a>
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              asChild
+              className="h-8 text-xs border-zinc-300 bg-white text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+            >
+              <a href="mailto:sarkarsubhajit9499@gmail.com">Contact</a>
+            </Button>
           </div>
         </div>
       )}

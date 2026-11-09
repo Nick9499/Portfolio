@@ -42,7 +42,7 @@ export function CaseStudyGrid() {
         </motion.div>
 
         {/* Grid with staggered card entrances */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {CASE_STUDIES_PLACEHOLDER.map((study, index) => (
             <motion.div
               key={study.id}
@@ -58,7 +58,7 @@ export function CaseStudyGrid() {
                 y: -6,
                 transition: { duration: 0.35, ease: MOTION_EASE },
               }}
-              className="flex"
+              className={`flex ${index === 2 ? "md:col-span-2 lg:col-span-1" : ""}`}
             >
               <Card className="flex flex-col justify-between w-full bg-white/90 border-zinc-200 shadow-sm hover:border-zinc-300 hover:shadow-xl dark:bg-zinc-900/40 dark:border-zinc-800/80 dark:hover:border-zinc-700 transition-all duration-300 dark:hover:shadow-2xl dark:hover:shadow-black/50 group relative overflow-hidden">
                 {/* Subtle top indicator bar */}

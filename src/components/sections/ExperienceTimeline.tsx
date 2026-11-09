@@ -41,7 +41,7 @@ export function ExperienceTimeline() {
         </motion.div>
 
         {/* Timeline */}
-        <div className="relative border-l border-zinc-300 dark:border-zinc-800 ml-4 sm:ml-6 space-y-10">
+        <div className="relative border-l border-zinc-300 dark:border-zinc-800 ml-3 sm:ml-6 space-y-8 sm:space-y-10">
           {EXPERIENCE_DATA.map((exp, index) => {
             const isExpanded = expandedIndex === index
 
@@ -56,7 +56,7 @@ export function ExperienceTimeline() {
                   delay: index * 0.16,
                   ease: MOTION_EASE,
                 }}
-                className="relative pl-6 sm:pl-8"
+                className="relative pl-5 sm:pl-8"
               >
                 {/* Timeline node */}
                 <motion.span
@@ -71,19 +71,19 @@ export function ExperienceTimeline() {
 
                 <motion.div
                   whileHover={{ y: -3, transition: { duration: 0.25, ease: MOTION_EASE } }}
-                  className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm hover:border-zinc-300 hover:shadow-md dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:shadow-none dark:hover:border-zinc-700 transition-all"
+                  className="rounded-xl border border-zinc-200 bg-white p-4 sm:p-6 shadow-sm hover:border-zinc-300 hover:shadow-md dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:shadow-none dark:hover:border-zinc-700 transition-all"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-zinc-200 dark:border-zinc-800/60">
                     <div>
-                      <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
+                      <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-100">
                         {exp.company}
                       </h3>
-                      <p className="text-sm font-medium text-emerald-600 dark:text-emerald-400 mt-0.5">
+                      <p className="text-xs sm:text-sm font-medium text-emerald-600 dark:text-emerald-400 mt-0.5">
                         {exp.role}
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-mono text-zinc-500 dark:text-zinc-400">
                       <span className="inline-flex items-center gap-1">
                         <Calendar className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
                         {exp.period}
@@ -101,9 +101,9 @@ export function ExperienceTimeline() {
                     {exp.highlights.slice(0, 3).map((item, i) => (
                       <div
                         key={i}
-                        className="flex items-start gap-2.5 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed"
+                        className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed"
                       >
-                        <span className="text-emerald-600 dark:text-emerald-400 font-mono text-xs mt-1">
+                        <span className="text-emerald-600 dark:text-emerald-400 font-mono text-xs mt-0.5 sm:mt-1">
                           ▹
                         </span>
                         <span>{item}</span>
@@ -122,9 +122,9 @@ export function ExperienceTimeline() {
                           {exp.highlights.slice(3).map((item, i) => (
                             <div
                               key={i + 3}
-                              className="flex items-start gap-2.5 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed"
+                              className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed"
                             >
-                              <span className="text-emerald-600 dark:text-emerald-400 font-mono text-xs mt-1">
+                              <span className="text-emerald-600 dark:text-emerald-400 font-mono text-xs mt-0.5 sm:mt-1">
                                 ▹
                               </span>
                               <span>{item}</span>

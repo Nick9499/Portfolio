@@ -126,20 +126,20 @@ export function HierarchyStateDemo() {
     return (
       <div key={id} className="space-y-1">
         <div
-          style={{ paddingLeft: `${node.level * 20 + 8}px` }}
-          className={`flex items-center justify-between rounded-lg py-2 pr-3 transition-colors ${
+          style={{ paddingLeft: `${node.level * 12 + 4}px` }}
+          className={`flex items-center justify-between rounded-lg py-2 pr-2 sm:pr-3 transition-colors ${
             isSelected
               ? "bg-zinc-100 dark:bg-zinc-800/80"
               : "hover:bg-zinc-100/80 dark:hover:bg-zinc-900/60"
           } ${isLastMutated ? "ring-1 ring-emerald-500/50" : ""}`}
         >
-          <div className="flex items-center gap-2 overflow-hidden">
+          <div className="flex items-center gap-1.5 sm:gap-2 overflow-hidden min-w-0">
             {/* Expand / Collapse Icon */}
             {hasChildren ? (
               <button
                 type="button"
                 onClick={() => toggleExpand(id)}
-                className="text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-200 p-0.5"
+                className="text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-200 p-0.5 shrink-0"
               >
                 {isExpanded ? (
                   <ChevronDown className="h-3.5 w-3.5" />
@@ -148,14 +148,14 @@ export function HierarchyStateDemo() {
                 )}
               </button>
             ) : (
-              <span className="w-4" />
+              <span className="w-3.5 sm:w-4 shrink-0" />
             )}
 
             {/* Checkbox */}
             <button
               type="button"
               onClick={() => toggleSelect(id)}
-              className="text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-200"
+              className="text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-200 shrink-0"
             >
               {isSelected ? (
                 <CheckSquare className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
@@ -167,7 +167,7 @@ export function HierarchyStateDemo() {
             {/* Title */}
             <span
               onClick={() => toggleStatus(id)}
-              className={`text-xs cursor-pointer select-none truncate ${
+              className={`text-xs cursor-pointer select-none truncate max-w-[130px] xs:max-w-[200px] sm:max-w-none ${
                 node.status === "done" ? "line-through text-zinc-400 dark:text-zinc-500" : "text-zinc-800 dark:text-zinc-200"
               }`}
             >
@@ -175,13 +175,13 @@ export function HierarchyStateDemo() {
             </span>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="text-[10px] font-mono text-zinc-500 hidden sm:inline">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 ml-1">
+            <span className="text-[10px] font-mono text-zinc-500 hidden md:inline">
               {node.assignee}
             </span>
             <button
               onClick={() => toggleStatus(id)}
-              className={`rounded px-1.5 py-0.5 text-[10px] font-mono uppercase font-semibold transition-all cursor-pointer ${
+              className={`rounded px-1.5 py-0.5 text-[9px] sm:text-[10px] font-mono uppercase font-semibold transition-all cursor-pointer ${
                 node.status === "done"
                   ? "bg-emerald-50 text-emerald-700 border border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/30"
                   : node.status === "in_progress"

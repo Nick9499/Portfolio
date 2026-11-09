@@ -46,7 +46,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 26 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.1, ease: MOTION_EASE }}
-              className="text-4xl font-extrabold tracking-tight text-zinc-900 sm:text-5xl md:text-6xl dark:text-zinc-100 leading-[1.12]"
+              className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 leading-[1.15] break-words"
             >
               Architecting resilient frontend systems & leading high-impact teams.
             </motion.h1>
@@ -54,7 +54,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.22, ease: MOTION_EASE }}
-              className="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl"
+              className="text-base sm:text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl"
             >
               I&apos;m <span className="text-zinc-900 dark:text-zinc-100 font-semibold">{PROFILE_DATA.name}</span>, an Engineering Lead & Senior Frontend Engineer scaling web applications, Flutter mobile apps, and Chrome extension ecosystems across 4 platforms.
             </motion.p>
@@ -65,9 +65,9 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.34, ease: MOTION_EASE }}
-            className="flex items-center gap-2 rounded-lg border border-zinc-200/80 bg-zinc-100/70 px-3.5 py-2 text-xs text-zinc-700 dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:text-zinc-400"
+            className="flex items-start sm:items-center gap-2 rounded-lg border border-zinc-200/80 bg-zinc-100/70 p-3 sm:px-3.5 sm:py-2 text-xs text-zinc-700 dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:text-zinc-400 leading-relaxed"
           >
-            <ShieldCheck className="h-4 w-4 text-amber-500 dark:text-amber-400 shrink-0" />
+            <ShieldCheck className="h-4 w-4 text-amber-500 dark:text-amber-400 shrink-0 mt-0.5 sm:mt-0" />
             <span>
               Work protected under enterprise NDA. Explored below through structured <strong>HLD/LLD architecture case studies</strong> and isolated interactive sandboxes.
             </span>
@@ -78,11 +78,11 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.44, ease: MOTION_EASE }}
-            className="flex flex-wrap items-center gap-3 pt-2"
+            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 w-full sm:w-auto"
           >
             <Button
               size="lg"
-              className="bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-semibold gap-2 shadow-lg shadow-zinc-900/10 dark:shadow-zinc-900/40 transition-transform active:scale-95"
+              className="w-full sm:w-auto justify-center bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-semibold gap-2 shadow-lg shadow-zinc-900/10 dark:shadow-zinc-900/40 transition-transform active:scale-95"
               asChild
             >
               <Link href="#case-studies">
@@ -94,7 +94,7 @@ export function Hero() {
             <Button
               variant="outline"
               size="lg"
-              className="border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-white gap-2 transition-transform active:scale-95"
+              className="w-full sm:w-auto justify-center border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-white gap-2 transition-transform active:scale-95"
               asChild
             >
               <a
@@ -110,7 +110,7 @@ export function Hero() {
             <Button
               variant="ghost"
               size="lg"
-              className="text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100 gap-2"
+              className="w-full sm:w-auto justify-center text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100 gap-2"
               asChild
             >
               <a href={`mailto:${PROFILE_DATA.email}`}>

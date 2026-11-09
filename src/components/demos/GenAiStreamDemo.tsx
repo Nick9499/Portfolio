@@ -66,13 +66,13 @@ export function GenAiStreamDemo() {
   return (
     <div className="space-y-6">
       {/* Controls & Cache Status Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-xl border border-zinc-200 bg-zinc-50/90 p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-950/70 dark:shadow-none transition-colors">
-        <div className="flex items-center gap-3">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 rounded-xl border border-zinc-200 bg-zinc-50/90 p-3.5 sm:p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-950/70 dark:shadow-none transition-colors">
+        <div className="flex items-start sm:items-center gap-3">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20 mt-0.5 sm:mt-0">
             <Bot className="h-4 w-4" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-200">
                 AI Document Stream Orchestrator
               </span>
@@ -89,18 +89,18 @@ export function GenAiStreamDemo() {
                 TanStack Query: {cacheStatus}
               </Badge>
             </div>
-            <span className="text-[11px] text-zinc-600 dark:text-zinc-400">
+            <span className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-tight">
               Simulating Server-Sent Events (SSE) token pipeline with optimistic state caching
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 w-full sm:w-auto">
           <Button
             size="sm"
             onClick={startStream}
             disabled={isStreaming}
-            className="bg-cyan-600 text-white hover:bg-cyan-500 dark:bg-cyan-500 dark:text-zinc-950 dark:hover:bg-cyan-400 font-semibold text-xs h-8 gap-1.5 shadow-sm"
+            className="flex-1 sm:flex-initial justify-center bg-cyan-600 text-white hover:bg-cyan-500 dark:bg-cyan-500 dark:text-zinc-950 dark:hover:bg-cyan-400 font-semibold text-xs h-8 gap-1.5 shadow-sm"
           >
             <Play className="h-3.5 w-3.5" />
             <span>{isStreaming ? "Streaming..." : "Simulate Stream"}</span>
@@ -110,14 +110,14 @@ export function GenAiStreamDemo() {
             size="sm"
             variant="outline"
             onClick={resetStream}
-            className="border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 text-xs h-8"
+            className="border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 text-xs h-8 shrink-0"
           >
             <RotateCcw className="h-3 w-3" />
           </Button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
         {/* Streaming Terminal Window */}
         <div className="rounded-xl border border-zinc-200 bg-white p-4 font-mono text-xs flex flex-col justify-between h-[280px] shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:shadow-none transition-colors">
           <div>
