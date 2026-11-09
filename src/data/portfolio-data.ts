@@ -143,11 +143,12 @@ export const EXPERIENCE_DATA = [
     role: "Engineering Lead / Senior Frontend & Mobile Engineer",
     period: "Aug 2021 – Present",
     highlights: [
-      "Lead a cross-functional team of 7 frontend and mobile developers; author PRDs, define HLD/LLD specifications, and enforce code quality via rigorous code reviews.",
-      "Spearheaded the architectural migration of the core web platform and 3 Chrome extensions from Material-UI (v4) to an in-house Tailwind CSS system.",
-      "Architected the frontend for Taghash AI, delivering interactive workflows for document analysis, automatic file summarization, and dynamic data visualizations.",
-      "Engineered client-side state architecture combining TanStack Query for server-state caching with Redux for global application state.",
-      "Maintained and shipped production releases for the cross-platform Flutter mobile app and Chrome extensions across Chrome Web Store, Google Play, and iOS App Store.",
+      "Engineering Leadership & Delivery: Lead a team of 7 frontend and mobile developers; drive sprint planning, write PRDs, define High-Level (HLD) and Low-Level Designs (LLD), and enforce high engineering standards via code reviews.",
+      "UI Modernization & Design System: Spearheaded the architectural migration of the core web platform and 3 Chrome extensions from Material-UI (v4) to an in-house Tailwind CSS component system, establishing a unified design language and reducing third-party dependency overhead across 4 apps.",
+      "GenAI Interface Development: Architected the front-end for Taghash AI, implementing interactive workflows for document analysis, automatic file generation/summarization, and dynamic rendering of data visualizations, charts, and dashboards.",
+      "Data Fetching & State Architecture: Engineered reliable, performant client-side architecture using TanStack Query for asynchronous server-state caching/synchronization and Redux for global application state.",
+      "Core Product Systems: Designed and built an enterprise Task Management System with complex hierarchical data (statuses, progress indicators, subtasks, file attachments) and a versatile List & Bookmarking System for batch-organizing entities.",
+      "Mobile & Extension Releases: Maintained and expanded the company’s cross-platform Flutter mobile app for over a year; continuously handled production release cycles for 100+ active enterprise users across the Chrome Web Store, Google Play Store, and iOS App Store.",
     ],
   },
   {
@@ -156,9 +157,9 @@ export const EXPERIENCE_DATA = [
     role: "Lead Software Consultant (Web & Mobile)",
     period: "Aug 2025 – Aug 2026",
     highlights: [
-      "Directed an agile team of 5 engineers from initial discovery through production delivery for a full-scale e-commerce and CRM platform.",
-      "Built high-converting checkout funnels, reporting dashboards, and integrated telephony workflows.",
-      "Designed and deployed a companion cross-platform Flutter mobile application for real-time sales metrics and lead pipeline management.",
+      "Team Direction & Delivery: Directed an agile team of 5 engineers from initial discovery through production delivery for a full-scale e-commerce and CRM platform.",
+      "CRM & Telephony Platform: Built high-converting checkout funnels, comprehensive reporting dashboards, and integrated telephony workflows inspired by platforms like Checkout Champ.",
+      "Companion Mobile Application: Designed and deployed a cross-platform Flutter application for the CRM, enabling remote access to live sales metrics, customer communications, and lead pipelines.",
     ],
   },
 ];
