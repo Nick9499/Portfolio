@@ -5,6 +5,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Command, FileDown, Menu, X } from "lucide-react"
 import { ThemeToggle } from "@/components/theme/ThemeToggle"
+import { BrandLogo } from "@/components/brand/BrandLogo"
 
 interface NavbarProps {
   onOpenCommand: () => void
@@ -21,9 +22,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
           href="/"
           className="group flex items-center gap-2.5 font-medium text-sm text-zinc-900 dark:text-zinc-100 transition-opacity hover:opacity-85"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-md border border-zinc-300 bg-zinc-100 font-mono text-xs font-bold text-zinc-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200">
-            SS
-          </span>
+          <BrandLogo size={28} />
           <span className="font-semibold tracking-tight text-sm">
             Subhajit Sarkar
           </span>

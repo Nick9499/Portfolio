@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { PROFILE_DATA } from "@/data/portfolio-data"
 import { Mail, Phone, MapPin, Terminal } from "lucide-react"
+import { BrandLogo } from "@/components/brand/BrandLogo"
 
 export function Footer() {
   return (
@@ -8,7 +9,8 @@ export function Footer() {
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-zinc-200 dark:border-zinc-800/60">
           <div className="sm:col-span-2 space-y-3">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
+              <BrandLogo size={22} />
               <span className="font-mono text-sm font-bold text-zinc-900 dark:text-zinc-100">
                 {PROFILE_DATA.name}
               </span>

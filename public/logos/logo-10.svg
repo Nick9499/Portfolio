@@ -1,0 +1,6 @@
+<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="50" cy="50" r="48" fill="#09090b" stroke="#27272a" stroke-width="4"/>
+  <path d="M50 20C33.43 20 20 33.43 20 50C20 57.24 22.56 63.88 26.85 69.11C28.46 64.21 32.55 60.52 37.64 59.81C43.83 58.95 48.5 53.64 48.5 47.2C48.5 40.35 43.15 35 36.3 35H30" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M50 80C66.57 80 80 66.57 80 50C80 42.76 77.44 36.12 73.15 30.89C71.54 35.79 67.45 39.48 62.36 40.19C56.17 41.05 51.5 46.36 51.5 52.8C51.5 59.65 56.85 65 63.7 65H70" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="50" cy="50" r="4.5" fill="#10b981"/>
+</svg>

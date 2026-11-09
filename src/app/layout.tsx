@@ -25,6 +25,10 @@ export const metadata: Metadata = {
       "5+ years scaling web platforms, Chrome extensions, and Flutter mobile apps. Explore interactive architecture case studies.",
     type: "website",
   },
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: "/icon.svg",
+  },
 }
 
 export default function RootLayout({
