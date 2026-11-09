@@ -4,6 +4,8 @@ import { motion } from "framer-motion"
 import { SKILLS_MATRIX } from "@/data/portfolio-data"
 import { AppWindow, Cpu, Smartphone, Users } from "lucide-react"
 
+const MOTION_EASE = [0.16, 1, 0.3, 1] as const
+
 export function TechArchitecture() {
   const categories = [
     {
@@ -41,10 +43,19 @@ export function TechArchitecture() {
   ]
 
   return (
-    <section id="skills" className="py-20 border-t border-zinc-200 dark:border-zinc-800/80 transition-colors duration-200">
+    <section
+      id="skills"
+      className="py-24 border-t border-zinc-200 dark:border-zinc-800/80 transition-colors duration-200"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="mb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.8, ease: MOTION_EASE }}
+          className="mb-14"
+        >
           <div className="flex items-center gap-2 font-mono text-xs text-emerald-600 dark:text-emerald-400 mb-2">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             <span>TECHNICAL SPECIFICATION</span>
@@ -52,10 +63,10 @@ export function TechArchitecture() {
           <h2 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-4xl">
             Skills & System Capabilities
           </h2>
-          <p className="mt-2 text-zinc-600 dark:text-zinc-400 max-w-2xl text-sm sm:text-base">
+          <p className="mt-2 text-zinc-600 dark:text-zinc-400 max-w-2xl text-sm sm:text-base leading-relaxed">
             Categorized competence matrix spanning distributed frontend infrastructure, multi-store mobile shipping, and engineering management.
           </p>
-        </div>
+        </motion.div>
 
         {/* Matrix Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -64,11 +75,19 @@ export function TechArchitecture() {
             return (
               <motion.div
                 key={cat.key}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.25, delay: index * 0.08 }}
-                className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm hover:border-zinc-300 dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:shadow-none dark:hover:border-zinc-700 transition-all duration-200"
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{
+                  duration: 0.85,
+                  delay: index * 0.12,
+                  ease: MOTION_EASE,
+                }}
+                whileHover={{
+                  y: -4,
+                  transition: { duration: 0.3, ease: MOTION_EASE },
+                }}
+                className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm hover:border-zinc-300 hover:shadow-md dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:shadow-none dark:hover:border-zinc-700 transition-all duration-200"
               >
                 <div className="flex items-start gap-3 mb-4">
                   <div className={`p-2.5 rounded-lg border ${cat.accentColor}`}>
