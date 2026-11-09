@@ -7,16 +7,17 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-zinc-100 text-zinc-950 hover:bg-zinc-200 shadow-sm",
+        default:
+          "bg-zinc-900 text-white hover:bg-zinc-800 shadow-sm dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200",
         outline:
-          "border border-zinc-800 bg-zinc-900/60 text-zinc-200 hover:bg-zinc-800 hover:text-white",
+          "border border-zinc-200 bg-white text-zinc-900 shadow-xs hover:bg-zinc-50 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-white dark:hover:border-zinc-700",
         secondary:
-          "bg-zinc-800 text-zinc-100 hover:bg-zinc-700",
+          "bg-zinc-100 text-zinc-900 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700",
         ghost:
-          "text-zinc-400 hover:bg-zinc-800/80 hover:text-zinc-100",
+          "text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-100",
         destructive:
-          "bg-red-900/40 text-red-300 border border-red-800/50 hover:bg-red-900/60",
-        link: "text-zinc-300 underline-offset-4 hover:underline",
+          "bg-red-600 text-white hover:bg-red-700 dark:bg-red-900/50 dark:text-red-300 dark:border dark:border-red-800/50 dark:hover:bg-red-900/70",
+        link: "text-zinc-900 underline-offset-4 hover:underline dark:text-zinc-300",
       },
       size: {
         default: "h-9 px-4 py-2",

@@ -83,11 +83,7 @@ export function TechArchitecture() {
                   delay: index * 0.12,
                   ease: MOTION_EASE,
                 }}
-                whileHover={{
-                  y: -4,
-                  transition: { duration: 0.3, ease: MOTION_EASE },
-                }}
-                className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm hover:border-zinc-300 hover:shadow-md dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:shadow-none dark:hover:border-zinc-700 transition-all duration-200"
+                className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm hover:border-zinc-300 dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:shadow-none dark:hover:border-zinc-700 transition-colors duration-200"
               >
                 <div className="flex items-start gap-3 mb-4">
                   <div className={`p-2.5 rounded-lg border ${cat.accentColor}`}>

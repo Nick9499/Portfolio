@@ -69,10 +69,7 @@ export function ExperienceTimeline() {
                   <BriefcaseBusiness className="h-3 w-3" />
                 </motion.span>
 
-                <motion.div
-                  whileHover={{ y: -3, transition: { duration: 0.25, ease: MOTION_EASE } }}
-                  className="rounded-xl border border-zinc-200 bg-white p-4 sm:p-6 shadow-sm hover:border-zinc-300 hover:shadow-md dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:shadow-none dark:hover:border-zinc-700 transition-all"
-                >
+                <div className="rounded-xl border border-zinc-200 bg-white p-4 sm:p-6 shadow-sm hover:border-zinc-300 dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:shadow-none dark:hover:border-zinc-700 transition-colors duration-200">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-zinc-200 dark:border-zinc-800/60">
                     <div>
                       <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-100">
@@ -153,7 +150,7 @@ export function ExperienceTimeline() {
                       )}
                     </button>
                   )}
-                </motion.div>
+                </div>
               </motion.div>
             )
           })}

@@ -140,7 +140,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
               variant="outline"
               size="sm"
               asChild
-              className="h-8 text-xs border-zinc-300 bg-white text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+              className="h-8 text-xs border-zinc-200 bg-white text-zinc-900 shadow-xs hover:bg-zinc-50 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
             >
               <a href="mailto:sarkarsubhajit9499@gmail.com">Contact</a>
             </Button>

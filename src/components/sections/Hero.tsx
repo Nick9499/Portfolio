@@ -82,7 +82,7 @@ export function Hero() {
           >
             <Button
               size="lg"
-              className="w-full sm:w-auto justify-center bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-semibold gap-2 shadow-lg shadow-zinc-900/10 dark:shadow-zinc-900/40 transition-transform active:scale-95"
+              className="w-full sm:w-auto justify-center bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-semibold gap-2 shadow-sm hover:shadow transition-transform active:scale-95"
               asChild
             >
               <Link href="#case-studies">
@@ -94,7 +94,7 @@ export function Hero() {
             <Button
               variant="outline"
               size="lg"
-              className="w-full sm:w-auto justify-center border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-white gap-2 transition-transform active:scale-95"
+              className="w-full sm:w-auto justify-center font-medium gap-2 border-zinc-200 bg-white text-zinc-900 shadow-xs hover:bg-zinc-50 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-white dark:hover:border-zinc-700 transition-all active:scale-95 group"
               asChild
             >
               <a
@@ -102,19 +102,19 @@ export function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <FileDown className="h-4 w-4" />
+                <FileDown className="h-4 w-4 text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors" />
                 <span>Download Resume</span>
               </a>
             </Button>
 
             <Button
-              variant="ghost"
+              variant="outline"
               size="lg"
-              className="w-full sm:w-auto justify-center text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100 gap-2"
+              className="w-full sm:w-auto justify-center font-medium gap-2 border-zinc-200 bg-white text-zinc-900 shadow-xs hover:bg-zinc-50 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-white dark:hover:border-zinc-700 transition-all active:scale-95 group"
               asChild
             >
               <a href={`mailto:${PROFILE_DATA.email}`}>
-                <Mail className="h-4 w-4" />
+                <Mail className="h-4 w-4 text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors" />
                 <span>Contact Direct</span>
               </a>
             </Button>
