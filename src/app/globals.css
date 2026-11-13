@@ -128,3 +128,114 @@
     @apply font-sans;
   }
 }
+
+/* React Flow Controls & Navigation High-Contrast Theming */
+.react-flow__controls {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12) !important;
+  border: 1px solid #d4d4d8 !important;
+  background-color: #ffffff !important;
+}
+
+.react-flow__controls-button {
+  background-color: #ffffff !important;
+  border: none !important;
+  border-bottom: 1px solid #e4e4e7 !important;
+  color: #18181b !important;
+  fill: #18181b !important;
+  width: 26px !important;
+  height: 26px !important;
+  padding: 6px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: background-color 0.15s ease !important;
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom: none !important;
+}
+
+.react-flow__controls-button:hover {
+  background-color: #f4f4f5 !important;
+}
+
+.react-flow__controls-button svg {
+  fill: #18181b !important;
+  stroke: #18181b !important;
+  color: #18181b !important;
+  width: 13px !important;
+  height: 13px !important;
+  max-width: 13px !important;
+  max-height: 13px !important;
+}
+
+.dark .react-flow__controls {
+  border: 1px solid #3f3f46 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6) !important;
+  background-color: #18181b !important;
+}
+
+.dark .react-flow__controls-button {
+  background-color: #18181b !important;
+  border-bottom: 1px solid #27272a !important;
+  color: #f4f4f5 !important;
+  fill: #f4f4f5 !important;
+}
+
+.dark .react-flow__controls-button:hover {
+  background-color: #27272a !important;
+}
+
+.dark .react-flow__controls-button svg {
+  fill: #f4f4f5 !important;
+  stroke: #f4f4f5 !important;
+  color: #f4f4f5 !important;
+}
+
+/* Hover-only Scrollbar Utility: Hidden by default and on active, reveals thumb on hover */
+.hover-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hover-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.hover-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.hover-scrollbar::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+
+.hover-scrollbar:hover {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(156, 163, 175, 0.4) transparent;
+}
+
+.hover-scrollbar:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.45);
+}
+
+.hover-scrollbar:hover::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(156, 163, 175, 0.7);
+}
+
+.dark .hover-scrollbar:hover {
+  scrollbar-color: rgba(113, 113, 122, 0.4) transparent;
+}
+
+.dark .hover-scrollbar:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(113, 113, 122, 0.45);
+}
+
+.dark .hover-scrollbar:hover::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(113, 113, 122, 0.7);
+}

@@ -1,3 +1,4 @@
+import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import Link from "next/link"
 import { CASE_STUDIES_PLACEHOLDER } from "@/data/portfolio-data"
@@ -7,6 +8,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { DesignSystemDemo } from "@/components/demos/DesignSystemDemo"
 import { GenAiStreamDemo } from "@/components/demos/GenAiStreamDemo"
 import { HierarchyStateDemo } from "@/components/demos/HierarchyStateDemo"
+import { ArchitectureFlow } from "@/components/case-studies/architecture-flow"
+import { FirewallSimulator } from "@/components/case-studies/firewall-simulator"
+import { DesignSystemFlow } from "@/components/case-studies/design-system-flow"
+import { TipTapPlayground } from "@/components/case-studies/tiptap-playground"
 import {
   ChevronLeft,
   BriefcaseBusiness,
@@ -22,18 +27,34 @@ export async function generateStaticParams() {
   }))
 }
 
-export default async function CaseStudyPage({
+function CaseStudySkeleton() {
+  return (
+    <div className="space-y-6 animate-pulse">
+      <div className="border-b border-zinc-200 dark:border-zinc-800 pb-6 sm:pb-8 space-y-4">
+        <div className="flex items-center gap-3">
+          <div className="h-4 w-16 bg-zinc-200 dark:bg-zinc-800 rounded" />
+          <div className="h-4 w-28 bg-zinc-200 dark:bg-zinc-800 rounded" />
+          <div className="h-4 w-20 bg-zinc-200 dark:bg-zinc-800 rounded" />
+        </div>
+        <div className="h-9 w-3/4 bg-zinc-200 dark:bg-zinc-800 rounded-lg" />
+        <div className="h-5 w-full max-w-2xl bg-zinc-200 dark:bg-zinc-800 rounded" />
+        <div className="flex gap-2 pt-1">
+          <div className="h-6 w-20 bg-zinc-200 dark:bg-zinc-800 rounded-md" />
+          <div className="h-6 w-24 bg-zinc-200 dark:bg-zinc-800 rounded-md" />
+          <div className="h-6 w-16 bg-zinc-200 dark:bg-zinc-800 rounded-md" />
+        </div>
+      </div>
+      <div className="h-10 w-full bg-zinc-200 dark:bg-zinc-800 rounded-lg" />
+      <div className="h-64 w-full bg-zinc-200 dark:bg-zinc-800 rounded-xl" />
+    </div>
+  )
+}
+
+export default function CaseStudyPage({
   params,
 }: {
   params: Promise<{ slug: string }>
 }) {
-  const { slug } = await params
-  const study = CASE_STUDIES_PLACEHOLDER.find((item) => item.slug === slug)
-
-  if (!study) {
-    notFound()
-  }
-
   return (
     <main className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
       <div className="mx-auto max-w-5xl">
@@ -48,7 +69,29 @@ export default async function CaseStudyPage({
           </Link>
         </div>
 
-        {/* Case Study Header */}
+        <Suspense fallback={<CaseStudySkeleton />}>
+          <CaseStudyContent params={params} />
+        </Suspense>
+      </div>
+    </main>
+  )
+}
+
+async function CaseStudyContent({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}) {
+  const { slug } = await params
+  const study = CASE_STUDIES_PLACEHOLDER.find((item) => item.slug === slug)
+
+  if (!study) {
+    notFound()
+  }
+
+  return (
+    <>
+      {/* Case Study Header */}
         <div className="border-b border-zinc-200 dark:border-zinc-800 pb-6 sm:pb-8 space-y-4">
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-xs text-zinc-500 dark:text-zinc-400">
             <span className="font-semibold text-emerald-600 dark:text-emerald-400">{study.id}</span>
@@ -178,24 +221,110 @@ export default async function CaseStudyPage({
 
                   {/* Architecture Diagram Representation */}
                   {slug === "multi-app-design-system-migration" && (
-                    <div className="space-y-4 font-mono text-xs">
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                        <div className="p-3.5 rounded-lg border border-amber-500/30 bg-amber-500/10 text-zinc-800 dark:text-zinc-300">
-                          <div className="text-amber-600 dark:text-amber-400 font-bold mb-1">1. Token Core</div>
-                          <div>Shared CSS Custom Properties + Tailwind preset monorepo module</div>
+                    <div className="space-y-6">
+                      <DesignSystemFlow />
+
+                      {/* Multi-Sprint Coexistence Strategy Table */}
+                      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 shadow-xs space-y-3 font-sans">
+                        <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
+                          <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-800 dark:text-zinc-200">
+                            Multi-Sprint Coexistence Strategy (Material-UI v4 to Tailwind)
+                          </h4>
+                          <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 font-bold">
+                            Zero-Downtime Rollout
+                          </span>
                         </div>
-                        <div className="p-3.5 rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-zinc-800 dark:text-zinc-300">
-                          <div className="text-cyan-600 dark:text-cyan-400 font-bold mb-1">2. Headless Primitives</div>
-                          <div>Radix UI unstyled primitives + twMerge utility variant layer</div>
-                        </div>
-                        <div className="p-3.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-zinc-800 dark:text-zinc-300">
-                          <div className="text-emerald-600 dark:text-emerald-400 font-bold mb-1">3. Shadow DOM Bridge</div>
-                          <div>Isolated CSS injection inside 3 Chrome extension content scripts</div>
+
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-left text-xs">
+                            <thead>
+                              <tr className="border-b border-zinc-200 dark:border-zinc-800 text-[11px] font-mono text-zinc-500 uppercase">
+                                <th className="pb-2 font-semibold">Sprint</th>
+                                <th className="pb-2 font-semibold">Scope</th>
+                                <th className="pb-2 font-semibold">Isolation Strategy</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/60 font-mono text-[11px]">
+                              <tr>
+                                <td className="py-2.5 font-bold text-sky-600 dark:text-sky-400">Sprint 1</td>
+                                <td className="py-2.5 text-zinc-700 dark:text-zinc-300">Design token contract + Base Primitives (Button, Input, Dialog, Checkbox)</td>
+                                <td className="py-2.5 text-zinc-500">Published to in-house private registry. Tailwind Preflight wrapped in scoped root class.</td>
+                              </tr>
+                              <tr>
+                                <td className="py-2.5 font-bold text-amber-600 dark:text-amber-400">Sprint 2</td>
+                                <td className="py-2.5 text-zinc-700 dark:text-zinc-300">Secondary pages (Settings, User Profiles, Auth views)</td>
+                                <td className="py-2.5 text-zinc-500">Coexisted with MUI JSS via StylesProvider injectFirst to prevent CSS collisions.</td>
+                              </tr>
+                              <tr>
+                                <td className="py-2.5 font-bold text-purple-600 dark:text-purple-400">Sprint 3</td>
+                                <td className="py-2.5 text-zinc-700 dark:text-zinc-300">High-density core screens (Data tables, Task views, Rich Text inputs)</td>
+                                <td className="py-2.5 text-zinc-500">Migrated tables and inputs to in-house components; replaced Quill with TipTap.</td>
+                              </tr>
+                              <tr>
+                                <td className="py-2.5 font-bold text-emerald-600 dark:text-emerald-400">Sprint 4</td>
+                                <td className="py-2.5 text-zinc-700 dark:text-zinc-300">Complete MUI eradication & Engine Upgrade</td>
+                                <td className="py-2.5 text-zinc-500">Removed @material-ui/core and JSS dependencies. Upgraded project to React 19.</td>
+                              </tr>
+                            </tbody>
+                          </table>
                         </div>
                       </div>
 
-                      <div className="p-4 rounded-lg bg-zinc-100 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs leading-relaxed font-sans">
-                        <strong>Strangler Fig Pattern:</strong> Material-UI v4 components were wrapped in Tailwind-themed adapter facades. During the 2-quarter migration, feature teams consumed the new Tailwind API while legacy screens migrated page-by-page with 0% bundle overlap.
+                      {/* Quantifiable Engineering Wins & Benchmarks */}
+                      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 shadow-xs space-y-3 font-sans">
+                        <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
+                          <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-800 dark:text-zinc-200">
+                            Quantifiable Engineering Wins & Benchmarks
+                          </h4>
+                          <span className="text-[10px] font-mono text-zinc-500">
+                            Verified Production Telemetry
+                          </span>
+                        </div>
+
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-left text-xs">
+                            <thead>
+                              <tr className="border-b border-zinc-200 dark:border-zinc-800 text-[11px] font-mono text-zinc-500 uppercase">
+                                <th className="pb-2 font-semibold">Metric</th>
+                                <th className="pb-2 font-semibold">Before (MUI v4 + Quill)</th>
+                                <th className="pb-2 font-semibold">After (Tailwind + TipTap + React 19)</th>
+                                <th className="pb-2 font-semibold">Improvement</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/60 font-mono text-[11px]">
+                              <tr>
+                                <td className="py-2.5 font-bold text-zinc-800 dark:text-zinc-200">Vendor JS Bundle (Gzip)</td>
+                                <td className="py-2.5 text-red-500">~310 KB</td>
+                                <td className="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">~127 KB</td>
+                                <td className="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">-58.9% Reduction</td>
+                              </tr>
+                              <tr>
+                                <td className="py-2.5 font-bold text-zinc-800 dark:text-zinc-200">Runtime CSS Injection</td>
+                                <td className="py-2.5 text-red-500">45ms / page mount (JSS)</td>
+                                <td className="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">0ms (Static Utilities)</td>
+                                <td className="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">100% Eliminated</td>
+                              </tr>
+                              <tr>
+                                <td className="py-2.5 font-bold text-zinc-800 dark:text-zinc-200">Keystroke Latency (RTE)</td>
+                                <td className="py-2.5 text-red-500">38ms average</td>
+                                <td className="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">&lt;8ms average</td>
+                                <td className="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">4.7x Faster Input</td>
+                              </tr>
+                              <tr>
+                                <td className="py-2.5 font-bold text-zinc-800 dark:text-zinc-200">Dashboard Re-renders</td>
+                                <td className="py-2.5 text-red-500">14 renders on task toggle</td>
+                                <td className="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">2 renders (isolated subtree)</td>
+                                <td className="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">-85.7% Redundancy</td>
+                              </tr>
+                              <tr>
+                                <td className="py-2.5 font-bold text-zinc-800 dark:text-zinc-200">React Core Version</td>
+                                <td className="py-2.5 text-amber-500">React 17 (Pinned by MUI)</td>
+                                <td className="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">React 19</td>
+                                <td className="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">Modernized Runtime</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
                       </div>
                     </div>
                   )}
@@ -245,6 +374,10 @@ export default async function CaseStudyPage({
                       </div>
                     </div>
                   )}
+
+                  {slug === "chrome-extension-architecture" && (
+                    <ArchitectureFlow />
+                  )}
                 </div>
 
                 {/* Highlights List */}
@@ -285,14 +418,26 @@ export default async function CaseStudyPage({
                 </div>
               </CardHeader>
               <CardContent>
-                {slug === "multi-app-design-system-migration" && <DesignSystemDemo />}
+                {slug === "multi-app-design-system-migration" && (
+                  <div className="space-y-8">
+                    <TipTapPlayground />
+                    <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800">
+                      <div className="mb-3">
+                        <span className="text-xs font-mono font-bold text-zinc-500 uppercase tracking-wider">
+                          Companion Simulator: Token & Bundle Benchmark Engine
+                        </span>
+                      </div>
+                      <DesignSystemDemo />
+                    </div>
+                  </div>
+                )}
                 {slug === "genai-document-visualization-workspace" && <GenAiStreamDemo />}
                 {slug === "enterprise-hierarchical-state-engine" && <HierarchyStateDemo />}
+                {slug === "chrome-extension-architecture" && <FirewallSimulator />}
               </CardContent>
             </Card>
           </TabsContent>
         </Tabs>
-      </div>
-    </main>
+    </>
   )
 }

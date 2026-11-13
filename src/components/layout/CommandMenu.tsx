@@ -20,6 +20,7 @@ import {
   ExternalLink,
   Check,
   Code2,
+  ShieldCheck,
 } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useTheme } from "@/components/theme/ThemeProvider"
@@ -139,8 +140,17 @@ export function CommandMenu({ open, setOpen }: CommandMenuProps) {
                   router.push("/work/enterprise-hierarchical-state-engine")
                 }}
               >
-                <Code2 className="mr-2 h-4 w-4 text-emerald-400" />
+                <Code2 className="mr-2 h-4 w-4 text-purple-400" />
                 <span>CS-03: Normalized Hierarchical State Engine</span>
+              </CommandItem>
+              <CommandItem
+                onSelect={() => {
+                  setOpen(false)
+                  router.push("/work/chrome-extension-architecture")
+                }}
+              >
+                <ShieldCheck className="mr-2 h-4 w-4 text-emerald-400" />
+                <span>CS-04: Chrome Extension MV3 & API Firewall</span>
               </CommandItem>
             </CommandGroup>
 
