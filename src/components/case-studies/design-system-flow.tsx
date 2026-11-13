@@ -44,9 +44,9 @@ const initialNodes: CustomNode[] = [
     type: "customNode",
     position: { x: 260, y: 140 },
     data: {
-      title: "In-House Primitives (@internal/ui)",
-      subtitle: "Headless Radix UI + CVA variants. Zero runtime CSS overhead.",
-      badge: "ATOMIC PRIMITIVES",
+      title: "Primitives & Composites (@internal/ui)",
+      subtitle: "Figma specs converted into pure Tailwind + TS components. Zero runtime CSS.",
+      badge: "PRIMITIVES & COMPOSITES",
       badgeVariant: "sky",
       metrics: "0kb Runtime",
     },

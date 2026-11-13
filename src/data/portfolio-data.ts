@@ -42,20 +42,21 @@ export const CASE_STUDIES_PLACEHOLDER: CaseStudyItem[] = [
     subtitle: "Migrating 4 Production Apps from Material-UI v4 to Tailwind Primitives, Building a Headless TipTap RTE, and Unblocking React 19 with Zero-Downtime Rollouts.",
     role: "Engineering Lead & Frontend Architect",
     timeline: "Taghash • 1 Core Web Platform + 3 Chrome Extensions",
-    tags: ["React 19", "Tailwind CSS", "Design Systems", "Radix Primitives", "TipTap RTE", "react-scan"],
+    tags: ["React 19", "Tailwind CSS", "Figma Design Tokens", "Custom Primitives", "TipTap RTE", "react-scan"],
     metrics: [
       "-58.9% Vendor JS bundle size reduction (310 KB to 127 KB Gzip)",
-      "0ms Runtime CSS injection overhead (from 45ms per page mount in JSS)",
-      "4.7x Faster input response (<8ms keystroke latency in RTE)",
+      "0ms Runtime CSS injection overhead (eliminated 45ms JSS mount)",
+      "4.7x Faster typing responsiveness (<8ms keystroke latency in RTE)",
       "-85.7% Render redundancy (eliminated via react-scan telemetry)",
       "Unblocked React 19 compiler & server actions across 4 production apps",
     ],
     status: "published",
     summary:
-      "Spearheaded the architectural migration of Taghash's core enterprise web platform and 3 production Chrome extensions from legacy Material-UI (v4) to an in-house design system (@internal/ui) powered by Tailwind CSS and Radix UI headless primitives. Replaced legacy Quill with a headless TipTap rich text engine supporting slash commands and custom design-system checklists. Instrumented react-scan profiling to eliminate render cascades across data-dense views and unblocked upgrading the entire multi-app ecosystem to React 19 with zero downtime.",
+      "Spearheaded the architectural migration of Taghash's core enterprise web platform and 3 production Chrome extensions from legacy Material-UI (v4) to an in-house design system (@internal/ui) powered by pure Tailwind CSS and TypeScript. Converted Figma design tokens and component specs into reusable foundational primitives (buttons, inputs, modals) and composite domain widgets (tables, filter bars). Replaced legacy Quill with a headless TipTap rich text engine with custom slash commands and task checklists. Instrumented react-scan profiling to eliminate render cascades and unblocked upgrading the entire multi-app ecosystem to React 19 with zero downtime.",
     architectureHighlights: [
       "Interactive Pipeline Graph: 6-phase node topology rendered via ReactFlow (@xyflow/react)",
-      "Figma Token Contract: In-house tokens mapped to CSS custom variables & Tailwind preset package",
+      "Figma-to-Code Architecture: Direct token extraction mapped to Tailwind presets and typed component interfaces",
+      "Primitives & Non-Primitives Hierarchy: Clean separation between atomic building blocks and composite domain widgets",
       "Multi-Sprint Coexistence: 4-sprint strangler rollout isolating JSS resets via StylesProvider injectFirst",
       "TipTap RTE Sandbox: Headless ProseMirror document AST with custom slash commands and task checklists",
       "react-scan Profiling: Audit telemetry eliminating render cascades across high-density tables",
@@ -63,14 +64,14 @@ export const CASE_STUDIES_PLACEHOLDER: CaseStudyItem[] = [
     challenge:
       "Material-UI v4 injected heavy dynamic runtime styles causing layout recalculations and bundle bloat across 3 Chrome extensions and web. Running different style runtimes simultaneously risked CSS specificity collisions and pinned the codebase to React 17. Furthermore, legacy Quill mutated host DOM nodes directly, causing React reconciliation thrashing in nested views.",
     solution:
-      "Architected an in-house design system (@internal/ui) based on Figma tokens, headless Radix UI primitives, and CVA utility variants. Executed a 4-sprint coexistence migration using scoped JSS preflight overrides. Replaced legacy Quill with a headless TipTap editor backed by ProseMirror ASTs, and instrumented react-scan profiling to eliminate wasted render cascades.",
+      "Architected an in-house design system (@internal/ui) translating Figma components into zero-runtime Tailwind CSS + TypeScript components, structured into atomic primitives (Button, Input, Dialog, Tooltip) and non-primitive composites (Data Tables, Filter Bars, Entity Cards). Executed a 4-sprint coexistence migration using scoped JSS preflight overrides. Replaced legacy Quill with a headless TipTap editor backed by ProseMirror ASTs, and instrumented react-scan profiling to eliminate wasted render cascades.",
     impact: [
       "-58.9% Reduction in vendor JS bundle size across web and browser extensions",
       "0ms Runtime CSS overhead: eliminated dynamic JSS style injection on page mount",
       "4.7x Faster typing input responsiveness (<8ms keystroke latency in Rich Text Editor)",
       "Upgraded entire production ecosystem to React 19 with zero regression",
     ],
-    technologies: ["React 19", "Next.js (App Router)", "Tailwind CSS", "Radix UI Primitives", "Class Variance Authority (CVA)", "@xyflow/react", "TipTap (ProseMirror)", "react-scan", "TypeScript"],
+    technologies: ["React 19", "Next.js (App Router)", "Tailwind CSS", "Custom Primitives & Composites", "Class Variance Authority (CVA)", "@xyflow/react", "TipTap (ProseMirror)", "react-scan", "TypeScript"],
   },
   {
     slug: "genai-document-visualization-workspace",

@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState, useEffect } from "react"
+import { motion } from "framer-motion"
 import {
   MessageSquare,
   BarChart3,
@@ -304,50 +305,44 @@ export function GenBISimulator() {
 
   return (
     <div className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 overflow-hidden shadow-md dark:shadow-2xl transition-colors">
-      {/* Mode Switcher Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 p-3.5">
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setActiveMode("chat")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold font-mono transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-              activeMode === "chat"
-                ? "bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30 shadow-xs"
-                : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-800/70 border border-transparent"
-            }`}
-          >
-            <MessageSquare className="w-3.5 h-3.5 shrink-0" />
-            <span>1. SSE Token Stream</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveMode("cube")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold font-mono transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-              activeMode === "cube"
-                ? "bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30 shadow-xs"
-                : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-800/70 border border-transparent"
-            }`}
-          >
-            <BarChart3 className="w-3.5 h-3.5 shrink-0" />
-            <span>2. Cube.js Semantic Query</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveMode("iframe")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold font-mono transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-              activeMode === "iframe"
-                ? "bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 shadow-xs"
-                : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-800/70 border border-transparent"
-            }`}
-          >
-            <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-            <span>3. Sandboxed iFrame & IPC Firewall</span>
-          </button>
+      {/* Mode Switcher Header - Animated Sliding Underline Tabs */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 px-4 pt-1">
+        <div className="flex items-center gap-6 overflow-x-auto no-scrollbar relative">
+          {(
+            [
+              { id: "chat", label: "1. SSE Token Stream", icon: MessageSquare },
+              { id: "cube", label: "2. Cube.js Semantic Query", icon: BarChart3 },
+              { id: "iframe", label: "3. Sandboxed iFrame & IPC Firewall", icon: ShieldCheck },
+            ] as const
+          ).map((mode) => {
+            const isActive = activeMode === mode.id
+            const Icon = mode.icon
+            return (
+              <button
+                key={mode.id}
+                type="button"
+                onClick={() => setActiveMode(mode.id)}
+                className={`relative flex items-center gap-2 py-3 px-0.5 text-xs font-mono transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  isActive
+                    ? "text-zinc-950 dark:text-zinc-100 font-bold"
+                    : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 font-medium"
+                }`}
+              >
+                <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-emerald-600 dark:text-emerald-400" : "text-zinc-400"}`} />
+                <span>{mode.label}</span>
+                {isActive && (
+                  <motion.div
+                    layoutId="genbiModeIndicator"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-emerald-600 dark:bg-emerald-400"
+                    transition={{ type: "spring", stiffness: 450, damping: 35 }}
+                  />
+                )}
+              </button>
+            )
+          })}
         </div>
 
-        <span className="text-[11px] font-mono text-zinc-500 flex items-center gap-1.5 whitespace-nowrap shrink-0">
+        <span className="text-[11px] font-mono text-zinc-500 flex items-center gap-1.5 whitespace-nowrap shrink-0 py-2">
           <Activity className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
           <span>Interactive GenBI Sandbox</span>
         </span>
@@ -412,11 +407,11 @@ export function GenBISimulator() {
           <div className="space-y-4">
             {/* Top Bar: Chart Type / Metric Switcher */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-1 border-b border-zinc-200 dark:border-zinc-800">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-mono font-semibold text-zinc-700 dark:text-zinc-300 whitespace-nowrap">
-                  Select Chart Type:
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="text-xs font-mono font-semibold text-zinc-500 dark:text-zinc-400 whitespace-nowrap">
+                  Chart Type:
                 </span>
-                <div className="flex flex-wrap rounded-lg border border-zinc-200 dark:border-zinc-800 p-0.5 bg-zinc-100 dark:bg-zinc-900 text-xs font-mono">
+                <div className="flex items-center gap-3.5 text-xs font-mono relative">
                   {(
                     [
                       { id: "area", label: "Area" },
@@ -425,20 +420,30 @@ export function GenBISimulator() {
                       { id: "pie", label: "Pie" },
                       { id: "scatter", label: "Scatter" },
                     ] as const
-                  ).map((tab) => (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => handleChartChange(tab.id)}
-                      className={`px-2.5 py-1 rounded-md transition-all uppercase text-[11px] font-bold whitespace-nowrap shrink-0 cursor-pointer ${
-                        selectedChart === tab.id
-                          ? "bg-white dark:bg-zinc-800 text-violet-700 dark:text-violet-300 shadow-xs"
-                          : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                  ))}
+                  ).map((tab) => {
+                    const isActive = selectedChart === tab.id
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => handleChartChange(tab.id)}
+                        className={`relative pb-1.5 px-0.5 transition-colors uppercase text-[11px] whitespace-nowrap shrink-0 cursor-pointer ${
+                          isActive
+                            ? "text-zinc-950 dark:text-zinc-100 font-extrabold"
+                            : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 font-semibold"
+                        }`}
+                      >
+                        <span>{tab.label}</span>
+                        {isActive && (
+                          <motion.div
+                            layoutId="genbiChartTypeIndicator"
+                            className="absolute bottom-0 left-0 right-0 h-[2px] bg-emerald-600 dark:bg-emerald-400"
+                            transition={{ type: "spring", stiffness: 450, damping: 35 }}
+                          />
+                        )}
+                      </button>
+                    )
+                  })}
                 </div>
               </div>
 
@@ -758,7 +763,7 @@ export function GenBISimulator() {
               <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 font-mono text-xs space-y-2 text-zinc-700 dark:text-zinc-300 shadow-inner transition-colors">
                 <div className="flex items-center justify-between text-zinc-500 dark:text-zinc-400 border-b border-zinc-200 dark:border-zinc-800 pb-2">
                   <div className="flex items-center gap-2">
-                    <Terminal className="w-4 h-4 text-sky-600 dark:text-sky-400" />
+                    <Terminal className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                     <span className="font-semibold text-zinc-800 dark:text-zinc-200">
                       Host postMessage IPC Proxy Guard Log
                     </span>

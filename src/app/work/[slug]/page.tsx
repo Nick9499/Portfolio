@@ -4,7 +4,8 @@ import Link from "next/link"
 import { CASE_STUDIES_PLACEHOLDER } from "@/data/portfolio-data"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { CaseStudyNav } from "@/components/case-studies/case-study-nav"
+import { ProblemImpactSection } from "@/components/case-studies/problem-impact-section"
 import { DesignSystemDemo } from "@/components/demos/DesignSystemDemo"
 import { GenAiStreamDemo } from "@/components/demos/GenAiStreamDemo"
 import { HierarchyStateDemo } from "@/components/demos/HierarchyStateDemo"
@@ -31,23 +32,33 @@ export async function generateStaticParams() {
 
 function CaseStudySkeleton() {
   return (
-    <div className="space-y-6 animate-pulse">
-      <div className="border-b border-zinc-200 dark:border-zinc-800 pb-6 sm:pb-8 space-y-4">
+    <div className="flex-1 flex flex-col min-h-0 space-y-6 animate-pulse">
+      <div className="border-b border-zinc-200 dark:border-zinc-800 pb-5 space-y-3 shrink-0">
         <div className="flex items-center gap-3">
           <div className="h-4 w-16 bg-zinc-200 dark:bg-zinc-800 rounded" />
           <div className="h-4 w-28 bg-zinc-200 dark:bg-zinc-800 rounded" />
           <div className="h-4 w-20 bg-zinc-200 dark:bg-zinc-800 rounded" />
         </div>
-        <div className="h-9 w-3/4 bg-zinc-200 dark:bg-zinc-800 rounded-lg" />
-        <div className="h-5 w-full max-w-2xl bg-zinc-200 dark:bg-zinc-800 rounded" />
+        <div className="h-8 w-3/4 bg-zinc-200 dark:bg-zinc-800 rounded-lg" />
+        <div className="h-4 w-full max-w-2xl bg-zinc-200 dark:bg-zinc-800 rounded" />
         <div className="flex gap-2 pt-1">
           <div className="h-6 w-20 bg-zinc-200 dark:bg-zinc-800 rounded-md" />
           <div className="h-6 w-24 bg-zinc-200 dark:bg-zinc-800 rounded-md" />
           <div className="h-6 w-16 bg-zinc-200 dark:bg-zinc-800 rounded-md" />
         </div>
       </div>
-      <div className="h-10 w-full bg-zinc-200 dark:bg-zinc-800 rounded-lg" />
-      <div className="h-64 w-full bg-zinc-200 dark:bg-zinc-800 rounded-xl" />
+
+      <div className="flex-1 min-h-0 flex flex-col lg:flex-row gap-8 xl:gap-12 mt-6">
+        <div className="hidden lg:block w-64 space-y-3 shrink-0">
+          <div className="h-16 w-full bg-zinc-200 dark:bg-zinc-800 rounded-xl" />
+          <div className="h-16 w-full bg-zinc-200 dark:bg-zinc-800 rounded-xl" />
+          <div className="h-16 w-full bg-zinc-200 dark:bg-zinc-800 rounded-xl" />
+        </div>
+        <div className="flex-1 space-y-8 w-full">
+          <div className="h-64 w-full bg-zinc-200 dark:bg-zinc-800 rounded-xl" />
+          <div className="h-96 w-full bg-zinc-200 dark:bg-zinc-800 rounded-xl" />
+        </div>
+      </div>
     </div>
   )
 }
@@ -58,10 +69,10 @@ export default function CaseStudyPage({
   params: Promise<{ slug: string }>
 }) {
   return (
-    <main className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
-      <div className="mx-auto max-w-5xl">
+    <div className="min-h-screen flex flex-col bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 py-4 sm:py-6 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
+      <div className="mx-auto max-w-6xl xl:max-w-7xl w-full flex-1 flex flex-col min-h-0">
         {/* Back Link */}
-        <div className="mb-6 sm:mb-8">
+        <div className="mb-3 sm:mb-4 shrink-0">
           <Link
             href="/#case-studies"
             className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors"
@@ -75,7 +86,7 @@ export default function CaseStudyPage({
           <CaseStudyContent params={params} />
         </Suspense>
       </div>
-    </main>
+    </div>
   )
 }
 
@@ -92,110 +103,67 @@ async function CaseStudyContent({
   }
 
   return (
-    <>
+    <div className="flex-1 flex flex-col min-h-0">
       {/* Case Study Header */}
-        <div className="border-b border-zinc-200 dark:border-zinc-800 pb-6 sm:pb-8 space-y-4">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-xs text-zinc-500 dark:text-zinc-400">
-            <span className="font-semibold text-emerald-600 dark:text-emerald-400">{study.id}</span>
-            <span>•</span>
-            <span className="flex items-center gap-1 text-zinc-700 dark:text-zinc-300">
-              <BriefcaseBusiness className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500 shrink-0" />
-              <span>{study.role}</span>
-            </span>
-            <span className="hidden xs:inline">•</span>
-            <span className="hidden xs:flex items-center gap-1 text-zinc-600 dark:text-zinc-400">
-              <Clock className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500 shrink-0" />
-              <span>{study.timeline}</span>
-            </span>
-            <Badge variant="outline" className="border-emerald-500/40 text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 text-[11px] ml-auto xs:ml-0 whitespace-nowrap shrink-0">
-              Architecture Case Study
-            </Badge>
-          </div>
-
-          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 leading-tight">
-            {study.title}
-          </h1>
-
-          <p className="text-sm sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-3xl leading-relaxed">
-            {study.subtitle}
-          </p>
-
-          <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
-            {study.tags.map((tag) => (
-              <Badge
-                key={tag}
-                variant="secondary"
-                className="bg-zinc-100 border border-zinc-200 text-zinc-800 transition-all duration-200 cursor-default select-none hover:bg-black hover:text-white hover:border-black dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-black dark:hover:text-white dark:hover:border-zinc-700 font-mono text-xs"
-              >
-                {tag}
-              </Badge>
-            ))}
-          </div>
+      <div className="border-b border-zinc-200 dark:border-zinc-800 pb-4 sm:pb-5 space-y-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+          <span className="font-semibold text-emerald-600 dark:text-emerald-400">{study.id}</span>
+          <span>•</span>
+          <span className="flex items-center gap-1 text-zinc-700 dark:text-zinc-300">
+            <BriefcaseBusiness className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500 shrink-0" />
+            <span>{study.role}</span>
+          </span>
+          <span className="hidden xs:inline">•</span>
+          <span className="hidden xs:flex items-center gap-1 text-zinc-600 dark:text-zinc-400">
+            <Clock className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500 shrink-0" />
+            <span>{study.timeline}</span>
+          </span>
+          <Badge variant="outline" className="border-emerald-500/40 text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 text-[11px] ml-auto xs:ml-0 whitespace-nowrap shrink-0">
+            Architecture Case Study
+          </Badge>
         </div>
 
-        {/* Case Study Content Tabs */}
-        <Tabs defaultValue="overview" className="mt-6 sm:mt-8">
-          <TabsList className="bg-zinc-100 border border-zinc-200 text-zinc-700 dark:bg-zinc-900/80 dark:border-zinc-800/80 dark:text-zinc-400 w-full overflow-x-auto justify-start h-auto p-1 gap-1">
-            <TabsTrigger value="overview" className="shrink-0 text-xs sm:text-sm py-2 px-3">1. Problem & Impact</TabsTrigger>
-            <TabsTrigger value="architecture" className="shrink-0 text-xs sm:text-sm py-2 px-3">2. HLD / LLD Architecture</TabsTrigger>
-            <TabsTrigger value="demo" className="shrink-0 text-xs sm:text-sm py-2 px-3">3. Interactive PoC Sandbox</TabsTrigger>
-          </TabsList>
+        <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 leading-tight">
+          {study.title}
+        </h1>
 
-          {/* TAB 1: Problem & Impact */}
-          <TabsContent value="overview" className="mt-6 space-y-6">
-            <Card className="bg-white border-zinc-200 shadow-sm dark:bg-zinc-900/40 dark:border-zinc-800/80 dark:shadow-none">
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg">Executive Summary</CardTitle>
-                  <span className="text-xs font-mono text-zinc-500">Architecture Spec</span>
-                </div>
-              </CardHeader>
-              <CardContent className="text-zinc-700 dark:text-zinc-300 space-y-5 leading-relaxed text-sm">
-                <p>{study.summary}</p>
+        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-3xl leading-relaxed">
+          {study.subtitle}
+        </p>
 
-                {study.challenge && (
-                  <div className="rounded-lg border border-red-200 bg-red-50/70 p-4 space-y-1.5 dark:border-red-950/60 dark:bg-red-950/20">
-                    <span className="text-xs font-mono uppercase font-bold text-red-600 dark:text-red-400 flex items-center gap-1.5">
-                      <span>Engineering Challenge</span>
-                    </span>
-                    <p className="text-zinc-700 dark:text-zinc-300 text-xs sm:text-sm">{study.challenge}</p>
-                  </div>
-                )}
+        <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-0.5">
+          {study.tags.map((tag) => (
+            <Badge
+              key={tag}
+              variant="secondary"
+              className="bg-zinc-100 border border-zinc-200 text-zinc-800 transition-all duration-200 cursor-default select-none hover:bg-black hover:text-white hover:border-black dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-black dark:hover:text-white dark:hover:border-zinc-700 font-mono text-xs"
+            >
+              {tag}
+            </Badge>
+          ))}
+        </div>
+      </div>
 
-                {study.solution && (
-                  <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-4 space-y-1.5 dark:border-emerald-950/60 dark:bg-emerald-950/20">
-                    <span className="text-xs font-mono uppercase font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
-                      <span>Architectural Solution</span>
-                    </span>
-                    <p className="text-zinc-700 dark:text-zinc-300 text-xs sm:text-sm">{study.solution}</p>
-                  </div>
-                )}
+      {/* Vertical Tabs Navigation & Unified Single-Page Sections */}
+      <div className="flex-1 min-h-0 flex flex-col lg:flex-row gap-8 xl:gap-12 items-start mt-6">
+        <CaseStudyNav />
 
-                <div className="pt-2">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-zinc-500 font-semibold mb-3">
-                    Key Performance Metrics & Delivery Impact
-                  </h4>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                    {study.metrics.map((metric, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 rounded-lg border border-zinc-200 bg-zinc-50/80 p-3 dark:border-zinc-800/60 dark:bg-zinc-900/30">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                        <span className="text-zinc-700 dark:text-zinc-300 text-xs">{metric}</span>
-                      </li>
-                    ))}
-                    {study.impact?.map((imp, idx) => (
-                      <li key={`imp-${idx}`} className="flex items-start gap-2.5 rounded-lg border border-zinc-200 bg-zinc-50/80 p-3 dark:border-zinc-800/60 dark:bg-zinc-900/30">
-                        <CheckCircle2 className="h-4 w-4 text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5" />
-                        <span className="text-zinc-700 dark:text-zinc-300 text-xs">{imp}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
+        <div
+          id="case-study-content-container"
+          className="flex-1 min-w-0 w-full space-y-12 sm:space-y-16 pb-12 scroll-smooth"
+        >
+          {/* SECTION 1: Problem & Impact (Visual Architecture Breakdown) */}
+          <section id="overview" className="scroll-mt-6 space-y-6">
+            <ProblemImpactSection
+              slug={study.slug}
+              title={study.title}
+              role={study.role}
+              timeline={study.timeline}
+            />
+          </section>
 
-          {/* TAB 2: HLD / LLD Architecture */}
-          <TabsContent value="architecture" className="mt-6 space-y-6">
+          {/* SECTION 2: HLD / LLD Architecture */}
+          <section id="architecture" className="scroll-mt-24 space-y-6">
             <Card className="bg-white border-zinc-200 shadow-sm dark:bg-zinc-900/40 dark:border-zinc-800/80 dark:shadow-none">
               <CardHeader>
                 <div className="flex items-center justify-between">
@@ -510,10 +478,10 @@ const res = await fetch(data.endpoint, {
                 </div>
               </CardContent>
             </Card>
-          </TabsContent>
+          </section>
 
-          {/* TAB 3: Interactive PoC Sandbox */}
-          <TabsContent value="demo" className="mt-6 space-y-6">
+          {/* SECTION 3: Interactive PoC Sandbox */}
+          <section id="demo" className="scroll-mt-24 space-y-6">
             <Card className="bg-white border-zinc-200 shadow-sm dark:bg-zinc-900/40 dark:border-zinc-800/80 dark:shadow-none">
               <CardHeader>
                 <div className="flex items-center justify-between">
@@ -559,8 +527,10 @@ const res = await fetch(data.endpoint, {
                 {slug === "chrome-extension-architecture" && <FirewallSimulator />}
               </CardContent>
             </Card>
-          </TabsContent>
-        </Tabs>
-    </>
+          </section>
+        </div>
+      </div>
+    </div>
   )
 }
+

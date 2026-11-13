@@ -3,15 +3,11 @@
 import * as React from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { Command, FileDown, Menu, X } from "lucide-react"
+import { FileDown, Menu, X } from "lucide-react"
 import { ThemeToggle } from "@/components/theme/ThemeToggle"
 import { BrandLogo } from "@/components/brand/BrandLogo"
 
-interface NavbarProps {
-  onOpenCommand: () => void
-}
-
-export function Navbar({ onOpenCommand }: NavbarProps) {
+export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
 
   return (
@@ -52,18 +48,6 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
 
         {/* Minimal Action Controls */}
         <div className="flex items-center gap-1.5 sm:gap-2">
-          {/* Quick Actions (⌘K) Trigger */}
-          <button
-            onClick={onOpenCommand}
-            className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-zinc-900 transition-all focus:outline-none"
-            title="Quick Actions (⌘K)"
-          >
-            <Command className="h-3.5 w-3.5" />
-            <kbd className="hidden sm:inline-block rounded border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 px-1 py-0.2 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
-              ⌘K
-            </kbd>
-          </button>
-
           {/* Theme Toggle */}
           <ThemeToggle />
 

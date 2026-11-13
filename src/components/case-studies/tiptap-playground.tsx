@@ -345,7 +345,7 @@ export function TipTapPlayground() {
         <p style="margin-bottom: 0.75rem;">TipTap represents documents as immutable <strong>ProseMirror AST nodes</strong> rather than mutating host DOM directly. Try selecting text, clicking toolbar items, or typing <code>/</code> for block commands and <code>@</code> to mention teammates.</p>
         <ul style="list-style-type: disc; padding-left: 1.5rem; margin-bottom: 0.75rem;">
           <li>Figma design tokens mapped to CSS custom properties (@internal/ui)</li>
-          <li>Headless Radix UI primitives with zero runtime CSS-in-JS overhead</li>
+          <li>In-house Tailwind primitives & composite components with zero runtime CSS-in-JS overhead</li>
         </ul>
         <ol style="list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 0.75rem;">
           <li>Audit legacy @material-ui/core and Quill dependencies</li>
