@@ -30,21 +30,21 @@ export const CustomArchitectureNode = memo(
     }[data.badgeVariant || "sky"]
 
     return (
-      <div className={`w-72 rounded-xl border border-zinc-200 bg-white p-4 shadow-md transition-all hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-950/95 dark:shadow-2xl backdrop-blur-md ${accentBorder}`}>
+      <div className={`w-80 rounded-xl border border-zinc-200 bg-white p-4 shadow-md transition-all hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-950/95 dark:shadow-2xl backdrop-blur-md ${accentBorder}`}>
         <Handle
           type="target"
           position={Position.Top}
           className="!bg-zinc-400 dark:!bg-zinc-600 !w-2.5 !h-2.5 !border-white dark:!border-zinc-950"
         />
 
-        <div className="flex items-center justify-between mb-2.5">
+        <div className="flex items-center justify-between gap-2 mb-2.5">
           <span
-            className={`text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border ${badgeStyles}`}
+            className={`text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap shrink-0 ${badgeStyles}`}
           >
             {data.badge}
           </span>
           {data.metrics && (
-            <span className="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+            <span className="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 whitespace-nowrap shrink-0">
               {data.metrics}
             </span>
           )}

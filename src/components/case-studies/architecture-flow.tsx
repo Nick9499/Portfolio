@@ -348,32 +348,34 @@ export function ArchitectureFlow() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2">
-        <div>
-          <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-            <span>Interactive Manifest V3 Topology Flow</span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-8 pb-2">
+        <div className="space-y-1 max-w-xl">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+              Interactive Manifest V3 Topology Flow
+            </h3>
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold whitespace-nowrap shrink-0">
               Pan & Zoom Enabled
             </span>
-          </h3>
-          <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
+          </div>
+          <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
             Click, drag, and inspect the 4-tier security isolation boundaries from untrusted Host DOM to enterprise API.
           </p>
         </div>
 
         {/* Legend */}
-        <div className="flex items-center gap-3 text-[11px] font-mono text-zinc-600 dark:text-zinc-400 flex-wrap">
-          <span className="inline-flex items-center gap-1.5 font-medium">
-            <span className="h-2 w-2 rounded-full bg-red-500" /> Host
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono text-zinc-600 dark:text-zinc-400 shrink-0 md:justify-end">
+          <span className="inline-flex items-center gap-1.5 font-medium whitespace-nowrap shrink-0">
+            <span className="h-2 w-2 rounded-full bg-red-500 shrink-0" /> Host
           </span>
-          <span className="inline-flex items-center gap-1.5 font-medium">
-            <span className="h-2 w-2 rounded-full bg-amber-500" /> Scraper
+          <span className="inline-flex items-center gap-1.5 font-medium whitespace-nowrap shrink-0">
+            <span className="h-2 w-2 rounded-full bg-amber-500 shrink-0" /> Scraper
           </span>
-          <span className="inline-flex items-center gap-1.5 font-medium">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" /> iFrame
+          <span className="inline-flex items-center gap-1.5 font-medium whitespace-nowrap shrink-0">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" /> iFrame
           </span>
-          <span className="inline-flex items-center gap-1.5 font-medium">
-            <span className="h-2 w-2 rounded-full bg-purple-500" /> Worker
+          <span className="inline-flex items-center gap-1.5 font-medium whitespace-nowrap shrink-0">
+            <span className="h-2 w-2 rounded-full bg-purple-500 shrink-0" /> Worker
           </span>
         </div>
       </div>

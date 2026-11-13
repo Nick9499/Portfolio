@@ -396,11 +396,11 @@ export function FirewallSimulator() {
         </div>
 
         {/* Live Event Stream Terminal */}
-        <div className="lg:col-span-2 rounded-xl border border-zinc-800 bg-zinc-950 p-4 font-mono text-xs flex flex-col justify-between min-h-[300px]">
+        <div className="lg:col-span-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 font-mono text-xs flex flex-col justify-between min-h-[300px] transition-colors">
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-zinc-800 mb-3">
-              <div className="flex items-center gap-2 text-zinc-300">
-                <Terminal className="h-4 w-4 text-emerald-400" />
+            <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-zinc-800 mb-3">
+              <div className="flex items-center gap-2 text-zinc-800 dark:text-zinc-300">
+                <Terminal className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                 <span className="font-bold">Live IPC Inspector & Audit Stream</span>
               </div>
               <span className="text-[11px] text-zinc-500">
@@ -410,7 +410,7 @@ export function FirewallSimulator() {
 
             <div className="space-y-2.5 max-h-[320px] overflow-y-auto pr-1">
               {logs.length === 0 ? (
-                <div className="text-center py-12 text-zinc-600">
+                <div className="text-center py-12 text-zinc-500 dark:text-zinc-600">
                   Click &quot;Trigger IPC Pipeline&quot; above to simulate packet transit through the 4-tier isolation architecture.
                 </div>
               ) : (
@@ -420,24 +420,24 @@ export function FirewallSimulator() {
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.3 }}
-                    className="p-2.5 rounded-lg border bg-zinc-900/60 border-zinc-800/80 space-y-1.5"
+                    className="p-2.5 rounded-lg border bg-white dark:bg-zinc-900/60 border-zinc-200 dark:border-zinc-800/80 space-y-1.5"
                   >
                     <div className="flex items-center justify-between text-[11px]">
                       <div className="flex items-center gap-2">
                         <span className="text-zinc-500">{log.timestamp}</span>
-                        <span className="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 font-bold">
+                        <span className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold border border-zinc-200 dark:border-zinc-700/60">
                           [{log.stage}]
                         </span>
                       </div>
                       <span className={`font-bold uppercase ${
-                        log.status === "blocked" ? "text-red-400" : log.status === "success" ? "text-emerald-400" : "text-sky-400"
+                        log.status === "blocked" ? "text-red-600 dark:text-red-400" : log.status === "success" ? "text-emerald-600 dark:text-emerald-400" : "text-sky-600 dark:text-sky-400"
                       }`}>
                         {log.status}
                       </span>
                     </div>
-                    <div className="text-zinc-200 text-xs">{log.message}</div>
+                    <div className="text-zinc-800 dark:text-zinc-200 text-xs">{log.message}</div>
                     {log.details && (
-                      <div className="p-2 rounded bg-zinc-950/80 text-[10px] text-zinc-400 font-mono overflow-x-auto">
+                      <div className="p-2 rounded bg-zinc-100 dark:bg-zinc-950/80 text-[10px] text-zinc-700 dark:text-zinc-400 font-mono overflow-x-auto border border-zinc-200 dark:border-zinc-800">
                         <pre>{JSON.stringify(log.details, null, 2)}</pre>
                       </div>
                     )}

@@ -12,6 +12,8 @@ import { ArchitectureFlow } from "@/components/case-studies/architecture-flow"
 import { FirewallSimulator } from "@/components/case-studies/firewall-simulator"
 import { DesignSystemFlow } from "@/components/case-studies/design-system-flow"
 import { TipTapPlayground } from "@/components/case-studies/tiptap-playground"
+import { GenBIArchitectureFlow } from "@/components/case-studies/genbi-architecture-flow"
+import { GenBISimulator } from "@/components/case-studies/genbi-simulator"
 import {
   ChevronLeft,
   BriefcaseBusiness,
@@ -105,7 +107,7 @@ async function CaseStudyContent({
               <Clock className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500 shrink-0" />
               <span>{study.timeline}</span>
             </span>
-            <Badge variant="outline" className="border-emerald-500/40 text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 text-[11px] ml-auto xs:ml-0">
+            <Badge variant="outline" className="border-emerald-500/40 text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 text-[11px] ml-auto xs:ml-0 whitespace-nowrap shrink-0">
               Architecture Case Study
             </Badge>
           </div>
@@ -330,24 +332,133 @@ async function CaseStudyContent({
                   )}
 
                   {slug === "genai-document-visualization-workspace" && (
-                    <div className="space-y-4 font-mono text-xs">
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                        <div className="p-3.5 rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-zinc-800 dark:text-zinc-300">
-                          <div className="text-cyan-600 dark:text-cyan-400 font-bold mb-1">1. SSE Stream Decoder</div>
-                          <div>Buffer chunking via requestAnimationFrame batching loop</div>
+                    <div className="space-y-6">
+                      <GenBIArchitectureFlow />
+
+                      {/* 3-Tier Execution Architecture */}
+                      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 shadow-xs space-y-4 font-sans">
+                        <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
+                          <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-800 dark:text-zinc-200">
+                            Three-Tier Multi-Modal Routing Pipeline
+                          </h4>
+                          <span className="text-[10px] font-mono text-zinc-500">
+                            Zero-Trust Execution Strategy
+                          </span>
                         </div>
-                        <div className="p-3.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-zinc-800 dark:text-zinc-300">
-                          <div className="text-emerald-600 dark:text-emerald-400 font-bold mb-1">2. TanStack Query Cache</div>
-                          <div>Optimistic query invalidation & indexed schema deduplication</div>
-                        </div>
-                        <div className="p-3.5 rounded-lg border border-purple-500/30 bg-purple-500/10 text-zinc-800 dark:text-zinc-300">
-                          <div className="text-purple-600 dark:text-purple-400 font-bold mb-1">3. Dynamic Chart AST</div>
-                          <div>Real-time JSON schema parser rendering dynamic SVG visualizations</div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 font-mono text-xs">
+                          <div className="p-3.5 rounded-lg border border-sky-500/30 bg-sky-500/10 text-zinc-800 dark:text-zinc-300">
+                            <div className="text-sky-600 dark:text-sky-400 font-bold mb-1">Path A: Conversational Stream</div>
+                            <div className="text-[11px] leading-relaxed">Chunked HTTP/SSE token streaming for instant narrative insights and follow-up prompts (&lt;180ms TTFT).</div>
+                          </div>
+                          <div className="p-3.5 rounded-lg border border-violet-500/30 bg-violet-500/10 text-zinc-800 dark:text-zinc-300">
+                            <div className="text-violet-600 dark:text-violet-400 font-bold mb-1">Path B: Semantic Inline Charts</div>
+                            <div className="text-[11px] leading-relaxed">Emits structured Cube.js JSON query schema. Validated on frontend, aggregated by Cube.js (Zero math hallucination).</div>
+                          </div>
+                          <div className="p-3.5 rounded-lg border border-amber-500/30 bg-amber-500/10 text-zinc-800 dark:text-zinc-300">
+                            <div className="text-amber-600 dark:text-amber-400 font-bold mb-1">Path C: Zero-Trust Sandbox</div>
+                            <div className="text-[11px] leading-relaxed">Dynamic HTML/JS dashboards run in opaque &lt;iframe sandbox=&quot;allow-scripts&quot;&gt; mediated by Host IPC proxy.</div>
+                          </div>
                         </div>
                       </div>
 
-                      <div className="p-4 rounded-lg bg-zinc-100 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs leading-relaxed font-sans">
-                        <strong>Decoupled Pipeline:</strong> The stream ingestion runs on an isolated micro-event loop. Text tokens update without triggering layout reflows on the charting canvas, ensuring constant 60 FPS rendering on high-density document workflows.
+                      {/* Key Architectural Decisions & Trade-offs Table */}
+                      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 shadow-xs space-y-3 font-sans">
+                        <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
+                          <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-800 dark:text-zinc-200">
+                            Key Architectural Decisions & Trade-offs
+                          </h4>
+                          <span className="text-[10px] font-mono text-zinc-500">
+                            Engineering Rationale
+                          </span>
+                        </div>
+
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-left text-xs">
+                            <thead>
+                              <tr className="border-b border-zinc-200 dark:border-zinc-800 text-[11px] font-mono text-zinc-500 uppercase">
+                                <th className="pb-2 font-semibold">Architectural Decision</th>
+                                <th className="pb-2 font-semibold">Why We Chose It</th>
+                                <th className="pb-2 font-semibold">Trade-off Managed</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/60 font-mono text-[11px]">
+                              <tr>
+                                <td className="py-2.5 font-bold text-violet-600 dark:text-violet-400">
+                                  Cube.js Query Emission vs. LLM Raw Numbers
+                                </td>
+                                <td className="py-2.5 text-zinc-700 dark:text-zinc-300">
+                                  Ensures 100% mathematical accuracy and leverages semantic caching and role-based permissions on the data layer.
+                                </td>
+                                <td className="py-2.5 text-zinc-500">
+                                  Requires strict TypeScript/Zod schema validation on frontend before passing LLM-generated query JSON to chart renderer.
+                                </td>
+                              </tr>
+                              <tr>
+                                <td className="py-2.5 font-bold text-amber-600 dark:text-amber-400">
+                                  sandbox=&quot;allow-scripts&quot; without allow-same-origin
+                                </td>
+                                <td className="py-2.5 text-zinc-700 dark:text-zinc-300">
+                                  Guarantees AI-generated dashboard HTML/JS cannot access parent localStorage, cookies, or React state even if prompt-injected.
+                                </td>
+                                <td className="py-2.5 text-zinc-500">
+                                  Prevents iframe from making direct authenticated fetch() calls, requiring a custom postMessage IPC bridge.
+                                </td>
+                              </tr>
+                              <tr>
+                                <td className="py-2.5 font-bold text-emerald-600 dark:text-emerald-400">
+                                  Dual Allowlist (Host IPC + Backend Gateway)
+                                </td>
+                                <td className="py-2.5 text-zinc-700 dark:text-zinc-300">
+                                  Defense-in-depth ensures that even if a malformed message bypasses client checks, the backend drops unauthorized egress endpoints.
+                                </td>
+                                <td className="py-2.5 text-zinc-500">
+                                  Slightly higher latency (~5–10ms) for postMessage serialization, offset by TanStack Query caching on the host.
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+
+                      {/* Production Security Pattern: Host IPC Proxy Contract */}
+                      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 shadow-xs space-y-3 font-sans">
+                        <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
+                          <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-800 dark:text-zinc-200">
+                            Production Security Pattern: Host IPC Proxy Contract
+                          </h4>
+                          <span className="text-[10px] font-mono text-zinc-500">
+                            src/lib/genbi-ipc-bridge.ts
+                          </span>
+                        </div>
+                        <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                          When rendering LLM-generated dashboard HTML inside an isolated <code className="text-amber-600 dark:text-amber-400 font-mono">&lt;iframe&gt;</code>, direct network calls are blocked by opaque origin rules. The parent React application validates every incoming IPC message before proxying with credentials:
+                        </p>
+                        <div className="rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 p-3.5 font-mono text-[11px] text-zinc-800 dark:text-zinc-300 overflow-x-auto">
+                          <pre className="leading-relaxed">
+{`// 1. Verify message strictly originates from mounted sandbox iframe window
+if (!iframeRef.current || event.source !== iframeRef.current.contentWindow) return;
+
+// 2. Host-side pre-flight allowlist check
+const isPermitted = FRONTEND_ALLOWED_PREFIXES.some((p) => data.endpoint.startsWith(p));
+if (!isPermitted) {
+  iframeRef.current.contentWindow?.postMessage({
+    requestId: data.requestId,
+    ok: false,
+    status: 403,
+    error: \`Blocked by Host IPC Guard: Endpoint "\${data.endpoint}" is not allowlisted.\`,
+  }, "*");
+  return;
+}
+
+// 3. Attach Bearer token & proxy to Backend Gateway (Secondary Allowlist Enforced)
+const res = await fetch(data.endpoint, {
+  method: data.method,
+  headers: { "Content-Type": "application/json", Authorization: \`Bearer \${getAuthToken()}\` },
+  body: data.queryPayload ? JSON.stringify(data.queryPayload) : undefined,
+});`}
+                          </pre>
+                        </div>
                       </div>
                     </div>
                   )}
@@ -431,7 +542,19 @@ async function CaseStudyContent({
                     </div>
                   </div>
                 )}
-                {slug === "genai-document-visualization-workspace" && <GenAiStreamDemo />}
+                {slug === "genai-document-visualization-workspace" && (
+                  <div className="space-y-8">
+                    <GenBISimulator />
+                    <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800">
+                      <div className="mb-3">
+                        <span className="text-xs font-mono font-bold text-zinc-500 uppercase tracking-wider">
+                          Companion Simulator: Token Stream & Query Cache Engine
+                        </span>
+                      </div>
+                      <GenAiStreamDemo />
+                    </div>
+                  </div>
+                )}
                 {slug === "enterprise-hierarchical-state-engine" && <HierarchyStateDemo />}
                 {slug === "chrome-extension-architecture" && <FirewallSimulator />}
               </CardContent>

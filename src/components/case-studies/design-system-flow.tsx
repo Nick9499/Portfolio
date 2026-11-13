@@ -232,31 +232,33 @@ export function DesignSystemFlow() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-1">
-        <div>
-          <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-            <span>Design System Migration Pipeline</span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-8 pb-2">
+        <div className="space-y-1 max-w-xl">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+              Design System Migration Pipeline
+            </h3>
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold whitespace-nowrap shrink-0">
               Interactive Graph
             </span>
-          </h3>
-          <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
+          </div>
+          <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
             Architectural sequence from Figma design tokens to Material-UI v4 deprecation and React 19 modernization.
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-sky-500" /> Foundation
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono text-zinc-500 dark:text-zinc-400 shrink-0 md:justify-end">
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            <span className="h-2 w-2 rounded-full bg-sky-500 shrink-0" /> Foundation
           </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-amber-500" /> Rollout
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            <span className="h-2 w-2 rounded-full bg-amber-500 shrink-0" /> Rollout
           </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-purple-500" /> Rich Text
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            <span className="h-2 w-2 rounded-full bg-purple-500 shrink-0" /> Rich Text
           </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" /> Audit & Win
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" /> Audit & Win
           </span>
         </div>
       </div>
