@@ -20,8 +20,12 @@ import {
   ExternalLink,
   X,
 } from "lucide-react"
-import { Badge as AstryxBadge } from "@astryxdesign/core/Badge"
-import { Tooltip as AstryxTooltip } from "@astryxdesign/core/Tooltip"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 interface TeamMember {
   id: string
@@ -46,42 +50,42 @@ const SLASH_COMMANDS: SlashCommand[] = [
     label: "/task",
     sublabel: "Interactive task checkbox",
     icon: CheckSquare,
-    iconColor: "text-emerald-500",
+    iconColor: "text-console-accent",
   },
   {
     type: "bullet",
     label: "/bullet",
     sublabel: "Unordered bullet list",
     icon: List,
-    iconColor: "text-zinc-600 dark:text-zinc-400",
+    iconColor: "text-muted-ink",
   },
   {
     type: "number",
     label: "/number",
     sublabel: "Numbered sequence",
     icon: ListOrdered,
-    iconColor: "text-zinc-600 dark:text-zinc-400",
+    iconColor: "text-muted-ink",
   },
   {
     type: "code",
     label: "/code",
     sublabel: "Syntax highlighted block",
     icon: FileCode,
-    iconColor: "text-zinc-600 dark:text-zinc-400",
+    iconColor: "text-muted-ink",
   },
   {
     type: "callout",
     label: "/callout",
     sublabel: "Architecture notice box",
     icon: AlertCircle,
-    iconColor: "text-emerald-600 dark:text-emerald-400",
+    iconColor: "text-cool",
   },
   {
     type: "mention",
     label: "@mention",
     sublabel: "Tag a team member",
     icon: AtSign,
-    iconColor: "text-emerald-600 dark:text-emerald-400",
+    iconColor: "text-console-accent",
   },
 ]
 
@@ -91,7 +95,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Sarah Chen",
     email: "sarah.chen@taghash.io",
     role: "Lead Product Designer",
-    avatarColor: "bg-pink-600 text-white",
+    avatarColor: "bg-accent-soft text-console-accent border border-rule-2",
     initials: "SC",
   },
   {
@@ -99,7 +103,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Alex Rivera",
     email: "alex.rivera@taghash.io",
     role: "Staff Backend Architect",
-    avatarColor: "bg-blue-600 text-white",
+    avatarColor: "bg-cool-soft text-cool border border-rule-2",
     initials: "AR",
   },
   {
@@ -107,7 +111,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Priya Sharma",
     email: "priya.sharma@taghash.io",
     role: "Senior QA Automation",
-    avatarColor: "bg-purple-600 text-white",
+    avatarColor: "bg-ok-soft text-ok border border-rule-2",
     initials: "PS",
   },
   {
@@ -115,7 +119,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Marcus Vance",
     email: "marcus.v@taghash.io",
     role: "DevOps & SRE Lead",
-    avatarColor: "bg-emerald-600 text-white",
+    avatarColor: "bg-paper-3 text-ink border border-rule-2",
     initials: "MV",
   },
   {
@@ -123,7 +127,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Elena Rostova",
     email: "elena.r@taghash.io",
     role: "Chrome Extension Lead",
-    avatarColor: "bg-amber-600 text-white",
+    avatarColor: "bg-accent-soft text-console-accent border border-rule-2",
     initials: "ER",
   },
   {
@@ -131,7 +135,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "David Kim",
     email: "david.kim@taghash.io",
     role: "Senior Frontend Engineer",
-    avatarColor: "bg-indigo-600 text-white",
+    avatarColor: "bg-cool-soft text-cool border border-rule-2",
     initials: "DK",
   },
   {
@@ -139,7 +143,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Maya Patel",
     email: "maya.patel@taghash.io",
     role: "Design Systems Engineer",
-    avatarColor: "bg-rose-600 text-white",
+    avatarColor: "bg-ok-soft text-ok border border-rule-2",
     initials: "MP",
   },
   {
@@ -147,7 +151,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Lucas Zhang",
     email: "lucas.z@taghash.io",
     role: "Principal Product Manager",
-    avatarColor: "bg-teal-600 text-white",
+    avatarColor: "bg-paper-3 text-ink border border-rule-2",
     initials: "LZ",
   },
   {
@@ -155,7 +159,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Amara Okafor",
     email: "amara.o@taghash.io",
     role: "Application Security Lead",
-    avatarColor: "bg-red-600 text-white",
+    avatarColor: "bg-accent-soft text-console-accent border border-rule-2",
     initials: "AO",
   },
   {
@@ -163,7 +167,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Liam O'Connor",
     email: "liam.oc@taghash.io",
     role: "Core Infrastructure Architect",
-    avatarColor: "bg-cyan-600 text-white",
+    avatarColor: "bg-cool-soft text-cool border border-rule-2",
     initials: "LO",
   },
   {
@@ -171,7 +175,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Sofia Gomez",
     email: "sofia.g@taghash.io",
     role: "Full Stack Engineer",
-    avatarColor: "bg-violet-600 text-white",
+    avatarColor: "bg-ok-soft text-ok border border-rule-2",
     initials: "SG",
   },
   {
@@ -179,7 +183,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Kenji Sato",
     email: "kenji.s@taghash.io",
     role: "Performance & Observability",
-    avatarColor: "bg-orange-600 text-white",
+    avatarColor: "bg-paper-3 text-ink border border-rule-2",
     initials: "KS",
   },
 ]
@@ -963,32 +967,35 @@ export function TipTapPlayground() {
   )
 
   return (
+    <TooltipProvider delayDuration={150}>
       <div className="space-y-6">
         {/* Top Comparison Toggle Bar */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50">
+        <div className="console-well flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-4 rounded-xl">
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-mono text-xs font-medium text-emerald-700 dark:text-emerald-400">
+              <span className="font-mono text-xs font-medium text-cool">
                 Rich Text Engine Architecture
               </span>
-              <AstryxBadge variant="neutral" label="TipTap Canvas" />
+              <span className="console-chip">
+                TipTap Canvas
+              </span>
             </div>
-            <h3 className="text-base font-semibold text-zinc-950 dark:text-zinc-100 mt-1">
+            <h3 className="font-display text-base font-medium tracking-[-0.015em] text-ink mt-1">
               Headless TipTap (ProseMirror) vs Legacy Quill
             </h3>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
-              Live WYSIWYG editor input. Test bold, lists, checkboxes, and type <kbd className="px-1 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800 font-mono text-[10px]">@</kbd> for team mentions or <kbd className="px-1 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800 font-mono text-[10px]">/</kbd> for commands.
+            <p className="text-xs text-ink-2 mt-0.5">
+              Live WYSIWYG editor input. Test bold, lists, checkboxes, and type <kbd className="px-1 py-0.5 rounded bg-paper border border-rule font-mono text-[10px] text-ink">@</kbd> for team mentions or <kbd className="px-1 py-0.5 rounded bg-paper border border-rule font-mono text-[10px] text-ink">/</kbd> for commands.
             </p>
           </div>
 
-          <div className="inline-flex rounded-lg border border-zinc-200 bg-zinc-200/60 p-1 dark:border-zinc-800 dark:bg-zinc-900 self-start sm:self-auto shrink-0">
+          <div className="inline-flex rounded-lg border border-rule bg-paper-2 p-1 self-start sm:self-auto shrink-0">
             <button
               type="button"
               onClick={() => setActiveEngine("tiptap")}
               className={`rounded-md px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
                 activeEngine === "tiptap"
-                  ? "bg-white text-emerald-700 border border-emerald-500/30 dark:bg-emerald-500/20 dark:text-emerald-300"
-                  : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-200"
+                  ? "bg-paper text-console-accent border border-rule-2"
+                  : "text-muted-ink hover:text-ink"
               }`}
             >
               TipTap (Modern)
@@ -998,8 +1005,8 @@ export function TipTapPlayground() {
               onClick={() => setActiveEngine("quill")}
               className={`rounded-md px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
                 activeEngine === "quill"
-                  ? "bg-white text-zinc-950 border border-zinc-300 dark:bg-zinc-800 dark:text-zinc-100 dark:border-zinc-700"
-                  : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-200"
+                  ? "bg-paper text-ink border border-rule-2"
+                  : "text-muted-ink hover:text-ink"
               }`}
             >
               Legacy Quill (v1)
@@ -1008,203 +1015,230 @@ export function TipTapPlayground() {
         </div>
 
         {/* Telemetry Metric Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-xs">
-            <div className="text-[11px] font-mono text-zinc-500">Bundle Size (Gzip)</div>
-            <div className="text-base font-bold text-zinc-900 dark:text-zinc-100 mt-0.5">
+        <div className="console-panels grid-cols-2 sm:grid-cols-4 rounded-xl overflow-hidden">
+          <div className="console-panel-cell p-3.5">
+            <div className="text-[11px] font-mono text-muted-ink">Bundle Size (Gzip)</div>
+            <div className="console-measured text-base font-medium text-ink mt-0.5">
               {activeEngine === "tiptap" ? "127 KB (-58.9%)" : "310 KB (Monolithic)"}
             </div>
-            <div className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 mt-1">
+            <div className={`text-[10px] font-mono mt-1 ${activeEngine === "tiptap" ? "text-ok" : "text-muted-ink"}`}>
               {activeEngine === "tiptap" ? "Tree-shakable extensions" : "Heavy global stylesheets"}
             </div>
           </div>
 
-          <div className="p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-xs">
-            <div className="text-[11px] font-mono text-zinc-500">Keystroke Latency</div>
-            <div className="text-base font-bold text-zinc-900 dark:text-zinc-100 mt-0.5">
+          <div className="console-panel-cell p-3.5">
+            <div className="text-[11px] font-mono text-muted-ink">Keystroke Latency</div>
+            <div className="console-measured text-base font-medium text-ink mt-0.5">
               {activeEngine === "tiptap" ? "< 8ms (4.7x faster)" : "38ms (DOM Thrashing)"}
             </div>
-            <div className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 mt-1">
+            <div className={`text-[10px] font-mono mt-1 ${activeEngine === "tiptap" ? "text-ok" : "text-muted-ink"}`}>
               {activeEngine === "tiptap" ? "Isolated AST state updates" : "Parent sidebar re-renders"}
             </div>
           </div>
 
-          <div className="p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-xs">
-            <div className="text-[11px] font-mono text-zinc-500">Runtime CSS Overhead</div>
-            <div className="text-base font-bold text-zinc-900 dark:text-zinc-100 mt-0.5">
+          <div className="console-panel-cell p-3.5">
+            <div className="text-[11px] font-mono text-muted-ink">Runtime CSS Overhead</div>
+            <div className="console-measured text-base font-medium text-ink mt-0.5">
               {activeEngine === "tiptap" ? "0 ms (Tailwind)" : "45 ms (MUI JSS Inject)"}
             </div>
-            <div className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 mt-1">
+            <div className={`text-[10px] font-mono mt-1 ${activeEngine === "tiptap" ? "text-ok" : "text-muted-ink"}`}>
               {activeEngine === "tiptap" ? "Zero runtime CSS-in-JS" : "Blocks React 19 compiler"}
             </div>
           </div>
 
-          <div className="p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-xs">
-            <div className="text-[11px] font-mono text-zinc-500">React Core Version</div>
-            <div className="text-base font-bold text-zinc-900 dark:text-zinc-100 mt-0.5">
+          <div className="console-panel-cell p-3.5">
+            <div className="text-[11px] font-mono text-muted-ink">React Core Version</div>
+            <div className="console-measured text-base font-medium text-ink mt-0.5">
               {activeEngine === "tiptap" ? "React 19 (Unblocked)" : "React 17 (Pinned by MUI)"}
             </div>
-            <div className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 mt-1">
+            <div className={`text-[10px] font-mono mt-1 ${activeEngine === "tiptap" ? "text-ok" : "text-muted-ink"}`}>
               {activeEngine === "tiptap" ? "Server actions & Auto-memo" : "Blocked by legacy JSS hooks"}
             </div>
           </div>
         </div>
 
         {/* Unified Rich Text Editor Container */}
-        <div className="relative rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 overflow-hidden shadow-md transition-colors">
-          {/* Toolbar with Astryx Tooltips */}
-          <div className="flex flex-wrap items-center gap-1 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/90 dark:bg-zinc-900/60 p-2 text-xs">
+        <div className="relative rounded-xl border border-rule bg-paper overflow-hidden transition-colors">
+          {/* Toolbar with shadcn Tooltips */}
+          <div className="flex flex-wrap items-center gap-1 border-b border-rule bg-paper-2 p-2 text-xs">
             {/* Bold */}
-            <AstryxTooltip content="Bold (Ctrl+B)" placement="below" delay={150}>
-              <button
-                type="button"
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => formatText("bold")}
-                className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
-                aria-label="Bold"
-              >
-                <Bold className="w-4 h-4" />
-              </button>
-            </AstryxTooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => formatText("bold")}
+                  className="p-1.5 rounded text-ink-2 hover:bg-paper-3 hover:text-ink transition-colors cursor-pointer"
+                  aria-label="Bold"
+                >
+                  <Bold className="w-4 h-4" />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="bottom">Bold (Ctrl+B)</TooltipContent>
+            </Tooltip>
 
             {/* Italic */}
-            <AstryxTooltip content="Italic (Ctrl+I)" placement="below" delay={150}>
-              <button
-                type="button"
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => formatText("italic")}
-                className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
-                aria-label="Italic"
-              >
-                <Italic className="w-4 h-4" />
-              </button>
-            </AstryxTooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => formatText("italic")}
+                  className="p-1.5 rounded text-ink-2 hover:bg-paper-3 hover:text-ink transition-colors cursor-pointer"
+                  aria-label="Italic"
+                >
+                  <Italic className="w-4 h-4" />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="bottom">Italic (Ctrl+I)</TooltipContent>
+            </Tooltip>
 
             {/* Strikethrough */}
-            <AstryxTooltip content="Strikethrough" placement="below" delay={150}>
-              <button
-                type="button"
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => formatText("strikeThrough")}
-                className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
-                aria-label="Strikethrough"
-              >
-                <Strikethrough className="w-4 h-4" />
-              </button>
-            </AstryxTooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => formatText("strikeThrough")}
+                  className="p-1.5 rounded text-ink-2 hover:bg-paper-3 hover:text-ink transition-colors cursor-pointer"
+                  aria-label="Strikethrough"
+                >
+                  <Strikethrough className="w-4 h-4" />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="bottom">Strikethrough</TooltipContent>
+            </Tooltip>
 
             {/* Inline Code */}
-            <AstryxTooltip content="Inline Code (`code`)" placement="below" delay={150}>
-              <button
-                type="button"
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => {
-                  const sel = window.getSelection()?.toString() || "code"
-                  insertHtmlAtCursor(
-                    `<code style="background: rgba(14, 165, 233, 0.1); color: #0284c7; padding: 0.1rem 0.35rem; border-radius: 0.25rem; font-family: monospace; font-size: 0.8em;">${sel}</code>&nbsp;`
-                  )
-                }}
-                className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
-                aria-label="Inline Code"
-              >
-                <Code className="w-4 h-4" />
-              </button>
-            </AstryxTooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => {
+                    const sel = window.getSelection()?.toString() || "code"
+                    insertHtmlAtCursor(
+                      `<code style="background: rgba(14, 165, 233, 0.1); color: #0284c7; padding: 0.1rem 0.35rem; border-radius: 0.25rem; font-family: monospace; font-size: 0.8em;">${sel}</code>&nbsp;`
+                    )
+                  }}
+                  className="p-1.5 rounded text-ink-2 hover:bg-paper-3 hover:text-ink transition-colors cursor-pointer"
+                  aria-label="Inline Code"
+                >
+                  <Code className="w-4 h-4" />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="bottom">Inline Code (`code`)</TooltipContent>
+            </Tooltip>
 
-            <div className="h-4 w-px bg-zinc-300 dark:bg-zinc-800 mx-1.5" />
+            <div className="h-4 w-px bg-rule mx-1.5" />
 
             {/* Bullet List */}
-            <AstryxTooltip content="Bullet List (•)" placement="below" delay={150}>
-              <button
-                type="button"
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={handleInsertBulletList}
-                className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
-                aria-label="Bullet List"
-              >
-                <List className="w-4 h-4" />
-              </button>
-            </AstryxTooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={handleInsertBulletList}
+                  className="p-1.5 rounded text-ink-2 hover:bg-paper-3 hover:text-ink transition-colors cursor-pointer"
+                  aria-label="Bullet List"
+                >
+                  <List className="w-4 h-4" />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="bottom">Bullet List (•)</TooltipContent>
+            </Tooltip>
 
             {/* Ordered List */}
-            <AstryxTooltip content="Numbered List (1.)" placement="below" delay={150}>
-              <button
-                type="button"
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={handleInsertNumberedList}
-                className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
-                aria-label="Numbered List"
-              >
-                <ListOrdered className="w-4 h-4" />
-              </button>
-            </AstryxTooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={handleInsertNumberedList}
+                  className="p-1.5 rounded text-ink-2 hover:bg-paper-3 hover:text-ink transition-colors cursor-pointer"
+                  aria-label="Numbered List"
+                >
+                  <ListOrdered className="w-4 h-4" />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="bottom">Numbered List (1.)</TooltipContent>
+            </Tooltip>
 
             {/* Checklist */}
-            <AstryxTooltip content="Task Checklist ([ ])" placement="below" delay={150}>
-              <button
-                type="button"
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={handleInsertChecklist}
-                className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
-                aria-label="Task Checklist"
-              >
-                <CheckSquare className="w-4 h-4" />
-              </button>
-            </AstryxTooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={handleInsertChecklist}
+                  className="p-1.5 rounded text-ink-2 hover:bg-paper-3 hover:text-ink transition-colors cursor-pointer"
+                  aria-label="Task Checklist"
+                >
+                  <CheckSquare className="w-4 h-4" />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="bottom">Task Checklist ([ ])</TooltipContent>
+            </Tooltip>
 
-            <div className="h-4 w-px bg-zinc-300 dark:bg-zinc-800 mx-1.5" />
+            <div className="h-4 w-px bg-rule mx-1.5" />
 
             {/* Mention Member (@) Button */}
-            <AstryxTooltip content="Mention Teammate (@)" placement="below" delay={150}>
-              <button
-                ref={mentionTriggerRef}
-                type="button"
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => {
-                  saveCurrentRange()
-                  setShowMentionPopover(!showMentionPopover)
-                  setSelectedMentionIndex(0)
-                  setShowSlashPopover(false)
-                  setMentionSearch("")
-                }}
-                className={`flex items-center gap-1 px-2 py-1 rounded text-xs transition-colors cursor-pointer ${
-                  showMentionPopover
-                    ? "bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 font-medium"
-                    : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800"
-                }`}
-                aria-label="Mention Member"
-              >
-                <AtSign className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                <span className="font-mono text-[11px]">@mention</span>
-              </button>
-            </AstryxTooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  ref={mentionTriggerRef}
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => {
+                    saveCurrentRange()
+                    setShowMentionPopover(!showMentionPopover)
+                    setSelectedMentionIndex(0)
+                    setShowSlashPopover(false)
+                    setMentionSearch("")
+                  }}
+                  className={`flex items-center gap-1 px-2 py-1 rounded text-xs transition-colors cursor-pointer ${
+                    showMentionPopover
+                      ? "bg-accent-soft text-console-accent border border-rule-2 font-medium"
+                      : "text-ink-2 hover:bg-paper-3 hover:text-ink"
+                  }`}
+                  aria-label="Mention Member"
+                >
+                  <AtSign className="w-3.5 h-3.5 text-console-accent" />
+                  <span className="font-mono text-[11px]">@mention</span>
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="bottom">Mention Teammate (@)</TooltipContent>
+            </Tooltip>
 
             {/* Slash Commands (/) Button */}
-            <AstryxTooltip content="Block Commands (/)" placement="below" delay={150}>
-              <button
-                ref={slashTriggerRef}
-                type="button"
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => {
-                  saveCurrentRange()
-                  setShowSlashPopover(!showSlashPopover)
-                  setSelectedSlashIndex(0)
-                  setShowMentionPopover(false)
-                }}
-                className={`flex items-center gap-1 px-2 py-1 rounded text-xs transition-colors cursor-pointer ${
-                  showSlashPopover
-                    ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 font-medium"
-                    : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800"
-                }`}
-                aria-label="Block Commands"
-              >
-                <Command className="w-3.5 h-3.5 text-zinc-600 dark:text-zinc-400" />
-                <span className="font-mono text-[11px]">/ commands</span>
-              </button>
-            </AstryxTooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  ref={slashTriggerRef}
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => {
+                    saveCurrentRange()
+                    setShowSlashPopover(!showSlashPopover)
+                    setSelectedSlashIndex(0)
+                    setShowMentionPopover(false)
+                  }}
+                  className={`flex items-center gap-1 px-2 py-1 rounded text-xs transition-colors cursor-pointer ${
+                    showSlashPopover
+                      ? "bg-cool-soft text-cool border border-rule-2 font-medium"
+                      : "text-ink-2 hover:bg-paper-3 hover:text-ink"
+                  }`}
+                  aria-label="Block Commands"
+                >
+                  <Command className="w-3.5 h-3.5 text-cool" />
+                  <span className="font-mono text-[11px]">/ commands</span>
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="bottom">Block Commands (/)</TooltipContent>
+            </Tooltip>
 
             <div className="ml-auto flex items-center gap-2">
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400">
+              <span className="console-chip">
                 {activeEngine === "tiptap" ? "ProseMirror AST" : "Legacy Quill"}
               </span>
             </div>
@@ -1219,10 +1253,10 @@ export function TipTapPlayground() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.98 }}
                 transition={{ duration: 0.15 }}
-                className="absolute top-12 left-4 sm:left-8 z-30 w-[380px] sm:w-[420px] max-w-[calc(100%-2rem)] rounded-xl border border-zinc-200 bg-white p-3 shadow-xl dark:border-zinc-800 dark:bg-zinc-900"
+                className="absolute top-12 left-4 sm:left-8 z-30 w-[380px] sm:w-[420px] max-w-[calc(100%-2rem)] rounded-xl border border-rule-2 bg-paper p-3 shadow-xl"
               >
-                <div className="flex items-center gap-2 px-1.5 pb-2.5 mb-1.5 border-b border-zinc-100 dark:border-zinc-800">
-                  <Search className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                <div className="flex items-center gap-2 px-1.5 pb-2.5 mb-1.5 border-b border-rule">
+                  <Search className="w-3.5 h-3.5 text-muted-ink shrink-0" />
                   <input
                     type="text"
                     value={mentionSearch}
@@ -1264,7 +1298,7 @@ export function TipTapPlayground() {
                       }
                     }}
                     placeholder="Search people by name or email..."
-                    className="w-full bg-transparent text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none placeholder:text-zinc-400"
+                    className="w-full bg-transparent text-xs text-ink focus:outline-none placeholder:text-muted-ink"
                     autoFocus
                   />
                   <button
@@ -1274,7 +1308,7 @@ export function TipTapPlayground() {
                       setShowMentionPopover(false)
                       restoreSavedRange()
                     }}
-                    className="p-0.5 rounded text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 transition-colors shrink-0"
+                    className="p-0.5 rounded text-muted-ink hover:text-ink transition-colors shrink-0 cursor-pointer"
                     aria-label="Close"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -1283,7 +1317,7 @@ export function TipTapPlayground() {
 
                 <div className="max-h-72 sm:max-h-80 overflow-y-auto hover-scrollbar px-1.5 py-1 space-y-1">
                   {filteredMembers.length === 0 ? (
-                    <div className="text-center py-4 text-xs text-zinc-500 font-mono">
+                    <div className="text-center py-4 text-xs text-muted-ink font-mono">
                       No team members found
                     </div>
                   ) : (
@@ -1301,34 +1335,34 @@ export function TipTapPlayground() {
                           onClick={() => selectMention(member)}
                           className={`w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-lg text-left transition-colors group cursor-pointer ${
                             isSelected
-                              ? "bg-emerald-500/10 text-zinc-950 dark:text-zinc-100 ring-1 ring-emerald-500/40"
-                              : "hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                              ? "bg-accent-soft text-ink ring-1 ring-inset ring-rule-2"
+                              : "hover:bg-paper-2"
                           }`}
                         >
                           <div className="flex items-center gap-3 min-w-0 flex-1">
                             {/* Avatar */}
                             <div
-                              className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0 shadow-xs ${member.avatarColor}`}
+                              className={`w-8 h-8 rounded-full flex items-center justify-center font-medium text-xs shrink-0 ${member.avatarColor}`}
                             >
                               {member.initials}
                             </div>
 
                             {/* Details */}
                             <div className="flex-1 min-w-0">
-                              <div className="text-xs font-bold text-zinc-900 dark:text-zinc-100 truncate flex items-center gap-1.5">
+                              <div className="text-xs font-medium text-ink truncate flex items-center gap-1.5">
                                 <span className="shrink-0">{member.name}</span>
-                                <span className="text-[10px] font-mono text-zinc-400 dark:text-zinc-500 font-normal truncate">
+                                <span className="text-[10px] font-mono text-muted-ink font-normal truncate">
                                   • {member.role}
                                 </span>
                               </div>
-                              <div className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 truncate mt-0.5">
+                              <div className="text-[11px] font-mono text-muted-ink truncate mt-0.5">
                                 {member.email}
                               </div>
                             </div>
                           </div>
 
                           {isSelected && (
-                            <span className="font-mono text-[10px] text-emerald-700 dark:text-emerald-400 bg-emerald-500/15 px-1.5 py-0.5 rounded shrink-0 ml-1.5">
+                            <span className="console-chip-amber shrink-0 ml-1.5">
                               ↵
                             </span>
                           )}
@@ -1338,7 +1372,7 @@ export function TipTapPlayground() {
                   )}
                 </div>
 
-                <div className="pt-2 mt-2 border-t border-zinc-100 dark:border-zinc-800 text-[10px] font-mono text-zinc-400 flex items-center justify-between px-1.5">
+                <div className="pt-2 mt-2 border-t border-rule text-[10px] font-mono text-muted-ink flex items-center justify-between px-1.5">
                   <span>↑↓ to navigate</span>
                   <span>↵ select • Esc</span>
                 </div>
@@ -1355,9 +1389,9 @@ export function TipTapPlayground() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.98 }}
                 transition={{ duration: 0.15 }}
-                className="absolute top-12 left-12 sm:left-32 z-30 w-80 sm:w-[340px] max-w-[calc(100%-2rem)] rounded-xl border border-zinc-200 bg-white p-2.5 shadow-xl dark:border-zinc-800 dark:bg-zinc-900"
+                className="absolute top-12 left-12 sm:left-32 z-30 w-80 sm:w-[340px] max-w-[calc(100%-2rem)] rounded-xl border border-rule-2 bg-paper p-2.5 shadow-xl"
               >
-                <div className="text-[11px] font-mono font-medium text-emerald-700 dark:text-emerald-400 px-1.5 py-1 mb-1">
+                <div className="text-[11px] font-mono font-medium text-cool px-1.5 py-1 mb-1">
                   Insert Block Element
                 </div>
 
@@ -1377,20 +1411,20 @@ export function TipTapPlayground() {
                         onClick={() => handleSelectSlashCommand(cmd.type)}
                         className={`w-full flex items-center justify-between gap-2.5 px-2.5 py-1.5 rounded-lg text-left transition-colors text-xs cursor-pointer ${
                           isSelected
-                            ? "bg-emerald-500/10 text-zinc-950 dark:text-zinc-100 ring-1 ring-emerald-500/40 font-medium"
-                            : "hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200"
+                            ? "bg-accent-soft text-ink ring-1 ring-inset ring-rule-2 font-medium"
+                            : "hover:bg-paper-2 text-ink"
                         }`}
                       >
                         <div className="flex items-center gap-2.5">
                           <IconComponent className={`w-4 h-4 ${cmd.iconColor}`} />
                           <div>
                             <div className="font-medium">{cmd.label}</div>
-                            <div className="text-[10px] text-zinc-500">{cmd.sublabel}</div>
+                            <div className="text-[10px] text-muted-ink">{cmd.sublabel}</div>
                           </div>
                         </div>
 
                         {isSelected && (
-                          <span className="font-mono text-[10px] text-emerald-700 dark:text-emerald-400 bg-emerald-500/15 px-1.5 py-0.5 rounded shrink-0">
+                          <span className="console-chip-amber shrink-0">
                             ↵
                           </span>
                         )}
@@ -1399,7 +1433,7 @@ export function TipTapPlayground() {
                   })}
                 </div>
 
-                <div className="pt-2 mt-1 border-t border-zinc-100 dark:border-zinc-800 text-[10px] font-mono text-zinc-400 flex items-center justify-between px-1.5">
+                <div className="pt-2 mt-1 border-t border-rule text-[10px] font-mono text-muted-ink flex items-center justify-between px-1.5">
                   <span>↑↓ to navigate</span>
                   <span>↵ select • Esc</span>
                 </div>
@@ -1410,56 +1444,56 @@ export function TipTapPlayground() {
           {/* THE SINGLE UNIFIED CONTENTEDITABLE INPUT CANVAS */}
           <div className="relative">
             {isEmpty && (
-              <div className="pointer-events-none absolute top-5 left-5 right-5 select-none text-zinc-400 dark:text-zinc-500 font-sans leading-relaxed z-10">
+              <div className="pointer-events-none absolute top-5 left-5 right-5 select-none text-muted-ink font-sans leading-relaxed z-10">
                 {/* Primary inline line (aligned with initial cursor) */}
-                <div className="flex items-center gap-1.5 text-sm text-zinc-400 dark:text-zinc-500">
+                <div className="flex items-center gap-1.5 text-sm text-muted-ink">
                   <span>Type</span>
-                  <kbd className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700/60 font-mono text-xs text-zinc-900 dark:text-zinc-100 font-medium">
+                  <kbd className="px-1.5 py-0.5 rounded bg-paper-2 border border-rule font-mono text-xs text-ink font-medium">
                     /
                   </kbd>
                   <span>for block commands,</span>
-                  <kbd className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700/60 font-mono text-xs text-emerald-700 dark:text-emerald-400 font-medium">
+                  <kbd className="px-1.5 py-0.5 rounded bg-paper-2 border border-rule font-mono text-xs text-console-accent font-medium">
                     @
                   </kbd>
                   <span>to mention teammates, or start writing...</span>
                 </div>
 
                 {/* Feature overview guide cards */}
-                <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800/60 space-y-2">
-                  <div className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500 font-medium">
+                <div className="mt-4 pt-3 border-t border-rule space-y-2">
+                  <div className="text-[11px] font-mono text-muted-ink font-medium">
                     TipTap Engine Features
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono text-zinc-500 dark:text-zinc-400">
-                    <div className="flex items-center gap-2 p-2 rounded-lg bg-zinc-50/80 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/60">
-                      <CheckSquare className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono text-muted-ink">
+                    <div className="flex items-center gap-2 p-2 rounded-lg bg-paper-2 border border-rule">
+                      <CheckSquare className="w-4 h-4 text-console-accent shrink-0" />
                       <div>
-                        <div className="font-medium text-zinc-800 dark:text-zinc-200">/task</div>
-                        <div className="text-[10px] text-zinc-500">Task checkboxes with toggleable strikethrough</div>
+                        <div className="font-medium text-ink">/task</div>
+                        <div className="text-[10px] text-muted-ink">Task checkboxes with toggleable strikethrough</div>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 p-2 rounded-lg bg-zinc-50/80 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/60">
-                      <AtSign className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <div className="flex items-center gap-2 p-2 rounded-lg bg-paper-2 border border-rule">
+                      <AtSign className="w-4 h-4 text-console-accent shrink-0" />
                       <div>
-                        <div className="font-medium text-zinc-800 dark:text-zinc-200">@mention</div>
-                        <div className="text-[10px] text-zinc-500">12 team members with ↑↓ keyboard nav &amp; search</div>
+                        <div className="font-medium text-ink">@mention</div>
+                        <div className="text-[10px] text-muted-ink">12 team members with ↑↓ keyboard nav &amp; search</div>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 p-2 rounded-lg bg-zinc-50/80 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/60">
-                      <List className="w-4 h-4 text-zinc-600 dark:text-zinc-400 shrink-0" />
+                    <div className="flex items-center gap-2 p-2 rounded-lg bg-paper-2 border border-rule">
+                      <List className="w-4 h-4 text-cool shrink-0" />
                       <div>
-                        <div className="font-medium text-zinc-800 dark:text-zinc-200">/bullet &amp; /number</div>
-                        <div className="text-[10px] text-zinc-500">Enter creates next, Double Enter exits to new line</div>
+                        <div className="font-medium text-ink">/bullet &amp; /number</div>
+                        <div className="text-[10px] text-muted-ink">Enter creates next, Double Enter exits to new line</div>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 p-2 rounded-lg bg-zinc-50/80 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/60">
-                      <FileCode className="w-4 h-4 text-zinc-600 dark:text-zinc-400 shrink-0" />
+                    <div className="flex items-center gap-2 p-2 rounded-lg bg-paper-2 border border-rule">
+                      <FileCode className="w-4 h-4 text-cool shrink-0" />
                       <div>
-                        <div className="font-medium text-zinc-800 dark:text-zinc-200">/code &amp; /callout</div>
-                        <div className="text-[10px] text-zinc-500">Syntax highlighted blocks &amp; notice boxes</div>
+                        <div className="font-medium text-ink">/code &amp; /callout</div>
+                        <div className="text-[10px] text-muted-ink">Syntax highlighted blocks &amp; notice boxes</div>
                       </div>
                     </div>
                   </div>
@@ -1487,32 +1521,33 @@ export function TipTapPlayground() {
                 updateMetrics()
                 saveCurrentRange()
               }}
-              className="min-h-[300px] max-h-[500px] overflow-y-auto hover-scrollbar p-5 text-sm leading-relaxed text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-0 selection:bg-emerald-500/20"
+              className="min-h-[300px] max-h-[500px] overflow-y-auto hover-scrollbar p-5 text-sm leading-relaxed text-ink focus:outline-none focus:ring-0 selection:bg-accent-soft"
             />
           </div>
 
           {/* Bottom Live Telemetry Status Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-950/70 px-4 py-2.5 text-xs text-zinc-500 gap-2">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between border-t border-rule bg-paper-2 px-4 py-2.5 text-xs text-muted-ink gap-2">
             <div className="flex items-center gap-3">
-              <span className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              <span className="flex items-center gap-1.5 text-ok font-medium">
+                <span className="h-2 w-2 rounded-full bg-ok" />
                 TipTap Headless Core Active
               </span>
-              <span className="hidden sm:inline text-zinc-400 dark:text-zinc-600">•</span>
-              <span className="text-zinc-600 dark:text-zinc-400 text-[11px]">
+              <span className="hidden sm:inline text-muted-ink">•</span>
+              <span className="text-ink-2 text-[11px]">
                 Direct WYSIWYG Input Canvas
               </span>
             </div>
 
-            <div className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400 flex items-center gap-3">
+            <div className="console-measured text-[11px] text-muted-ink flex items-center gap-3">
               <span>Characters: {charCount}</span>
               <span>•</span>
-              <span className="text-emerald-600 dark:text-emerald-400 font-bold">
+              <span className="text-ok font-medium">
                 Latency: {activeEngine === "tiptap" ? "<8ms" : "38ms"}
               </span>
             </div>
           </div>
         </div>
       </div>
+    </TooltipProvider>
   )
 }

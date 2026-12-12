@@ -1,8 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { Badge as AstryxBadge } from "@astryxdesign/core/Badge"
-import { Button as AstryxButton } from "@astryxdesign/core/Button"
 import { Flame, Gauge, RefreshCw, Zap } from "lucide-react"
 
 export function DesignSystemDemo() {
@@ -24,16 +22,16 @@ export function DesignSystemDemo() {
 
   const themeColors = {
     zinc: {
-      primary: "bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200",
-      accent: "border-zinc-300 bg-zinc-100 text-zinc-800 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100",
+      primary: "bg-paper-3 text-ink border border-rule-2 hover:bg-paper",
+      accent: "console-chip console-measured",
     },
     emerald: {
-      primary: "bg-emerald-600 text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400",
-      accent: "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+      primary: "bg-console-accent text-accent-ink hover:opacity-90",
+      accent: "console-chip console-chip-amber console-measured",
     },
     contrast: {
-      primary: "bg-black text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200",
-      accent: "border-zinc-900 bg-zinc-950 text-white dark:border-zinc-100 dark:bg-white dark:text-zinc-950",
+      primary: "bg-cool-soft text-cool border border-cool hover:opacity-90",
+      accent: "console-chip console-chip-cool console-measured",
     },
   }
 
@@ -42,17 +40,17 @@ export function DesignSystemDemo() {
   return (
     <div className="space-y-6">
       {/* Controls Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 rounded-xl border border-zinc-200 bg-zinc-50/90 p-3.5 sm:p-4 dark:border-zinc-800 dark:bg-zinc-950/70 transition-colors">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 rounded-[10px] border border-rule bg-paper-3 p-3.5 sm:p-4 transition-colors">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400">Architecture:</span>
-          <div className="inline-flex rounded-lg border border-zinc-200 bg-zinc-200/60 p-1 dark:border-zinc-800 dark:bg-zinc-900">
+          <span className="text-xs font-medium text-muted-ink">Architecture:</span>
+          <div className="inline-flex rounded-[6px] border border-rule bg-paper-2 p-1">
             <button
               type="button"
               onClick={() => setActiveSystem("tailwind")}
-              className={`rounded-md px-2.5 sm:px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+              className={`rounded-[4px] px-2.5 sm:px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
                 activeSystem === "tailwind"
-                  ? "bg-white text-emerald-700 border border-emerald-500/30 dark:bg-emerald-500/20 dark:text-emerald-300"
-                  : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-200"
+                  ? "bg-accent-soft text-console-accent"
+                  : "text-muted-ink hover:text-ink"
               }`}
             >
               Tailwind CSS
@@ -60,10 +58,10 @@ export function DesignSystemDemo() {
             <button
               type="button"
               onClick={() => setActiveSystem("mui")}
-              className={`rounded-md px-2.5 sm:px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+              className={`rounded-[4px] px-2.5 sm:px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
                 activeSystem === "mui"
-                  ? "bg-white text-zinc-900 border border-zinc-300 dark:bg-zinc-800 dark:text-zinc-100 dark:border-zinc-700"
-                  : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-200"
+                  ? "bg-paper-3 text-ink"
+                  : "text-muted-ink hover:text-ink"
               }`}
             >
               Legacy MUI v4
@@ -73,7 +71,7 @@ export function DesignSystemDemo() {
 
         <div className="flex items-center justify-between sm:justify-end gap-3 pt-1 sm:pt-0">
           <div className="flex items-center gap-1.5">
-            <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400">Tokens:</span>
+            <span className="text-xs font-medium text-muted-ink">Tokens:</span>
             {(["zinc", "emerald", "contrast"] as const).map((t) => (
               <button
                 key={t}
@@ -82,68 +80,68 @@ export function DesignSystemDemo() {
                 aria-label={`Select ${t} token theme`}
                 className={`h-5 w-5 rounded-full border-2 transition-colors cursor-pointer ${
                   t === "zinc"
-                    ? "bg-zinc-500 dark:bg-zinc-400"
+                    ? "bg-muted-ink"
                     : t === "emerald"
-                    ? "bg-emerald-500"
-                    : "bg-zinc-950 dark:bg-white"
-                } ${activeTheme === t ? "border-emerald-600 dark:border-emerald-400 scale-110" : "border-transparent opacity-60 hover:opacity-100"}`}
+                    ? "bg-console-accent"
+                    : "bg-cool"
+                } ${activeTheme === t ? "border-ink scale-110" : "border-transparent opacity-60 hover:opacity-100"}`}
               />
             ))}
           </div>
 
-          <AstryxButton
-            size="sm"
-            variant="secondary"
+          <button
+            type="button"
             onClick={runBenchmark}
-            isDisabled={isSimulating}
-            isLoading={isSimulating}
-            label="Benchmark"
-            icon={<RefreshCw className="h-3 w-3" />}
-          />
+            disabled={isSimulating}
+            className="console-btn-secondary inline-flex h-8 px-3 text-xs items-center gap-1.5 cursor-pointer disabled:opacity-50"
+          >
+            <RefreshCw className={`h-3 w-3 text-cool ${isSimulating ? "animate-spin" : ""}`} />
+            <span>Benchmark</span>
+          </button>
         </div>
       </div>
 
       {/* Benchmark Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/40 transition-colors">
-          <div className="flex items-center justify-between text-xs font-mono text-zinc-500 dark:text-zinc-400">
+      <div className="console-panels grid-cols-1 sm:grid-cols-3">
+        <div className="console-panel-cell p-4">
+          <div className="flex items-center justify-between text-xs text-muted-ink">
             <span>Client JS Bundle Size</span>
-            <Gauge className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+            <Gauge className="h-4 w-4 text-cool" />
           </div>
-          <div className="mt-2 text-2xl font-semibold tabular-nums font-mono text-zinc-950 dark:text-zinc-50">
+          <div className="console-measured mt-2 text-2xl font-normal text-ink">
             {activeSystem === "tailwind" ? metrics.tailwind.bundle : metrics.mui.bundle}
           </div>
-          <div className="mt-1 text-xs text-zinc-500">
+          <div className="mt-1 text-xs text-muted-ink">
             {activeSystem === "tailwind"
               ? "↓ 92% reduction (zero runtime CSS-in-JS)"
               : "Includes Material-UI core & JSS runtime"}
           </div>
         </div>
 
-        <div className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/40 transition-colors">
-          <div className="flex items-center justify-between text-xs font-mono text-zinc-500 dark:text-zinc-400">
+        <div className="console-panel-cell p-4">
+          <div className="flex items-center justify-between text-xs text-muted-ink">
             <span>Component Render Latency</span>
-            <Zap className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+            <Zap className="h-4 w-4 text-console-accent" />
           </div>
-          <div className="mt-2 text-2xl font-semibold tabular-nums font-mono text-zinc-950 dark:text-zinc-50">
+          <div className="console-measured mt-2 text-2xl font-normal text-ink">
             {activeSystem === "tailwind" ? metrics.tailwind.renderTime : metrics.mui.renderTime}
           </div>
-          <div className="mt-1 text-xs text-zinc-500">
+          <div className="mt-1 text-xs text-muted-ink">
             {activeSystem === "tailwind"
               ? "Pure class concatenation via twMerge"
               : "Evaluates style objects on render"}
           </div>
         </div>
 
-        <div className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/40 transition-colors">
-          <div className="flex items-center justify-between text-xs font-mono text-zinc-500 dark:text-zinc-400">
+        <div className="console-panel-cell p-4">
+          <div className="flex items-center justify-between text-xs text-muted-ink">
             <span>DOM Style Injections</span>
-            <Flame className="h-4 w-4 text-zinc-600 dark:text-zinc-400" />
+            <Flame className="h-4 w-4 text-muted-ink" />
           </div>
-          <div className="mt-2 text-2xl font-semibold tabular-nums font-mono text-zinc-950 dark:text-zinc-50">
+          <div className="console-measured mt-2 text-2xl font-normal text-ink">
             {activeSystem === "tailwind" ? metrics.tailwind.styleRecalcs : metrics.mui.styleRecalcs}
           </div>
-          <div className="mt-1 text-xs text-zinc-500">
+          <div className="mt-1 text-xs text-muted-ink">
             {activeSystem === "tailwind"
               ? "No <style> tags injected into extension DOM"
               : "Dynamic style injection per component mount"}
@@ -152,44 +150,43 @@ export function DesignSystemDemo() {
       </div>
 
       {/* Component Visual Spec Preview */}
-      <div className="rounded-xl border border-zinc-200 bg-zinc-50/80 p-6 space-y-6 dark:border-zinc-800 dark:bg-zinc-900/30 transition-colors">
-        <div className="flex items-center justify-between border-b border-zinc-200 pb-4 dark:border-zinc-800/80">
+      <div className="rounded-[10px] border border-rule console-well p-6 space-y-6 transition-colors">
+        <div className="flex items-center justify-between border-b border-rule pb-4">
           <div>
-            <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-200">
+            <h4 className="text-sm font-medium text-ink">
               Interactive Design System Component Preview
             </h4>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs text-muted-ink">
               Simulated under {activeSystem === "tailwind" ? "Tailwind CSS Token System" : "Legacy Material-UI v4 Theme"}
             </p>
           </div>
-          <AstryxBadge
-            variant={activeTheme === "emerald" ? "green" : "neutral"}
-            label={`Active Theme: ${activeTheme}`}
-          />
+          <span className={currentTheme.accent}>
+            Active Theme: {activeTheme}
+          </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Component Archetype 1 */}
           <div className="space-y-3">
-            <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400">Interactive Elements</span>
+            <span className="text-xs text-muted-ink">Interactive Elements</span>
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
-                className={`rounded-lg px-4 py-2 text-xs font-medium transition-colors cursor-pointer ${currentTheme.primary}`}
+                className={`rounded-[6px] px-4 py-2 text-xs font-medium transition-colors cursor-pointer ${currentTheme.primary}`}
               >
                 Primary Action
               </button>
 
               <button
                 type="button"
-                className="rounded-lg border border-zinc-300 bg-white px-4 py-2 text-xs font-medium text-zinc-800 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
+                className="console-btn-secondary px-4 py-2 text-xs cursor-pointer"
               >
                 Secondary Action
               </button>
 
               <button
                 type="button"
-                className="rounded-lg border border-zinc-200 bg-transparent px-3 py-2 text-xs text-zinc-600 hover:text-zinc-950 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors cursor-pointer"
+                className="rounded-[6px] border border-rule bg-transparent px-3 py-2 text-xs text-muted-ink hover:text-ink transition-colors cursor-pointer"
               >
                 Ghost Action
               </button>
@@ -198,13 +195,13 @@ export function DesignSystemDemo() {
 
           {/* Component Archetype 2 */}
           <div className="space-y-3">
-            <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400">Card &amp; Modal Token Container</span>
-            <div className="rounded-lg border border-zinc-200 bg-white p-4 space-y-2 dark:border-zinc-800 dark:bg-zinc-950/80">
+            <span className="text-xs text-muted-ink">Card &amp; Modal Token Container</span>
+            <div className="rounded-[8px] border border-rule bg-paper-2 p-4 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-zinc-800 dark:text-zinc-200">Chrome Extension Popup Mock</span>
-                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                <span className="text-xs font-medium text-ink">Chrome Extension Popup Mock</span>
+                <span className="console-measured text-[11px] text-cool">isolated</span>
               </div>
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              <p className="text-xs text-ink-2 leading-relaxed">
                 Token bridge ensures identical padding, typography scale, and color variables between browser tabs and extension shadow DOM.
               </p>
             </div>

@@ -1,8 +1,6 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Badge as AstryxBadge } from "@astryxdesign/core/Badge"
-import { Card as AstryxCard } from "@astryxdesign/core/Card"
 import { SKILLS_MATRIX } from "@/data/portfolio-data"
 import { scrollReveal } from "@/lib/motion"
 import { AppWindow, Cpu, Smartphone, Users } from "lucide-react"
@@ -42,49 +40,53 @@ export function TechArchitecture() {
   return (
     <section
       id="skills"
-      className="py-16 sm:py-20 border-t border-zinc-200 dark:border-zinc-800/80 transition-colors duration-200"
+      className="scroll-mt-14 py-14 sm:py-16 border-t border-rule transition-colors duration-200"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <motion.div {...scrollReveal(0)} className="space-y-2 mb-10">
-          <p className="font-mono text-xs text-emerald-700 dark:text-emerald-400">
-            Technical Matrix
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+        <motion.div {...scrollReveal(0)} className="space-y-2 mb-8">
+          <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-ink leading-[1.08]">
             Skills &amp; System Capabilities
           </h2>
-          <p className="text-zinc-600 dark:text-zinc-400 max-w-2xl text-sm leading-relaxed">
+          <p className="text-ink-2 max-w-2xl text-sm sm:text-base leading-relaxed">
             Core technologies and architectural competencies across frontend platforms, mobile releases, and engineering management.
           </p>
         </motion.div>
 
-        {/* Matrix Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Console Unified 2x2 Capability Matrix */}
+        <div className="console-panels grid-cols-1 md:grid-cols-2">
           {categories.map((cat, index) => {
             const Icon = cat.icon
             return (
-              <motion.div key={cat.key} {...scrollReveal(index * 0.06)}>
-                <AstryxCard variant="default" padding={6} width="100%">
-                  <div className="flex items-start gap-3 mb-4">
-                    <div className="p-2 rounded-lg border border-zinc-200 bg-zinc-50 text-emerald-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-emerald-400 shrink-0">
-                      <Icon className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <h3 className="text-base font-semibold text-zinc-950 dark:text-zinc-100">
-                        {cat.title}
-                      </h3>
-                      <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
-                        {cat.description}
-                      </p>
-                    </div>
+              <motion.div
+                key={cat.key}
+                {...scrollReveal(index * 0.06)}
+                className="console-panel-cell p-6"
+              >
+                <div className="flex items-start gap-3 mb-4">
+                  <div className="p-2 rounded-[6px] border border-rule bg-paper-3 text-cool shrink-0">
+                    <Icon className="h-4 w-4" />
                   </div>
+                  <div>
+                    <h3 className="text-base font-medium text-ink">
+                      {cat.title}
+                    </h3>
+                    <p className="text-xs text-muted-ink mt-0.5">
+                      {cat.description}
+                    </p>
+                  </div>
+                </div>
 
-                  <div className="flex flex-wrap gap-1.5 pt-2">
-                    {cat.skills.map((skill) => (
-                      <AstryxBadge key={skill} variant="neutral" label={skill} />
-                    ))}
-                  </div>
-                </AstryxCard>
+                <div className="flex flex-wrap gap-1.5 pt-2">
+                  {cat.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="console-chip console-measured"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </motion.div>
             )
           })}

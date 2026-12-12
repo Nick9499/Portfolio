@@ -1,8 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { Badge as AstryxBadge } from "@astryxdesign/core/Badge"
-import { Button as AstryxButton } from "@astryxdesign/core/Button"
 import { ChevronRight, ChevronDown, CheckSquare, Square, Layers, Zap } from "lucide-react"
 
 interface TaskNode {
@@ -129,9 +127,9 @@ export function HierarchyStateDemo() {
           style={{ paddingLeft: `${node.level * 12 + 4}px` }}
           className={`flex items-center justify-between rounded-lg py-2 pr-2 sm:pr-3 transition-colors ${
             isSelected
-              ? "bg-zinc-100 dark:bg-zinc-800/80"
-              : "hover:bg-zinc-100/80 dark:hover:bg-zinc-900/60"
-          } ${isLastMutated ? "ring-1 ring-emerald-500/50" : ""}`}
+              ? "bg-paper-3"
+              : "hover:bg-paper-2"
+          } ${isLastMutated ? "ring-1 ring-inset ring-rule-2 bg-cool-soft" : ""}`}
         >
           <div className="flex items-center gap-1.5 sm:gap-2 overflow-hidden min-w-0">
             {/* Expand / Collapse Icon */}
@@ -139,7 +137,7 @@ export function HierarchyStateDemo() {
               <button
                 type="button"
                 onClick={() => toggleExpand(id)}
-                className="text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-200 p-0.5 shrink-0"
+                className="text-muted-ink hover:text-ink p-0.5 shrink-0 cursor-pointer"
               >
                 {isExpanded ? (
                   <ChevronDown className="h-3.5 w-3.5" />
@@ -155,10 +153,10 @@ export function HierarchyStateDemo() {
             <button
               type="button"
               onClick={() => toggleSelect(id)}
-              className="text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-200 shrink-0"
+              className="text-muted-ink hover:text-ink shrink-0 cursor-pointer"
             >
               {isSelected ? (
-                <CheckSquare className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                <CheckSquare className="h-4 w-4 text-console-accent" />
               ) : (
                 <Square className="h-4 w-4" />
               )}
@@ -168,7 +166,7 @@ export function HierarchyStateDemo() {
             <span
               onClick={() => toggleStatus(id)}
               className={`text-xs cursor-pointer select-none truncate max-w-[160px] sm:max-w-none ${
-                node.status === "done" ? "line-through text-zinc-400 dark:text-zinc-500" : "text-zinc-800 dark:text-zinc-200"
+                node.status === "done" ? "line-through text-muted-ink" : "text-ink"
               }`}
             >
               {node.title}
@@ -176,17 +174,18 @@ export function HierarchyStateDemo() {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 ml-1">
-            <span className="text-[10px] font-mono text-zinc-500 hidden md:inline">
+            <span className="text-[10px] font-mono text-muted-ink hidden md:inline">
               {node.assignee}
             </span>
             <button
+              type="button"
               onClick={() => toggleStatus(id)}
-              className={`rounded px-1.5 py-0.5 text-[10px] font-mono uppercase font-medium transition-colors cursor-pointer ${
+              className={`rounded px-1.5 py-0.5 text-[10px] font-mono font-medium transition-colors cursor-pointer ${
                 node.status === "done"
-                  ? "bg-emerald-500/10 text-emerald-700 border border-emerald-500/30 dark:text-emerald-300"
+                  ? "bg-ok-soft text-ok border border-rule-2"
                   : node.status === "in_progress"
-                  ? "bg-zinc-900 text-white border border-zinc-900 dark:bg-zinc-100 dark:text-zinc-950 dark:border-zinc-100"
-                  : "bg-zinc-100 text-zinc-700 border border-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:border-zinc-800"
+                  ? "bg-accent-soft text-console-accent border border-rule-2"
+                  : "bg-paper-2 text-muted-ink border border-rule"
               }`}
             >
               {node.status}
@@ -207,19 +206,21 @@ export function HierarchyStateDemo() {
   return (
     <div className="space-y-6">
       {/* Controls & Metrics Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-xl border border-zinc-200 bg-zinc-50/90 p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-950/70 dark:shadow-none transition-colors">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-[10px] border border-rule bg-paper-3 p-4 transition-colors">
         <div className="flex items-center gap-3">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+          <div className="flex h-8 w-8 items-center justify-center rounded-[6px] bg-cool-soft text-cool border border-rule">
             <Layers className="h-4 w-4" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-200">
+              <span className="text-xs font-medium text-ink">
                 Normalized State Store (Normalized by ID)
               </span>
-              <AstryxBadge variant="green" label="O(1) Mutations" />
+              <span className="console-chip console-chip-cool console-measured">
+                O(1) Mutations
+              </span>
             </div>
-            <span className="text-[11px] text-zinc-600 dark:text-zinc-400">
+            <span className="text-xs text-muted-ink">
               Mutating child node updates only target ID slice — 0 cascading subtree re-renders
             </span>
           </div>
@@ -227,26 +228,27 @@ export function HierarchyStateDemo() {
 
         <div className="flex items-center gap-2">
           {selectedIds.length > 0 && (
-            <AstryxButton
-              size="sm"
-              variant="primary"
+            <button
+              type="button"
               onClick={batchMarkDone}
-              label={`Mark Selected Done (${selectedIds.length})`}
-            />
+              className="console-btn-primary text-xs h-8 px-3 cursor-pointer"
+            >
+              Mark Selected Done ({selectedIds.length})
+            </button>
           )}
-          <div className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-xs font-mono text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 shadow-sm dark:shadow-none">
-            Mutations: <span className="text-emerald-600 dark:text-emerald-400 font-bold">{mutationCount}</span>
+          <div className="console-chip console-measured">
+            Mutations: <span className="text-cool ml-1 font-medium">{mutationCount}</span>
           </div>
         </div>
       </div>
 
       {/* Main Interactive Tree & Normalized Store View */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="console-panels grid-cols-1 lg:grid-cols-3">
         {/* Interactive Tree View */}
-        <div className="lg:col-span-2 rounded-xl border border-zinc-200 bg-white p-4 space-y-2 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/40 dark:shadow-none transition-colors">
-          <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800/80 pb-2 mb-2 text-xs font-semibold text-zinc-900 dark:text-zinc-300">
+        <div className="console-panel-cell lg:col-span-2 p-4 space-y-2 transition-colors">
+          <div className="flex items-center justify-between border-b border-rule pb-2 mb-2 text-xs font-medium text-ink">
             <span>High-Density Task Tree</span>
-            <span className="text-[11px] text-zinc-500 font-normal">
+            <span className="text-xs text-muted-ink font-normal">
               Click status pill or task name to toggle state
             </span>
           </div>
@@ -257,36 +259,36 @@ export function HierarchyStateDemo() {
         </div>
 
         {/* State Store Inspector */}
-        <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-4 flex flex-col justify-between font-mono text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:shadow-none transition-colors">
+        <div className="console-well p-4 flex flex-col justify-between console-measured text-xs transition-colors">
           <div>
-            <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-2 mb-3 text-zinc-500 text-[11px]">
-              <span className="flex items-center gap-1.5 text-zinc-800 dark:text-zinc-300 font-medium">
-                <Zap className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+            <div className="flex items-center justify-between border-b border-rule pb-2 mb-3 text-muted-ink text-xs">
+              <span className="flex items-center gap-1.5 text-ink font-medium">
+                <Zap className="h-3.5 w-3.5 text-console-accent" />
                 Store State (Redux Slice)
               </span>
-              <span>normalized</span>
+              <span className="text-cool">normalized</span>
             </div>
 
-            <div className="text-[11px] text-zinc-600 dark:text-zinc-400 space-y-2 font-mono overflow-x-auto max-h-[220px]">
+            <div className="text-xs text-ink-2 space-y-2 overflow-x-auto max-h-[220px]">
               <div>
-                <span className="text-zinc-400 dark:text-zinc-600">// Root IDs</span>
-                <div className="text-emerald-600 dark:text-emerald-400 font-bold">{`["task-1", "task-2"]`}</div>
+                <span className="text-muted-ink">{"// Root IDs"}</span>
+                <div className="text-cool font-medium">{`["task-1", "task-2"]`}</div>
               </div>
               <div>
-                <span className="text-zinc-400 dark:text-zinc-600">// Last Mutation Target</span>
-                <div className="text-zinc-900 dark:text-zinc-100 font-medium">
+                <span className="text-muted-ink">{"// Last Mutation Target"}</span>
+                <div className="text-ink font-medium">
                   {lastMutatedId ? `entities.byId["${lastMutatedId}"]` : "None yet"}
                 </div>
               </div>
               <div>
-                <span className="text-zinc-400 dark:text-zinc-600">// Performance Profile</span>
-                <div className="text-zinc-700 dark:text-zinc-300">Selector cost: &lt; 0.1ms</div>
-                <div className="text-zinc-700 dark:text-zinc-300">Re-rendered nodes: 1 (Target only)</div>
+                <span className="text-muted-ink">{"// Performance Profile"}</span>
+                <div className="text-ink-2">Selector cost: &lt; 0.1ms</div>
+                <div className="text-ink-2">Re-rendered nodes: 1 (Target only)</div>
               </div>
             </div>
           </div>
 
-          <div className="pt-3 border-t border-zinc-200 dark:border-zinc-900 text-[10px] text-zinc-500">
+          <div className="pt-3 border-t border-rule text-xs text-muted-ink">
             Parity verified with Flutter Dart client state.
           </div>
         </div>

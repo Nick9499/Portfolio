@@ -68,9 +68,11 @@ const MAX_REACH = 120
 export function HairlineInfraStackFigure({
   href,
   className = "lg:col-span-5",
+  embedded = false,
 }: {
   href: string
   className?: string
+  embedded?: boolean
 }) {
   const { resolvedTheme } = useTheme()
   const isDark = resolvedTheme === "dark"
@@ -244,10 +246,10 @@ export function HairlineInfraStackFigure({
     kickLoop()
   }
 
-  const slabFill = isDark ? "#09090b" : "#ffffff"
-  const baseStroke = isDark ? "#3f3f46" : "#d4d4d8"
-  const spineAxisStroke = isDark ? "#27272a" : "#e4e4e7"
-  const highlightStroke = isDark ? "#34d399" : "#059669"
+  const slabFill = "var(--console-paper-2)"
+  const baseStroke = "var(--console-rule-2)"
+  const spineAxisStroke = "var(--console-rule)"
+  const highlightStroke = "var(--console-cool)"
 
   // Display top-to-bottom in external legend list (Vercel -> Caddy -> EC2 -> S3)
   const displayTiers = [...TIERS].reverse()
@@ -256,19 +258,23 @@ export function HairlineInfraStackFigure({
     <div
       ref={containerRef}
       onPointerLeave={handleContainerLeave}
-      className={`${className} rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950 p-4 sm:p-5 flex flex-col justify-between space-y-3 select-none`}
+      className={`${className} ${
+        embedded
+          ? "console-well p-6 sm:p-7"
+          : "rounded-[10px] border border-rule bg-paper-2 p-4 sm:p-5"
+      } flex flex-col justify-between space-y-3 select-none`}
     >
-      <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-2.5 font-mono text-xs">
-        <span className="font-medium text-zinc-900 dark:text-zinc-100">
+      <div className="flex items-center justify-between border-b border-rule pb-2.5 text-xs">
+        <span className="font-medium text-ink">
           Production Topology
         </span>
-        <span className="text-[11px] text-emerald-700 dark:text-emerald-400">
+        <span className="console-measured text-cool">
           Vercel ➔ AWS EC2
         </span>
       </div>
 
       {/* Isometric 4-Tier Hairline Stack */}
-      <div className="h-[175px] w-full flex items-center justify-center rounded-lg border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-950/90 overflow-hidden">
+      <div className="h-[175px] w-full flex items-center justify-center rounded-[8px] border border-rule bg-paper overflow-hidden">
         <svg
           ref={svgRef}
           viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
@@ -333,7 +339,7 @@ export function HairlineInfraStackFigure({
       </div>
 
       {/* Synchronized External Tier Breakdown (Rule 10) */}
-      <div className="divide-y divide-zinc-200 dark:divide-zinc-800/80 text-xs">
+      <div className="divide-y divide-rule text-xs">
         {displayTiers.map((tier) => {
           const Icon = tier.icon
           const isSelected = activeTierId === tier.id
@@ -343,41 +349,41 @@ export function HairlineInfraStackFigure({
               key={tier.id}
               href={href}
               onPointerEnter={() => selectTier(tier.id, true)}
-              className={`py-2 px-2 -mx-2 rounded-md flex items-start gap-2.5 transition-colors ${
+              className={`py-2 px-2 -mx-2 rounded-[6px] flex items-start gap-2.5 transition-colors ${
                 isSelected
-                  ? "bg-emerald-500/5 dark:bg-emerald-500/10"
-                  : "hover:bg-zinc-100/70 dark:hover:bg-zinc-900/50"
+                  ? "bg-cool-soft"
+                  : "hover:bg-paper-2"
               }`}
             >
               <Icon
                 className={`h-3.5 w-3.5 shrink-0 mt-0.5 transition-colors ${
                   isSelected
-                    ? "text-emerald-600 dark:text-emerald-400"
-                    : "text-zinc-500 dark:text-zinc-400"
+                    ? "text-cool"
+                    : "text-muted-ink"
                 }`}
               />
               <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between gap-2 font-mono">
+                <div className="flex items-center justify-between gap-2">
                   <span
                     className={`font-medium truncate ${
                       isSelected
-                        ? "text-zinc-950 dark:text-zinc-50"
-                        : "text-zinc-700 dark:text-zinc-300"
+                        ? "text-ink"
+                        : "text-ink-2"
                     }`}
                   >
                     {tier.title}
                   </span>
                   <span
-                    className={`text-[10px] shrink-0 ${
+                    className={`console-measured text-[11px] shrink-0 ${
                       isSelected
-                        ? "text-emerald-700 dark:text-emerald-400"
-                        : "text-zinc-500"
+                        ? "text-cool"
+                        : "text-muted-ink"
                     }`}
                   >
                     {tier.badge}
                   </span>
                 </div>
-                <p className="text-[11px] text-zinc-600 dark:text-zinc-400 mt-0.5 truncate">
+                <p className="text-xs text-muted-ink mt-0.5 truncate">
                   {tier.detail}
                 </p>
               </div>
@@ -386,9 +392,9 @@ export function HairlineInfraStackFigure({
         })}
       </div>
 
-      <div className="flex items-center justify-between pt-2 border-t border-zinc-200 dark:border-zinc-800 text-[11px] font-mono text-zinc-500">
+      <div className="flex items-center justify-between pt-2 border-t border-rule text-xs console-measured text-muted-ink">
         <span className="flex items-center gap-1.5">
-          <Database className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+          <Database className="h-3.5 w-3.5 text-cool" />
           <span>GH Actions ➔ GHCR ➔ Drizzle Migrate</span>
         </span>
       </div>

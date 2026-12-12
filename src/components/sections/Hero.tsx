@@ -1,113 +1,100 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Badge as AstryxBadge } from "@astryxdesign/core/Badge"
-import { Banner as AstryxBanner } from "@astryxdesign/core/Banner"
-import { Button as AstryxButton } from "@astryxdesign/core/Button"
-import { StatusDot as AstryxStatusDot } from "@astryxdesign/core/StatusDot"
+import { SectionLink } from "@/components/layout/SectionLink"
 import { PROFILE_DATA } from "@/data/portfolio-data"
 import { mountReveal } from "@/lib/motion"
 import { HairlineSystemFigure } from "@/components/visuals/HairlineSystemFigure"
-import { ArrowUpRight, ChevronRight, FileDown, Mail, ShieldCheck } from "lucide-react"
+import { ChevronRight, FileDown, ShieldCheck } from "lucide-react"
 
 export function Hero() {
   return (
-    <section className="pt-14 pb-14 md:pt-20 md:pb-20 transition-colors duration-200">
+    <section className="pt-10 pb-10 md:pt-14 md:pb-12 transition-colors duration-200">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left: Engineering Narrative & CTAs */}
-          <div className="lg:col-span-7 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left: Console Stage Narrative & Operator Actions */}
+          <div className="lg:col-span-6 space-y-6">
             <motion.div
               {...mountReveal(0)}
-              className="flex flex-wrap items-center gap-2.5"
+              className="flex flex-wrap items-center gap-2 text-xs"
             >
-              <AstryxStatusDot variant="success" label="Active Engineering Lead" isPulsing />
-              <span className="font-mono text-xs text-emerald-700 dark:text-emerald-400">
-                Engineering Lead • 5+ Years Experience
+              <span className="console-chip console-chip-amber">
+                Engineering Lead
               </span>
-              <AstryxBadge variant="neutral" label="Meta Astryx Preview" />
+              <span className="console-chip console-chip-cool console-measured">
+                5+ yrs • 4 platforms
+              </span>
             </motion.div>
 
             <div className="space-y-4">
               <motion.h1
                 {...mountReveal(0.06)}
-                className="text-3xl sm:text-5xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 leading-[1.12]"
+                className="text-4xl sm:text-5xl font-medium tracking-[-0.03em] text-ink leading-[1.04]"
               >
                 Architecting resilient frontend systems and leading multi-platform teams.
               </motion.h1>
               <motion.p
                 {...mountReveal(0.12)}
-                className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl"
+                className="text-base sm:text-lg text-ink-2 leading-relaxed max-w-xl"
               >
                 I&apos;m{" "}
-                <span className="text-zinc-950 dark:text-zinc-100 font-medium">
+                <span className="text-ink font-medium">
                   {PROFILE_DATA.name}
                 </span>
-                , an Engineering Lead and Senior Frontend Engineer scaling React web applications, Flutter mobile apps, and Chrome extensions across four platforms.
+                , scaling React web platforms, Flutter mobile apps, and Chrome extensions from HLD/LLD specs to release.
               </motion.p>
             </div>
 
-            <motion.div {...mountReveal(0.18)}>
-              <AstryxBanner
-                status="info"
-                container="card"
-                collapsible={false}
-                icon={<ShieldCheck className="h-4 w-4" />}
-                title="NDA-Protected Enterprise Systems"
-                description={
-                  <span>
-                    Enterprise work is under NDA and presented below via structured{" "}
-                    <span className="font-medium">HLD/LLD case studies</span> and isolated sandboxes.
-                  </span>
-                }
-                endContent={
-                  <AstryxButton
-                    size="sm"
-                    variant="secondary"
-                    label="Inspect Astryx Lab"
-                    href="/astryx"
-                    endContent={<ArrowUpRight className="h-3.5 w-3.5" />}
-                  />
-                }
-              />
+            <motion.div
+              {...mountReveal(0.18)}
+              className="flex items-start sm:items-center gap-2.5 rounded-[8px] border border-rule bg-paper-3 px-3.5 py-2.5 text-xs text-muted-ink leading-relaxed"
+            >
+              <ShieldCheck className="h-4 w-4 text-cool shrink-0 mt-0.5 sm:mt-0" />
+              <span>
+                Enterprise work is under NDA and presented below via structured{" "}
+                <span className="text-ink font-medium">
+                  HLD/LLD case studies
+                </span>{" "}
+                and isolated sandboxes.
+              </span>
             </motion.div>
 
             <motion.div
               {...mountReveal(0.24)}
-              className="flex flex-wrap items-center gap-2.5 pt-2"
+              className="flex flex-wrap items-center gap-3 pt-1"
             >
-              <AstryxButton
-                size="lg"
-                variant="primary"
-                label="Explore Case Studies"
+              <SectionLink
+                sectionId="case-studies"
                 href="#case-studies"
-                endContent={<ChevronRight className="h-4 w-4" />}
-              />
+                className="console-btn-primary inline-flex h-10 px-4 text-sm items-center gap-2 whitespace-nowrap"
+              >
+                <span>Explore Case Studies</span>
+                <ChevronRight className="h-4 w-4" />
+              </SectionLink>
 
-              <AstryxButton
-                size="lg"
-                variant="secondary"
-                label="Resume (PDF)"
-                icon={<FileDown className="h-4 w-4" />}
+              <a
                 href="/Subhajit_Sarkar_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-              />
+                className="console-btn-secondary inline-flex h-10 px-4 text-sm items-center gap-2 whitespace-nowrap"
+              >
+                <FileDown className="h-4 w-4 text-cool" />
+                <span>Resume (PDF)</span>
+              </a>
 
-              <AstryxButton
-                size="lg"
-                variant="ghost"
-                label="Email"
-                icon={<Mail className="h-4 w-4" />}
+              <a
                 href={`mailto:${PROFILE_DATA.email}`}
-              />
+                className="text-sm font-medium text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-console-accent transition-colors px-2"
+              >
+                Email directly
+              </a>
             </motion.div>
           </div>
 
-          {/* Right: Hairline Pointer-Reactive Isometric Architecture Figure */}
+          {/* Right: Hairline Architecture Figure framed in Console Instrument Style */}
           <motion.div
             {...mountReveal(0.16)}
-            className="lg:col-span-5"
+            className="lg:col-span-6"
           >
             <HairlineSystemFigure />
           </motion.div>

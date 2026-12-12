@@ -1,84 +1,75 @@
-import Link from "next/link"
+import { SectionLink } from "./SectionLink"
 import { PROFILE_DATA } from "@/data/portfolio-data"
 import { Mail, Phone, MapPin, Terminal } from "lucide-react"
 import { BrandLogo } from "@/components/brand/BrandLogo"
 
 export function Footer() {
   return (
-    <footer className="border-t border-zinc-200 bg-white text-zinc-600 dark:border-zinc-800/80 dark:bg-zinc-950 dark:text-zinc-400 py-10 sm:py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
+    <footer className="border-t border-rule bg-paper-3 text-muted-ink py-12 sm:py-14 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
       <div className="mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-zinc-200 dark:border-zinc-800/60">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-rule">
           <div className="sm:col-span-2 space-y-3">
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
               <BrandLogo size={22} />
-              <span className="font-mono text-sm font-bold text-zinc-900 dark:text-zinc-100">
+              <span className="text-sm font-medium text-ink">
                 {PROFILE_DATA.name}
               </span>
-              <span className="text-xs text-zinc-400 dark:text-zinc-500">•</span>
-              <span className="text-xs text-zinc-500 dark:text-zinc-400 font-mono">
+              <span className="text-xs font-medium text-console-accent">
                 {PROFILE_DATA.title}
               </span>
             </div>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400 max-w-md leading-relaxed">
+            <p className="text-sm text-ink-2 max-w-md leading-relaxed">
               Architecting high-performance web systems, scalable Chrome extension ecosystems, and cross-platform Flutter applications.
             </p>
-            <div className="flex items-center gap-2 text-xs text-zinc-500 font-mono pt-1">
-              <MapPin className="h-3.5 w-3.5 text-zinc-400 shrink-0" />
+            <div className="flex items-center gap-2 text-xs text-muted-ink pt-1">
+              <MapPin className="h-3.5 w-3.5 text-cool shrink-0" />
               <span>{PROFILE_DATA.location}</span>
             </div>
           </div>
 
           <div>
-            <h4 className="text-xs font-medium text-zinc-900 dark:text-zinc-200 font-mono mb-3">
+            <h4 className="text-xs font-medium text-ink mb-3">
               Navigation
             </h4>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2 text-sm text-ink-2">
               <li>
-                <Link
-                  href="/#case-studies"
-                  className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
+                <SectionLink
+                  sectionId="case-studies"
+                  className="hover:text-console-accent transition-colors"
                 >
                   Case Studies
-                </Link>
+                </SectionLink>
               </li>
               <li>
-                <Link
-                  href="/#projects"
-                  className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
+                <SectionLink
+                  sectionId="projects"
+                  className="hover:text-console-accent transition-colors"
                 >
                   Personal Projects
-                </Link>
+                </SectionLink>
               </li>
               <li>
-                <Link
-                  href="/#experience"
-                  className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
+                <SectionLink
+                  sectionId="experience"
+                  className="hover:text-console-accent transition-colors"
                 >
                   Experience Timeline
-                </Link>
+                </SectionLink>
               </li>
               <li>
-                <Link
-                  href="/#skills"
-                  className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
+                <SectionLink
+                  sectionId="skills"
+                  className="hover:text-console-accent transition-colors"
                 >
                   Technical Matrix
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/astryx"
-                  className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
-                >
-                  Astryx UI Lab
-                </Link>
+                </SectionLink>
               </li>
               <li>
                 <a
                   href="/Subhajit_Sarkar_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
+                  className="hover:text-console-accent transition-colors"
                 >
                   Resume (PDF)
                 </a>
@@ -87,25 +78,25 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-xs font-medium text-zinc-900 dark:text-zinc-200 font-mono mb-3">
-              Connect
+            <h4 className="text-xs font-medium text-ink mb-3">
+              Direct contact
             </h4>
-            <ul className="space-y-2 font-mono text-xs">
+            <ul className="space-y-2.5 console-measured text-xs">
               <li>
                 <a
                   href={`mailto:${PROFILE_DATA.email}`}
-                  className="flex items-center gap-2 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
+                  className="flex items-center gap-2 text-ink underline decoration-rule-2 underline-offset-4 hover:text-console-accent transition-colors"
                 >
-                  <Mail className="h-3.5 w-3.5 text-zinc-400 shrink-0" />
+                  <Mail className="h-3.5 w-3.5 text-console-accent shrink-0" />
                   <span className="break-all sm:break-normal">{PROFILE_DATA.email}</span>
                 </a>
               </li>
               <li>
                 <a
                   href={`tel:${PROFILE_DATA.phone}`}
-                  className="flex items-center gap-2 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
+                  className="flex items-center gap-2 text-cool underline decoration-rule-2 underline-offset-4 hover:text-console-accent transition-colors"
                 >
-                  <Phone className="h-3.5 w-3.5 text-zinc-400 shrink-0" />
+                  <Phone className="h-3.5 w-3.5 text-cool shrink-0" />
                   <span>{PROFILE_DATA.phone}</span>
                 </a>
               </li>
@@ -114,14 +105,14 @@ export function Footer() {
         </div>
 
         {/* Colophon */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500 text-center sm:text-left">
-          <div className="flex items-center justify-center sm:justify-start gap-2">
-            <Terminal className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-ink text-center sm:text-left">
+          <div className="console-measured flex items-center justify-center sm:justify-start gap-2">
+            <Terminal className="h-3.5 w-3.5 text-cool shrink-0" />
             <span>
-              Next.js App Router • Astryx UI (StyleX) • ReactFlow
+              Next.js App Router / Console System / ReactFlow
             </span>
           </div>
-          <div>
+          <div className="console-measured">
             © 2026 {PROFILE_DATA.name}
           </div>
         </div>

@@ -88,8 +88,8 @@ export function CaseStudyNav({
 
   return (
     <>
-      {/* Mobile Sticky Quick Navigation (< lg) - Minimalistic Animated Underline */}
-      <div className="lg:hidden sticky top-14 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 mb-6 backdrop-blur-md bg-white/85 dark:bg-zinc-950/85 border-b border-zinc-200/80 dark:border-zinc-800/80 transition-colors">
+      {/* Mobile Sticky Quick Navigation (< lg) - Console Animated Underline */}
+      <div className="lg:hidden sticky top-16 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 mb-6 backdrop-blur-md bg-paper-2/95 border-b border-rule transition-colors">
         <div className="flex items-center gap-5 overflow-x-auto no-scrollbar relative">
           {sections.map((sec) => {
             const isActive = activeSection === sec.id
@@ -98,20 +98,20 @@ export function CaseStudyNav({
                 key={sec.id}
                 type="button"
                 onClick={() => scrollToSection(sec.id)}
-                className={`relative flex items-center gap-1.5 py-3 px-0.5 text-xs font-mono whitespace-nowrap transition-colors shrink-0 cursor-pointer ${
+                className={`relative flex items-center gap-1.5 py-3 px-0.5 text-xs whitespace-nowrap transition-colors shrink-0 cursor-pointer ${
                   isActive
-                    ? "text-zinc-950 dark:text-zinc-100 font-bold"
-                    : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
+                    ? "text-ink font-medium"
+                    : "text-muted-ink hover:text-ink"
                 }`}
               >
-                <span className={isActive ? "text-emerald-600 dark:text-emerald-400 font-bold" : "text-zinc-400"}>
+                <span className={`console-measured ${isActive ? "text-console-accent font-medium" : "text-cool"}`}>
                   {sec.number}.
                 </span>
                 <span>{sec.title}</span>
                 {isActive && (
                   <motion.div
                     layoutId="caseStudyActiveMobileTab"
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-emerald-600 dark:bg-emerald-400"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-console-accent"
                     transition={{ type: "spring", stiffness: 450, damping: 35 }}
                   />
                 )}
@@ -121,17 +121,17 @@ export function CaseStudyNav({
         </div>
       </div>
 
-      {/* Desktop Sticky Vertical Tabs Sidebar (>= lg) - Minimalistic One-Line with Animated Left Green Border */}
+      {/* Desktop Sticky Vertical Tabs Sidebar (>= lg) - Console Audit Spine */}
       <aside className="hidden lg:block w-64 shrink-0 select-none self-start sticky top-20">
         <div className="space-y-3">
-          <div className="px-3 flex items-center justify-between font-mono text-[11px] text-zinc-500">
-            <span>{label}</span>
-            <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">
-              {sections.length} Parts
+          <div className="px-3 flex items-center justify-between text-xs text-muted-ink">
+            <span className="font-medium">{label}</span>
+            <span className="console-measured text-[11px] text-cool">
+              {sections.length} parts
             </span>
           </div>
 
-          <nav className="space-y-1 relative" aria-label={label}>
+          <nav className="console-panels grid-cols-1 relative" aria-label={label}>
             {sections.map((sec) => {
               const isActive = activeSection === sec.id
 
@@ -140,32 +140,30 @@ export function CaseStudyNav({
                   key={sec.id}
                   type="button"
                   onClick={() => scrollToSection(sec.id)}
-                  className={`relative w-full text-left py-2.5 px-3 transition-colors cursor-pointer group flex items-center justify-between rounded-r-lg ${
+                  className={`relative w-full text-left py-3 px-3.5 transition-colors cursor-pointer group flex items-center justify-between ${
                     isActive
-                      ? "text-zinc-950 dark:text-zinc-100 font-bold bg-emerald-500/5 dark:bg-emerald-500/10"
-                      : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 hover:bg-zinc-100/40 dark:hover:bg-zinc-900/30"
+                      ? "bg-accent-soft text-ink font-medium"
+                      : "bg-paper-2 text-muted-ink hover:text-ink hover:bg-paper"
                   }`}
                 >
-                  {/* Smooth sliding left green border indicator */}
+                  {/* Smooth sliding left amber border indicator */}
                   {isActive && (
                     <motion.div
                       layoutId="caseStudyActiveVerticalTab"
-                      className="absolute left-0 top-0 bottom-0 w-[2px] bg-emerald-600 dark:bg-emerald-400 rounded-full"
+                      className="absolute left-0 top-0 bottom-0 w-[2px] bg-console-accent"
                       transition={{ type: "spring", stiffness: 450, damping: 35 }}
                     />
                   )}
 
-                  <div className="flex items-center gap-2 font-mono text-xs">
+                  <div className="flex items-center gap-2.5 text-xs">
                     <span
-                      className={`text-[11px] font-semibold ${
-                        isActive
-                          ? "text-emerald-600 dark:text-emerald-400"
-                          : "text-zinc-400 dark:text-zinc-600"
+                      className={`console-measured text-[11px] font-medium ${
+                        isActive ? "text-console-accent" : "text-cool"
                       }`}
                     >
                       {sec.number}
                     </span>
-                    <span className={isActive ? "text-zinc-950 dark:text-zinc-100 font-bold" : "text-zinc-600 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-200"}>
+                    <span className={isActive ? "text-ink font-medium" : "text-ink-2 group-hover:text-ink"}>
                       {sec.title}
                     </span>
                   </div>
@@ -173,8 +171,8 @@ export function CaseStudyNav({
                   <ChevronRight
                     className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${
                       isActive
-                        ? "text-emerald-600 dark:text-emerald-400 translate-x-0.5 opacity-100"
-                        : "text-zinc-400 opacity-0 group-hover:opacity-100"
+                        ? "text-console-accent translate-x-0.5 opacity-100"
+                        : "text-muted-ink opacity-0 group-hover:opacity-100"
                     }`}
                   />
                 </button>

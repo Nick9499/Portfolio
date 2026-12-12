@@ -14,7 +14,12 @@ import "@xyflow/react/dist/style.css"
 import { CustomArchitectureNode, type CustomNode } from "@/components/case-studies/flow-node"
 import { useTheme } from "@/components/theme/ThemeProvider"
 import { Plus, Minus, Maximize2, RotateCcw } from "lucide-react"
-import { Tooltip as AstryxTooltip } from "@astryxdesign/core/Tooltip"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 const nodeTypes = {
   customNode: CustomArchitectureNode,
@@ -122,51 +127,73 @@ function SearchyFlowToolbar() {
   const { zoomIn, zoomOut, fitView, setViewport } = useReactFlow()
 
   return (
+    <TooltipProvider delayDuration={100}>
       <div className="absolute bottom-4 left-4 z-20 flex flex-col rounded-xl border border-zinc-200 bg-white shadow-md dark:border-zinc-800 dark:bg-zinc-900 overflow-visible transition-colors">
-        <AstryxTooltip content="Zoom In" placement="end" delay={100}>
-          <button
-            type="button"
-            onClick={() => zoomIn()}
-            className="p-2 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white border-b border-zinc-200 dark:border-zinc-800 transition-colors rounded-t-xl cursor-pointer"
-            aria-label="Zoom in"
-          >
-            <Plus className="h-4 w-4" />
-          </button>
-        </AstryxTooltip>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button
+              type="button"
+              onClick={() => zoomIn()}
+              className="p-2 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white border-b border-zinc-200 dark:border-zinc-800 transition-colors rounded-t-xl cursor-pointer"
+              aria-label="Zoom in"
+            >
+              <Plus className="h-4 w-4" />
+            </button>
+          </TooltipTrigger>
+          <TooltipContent side="right">
+            <p className="font-mono text-xs">Zoom In</p>
+          </TooltipContent>
+        </Tooltip>
 
-        <AstryxTooltip content="Zoom Out" placement="end" delay={100}>
-          <button
-            type="button"
-            onClick={() => zoomOut()}
-            className="p-2 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white border-b border-zinc-200 dark:border-zinc-800 transition-colors cursor-pointer"
-            aria-label="Zoom out"
-          >
-            <Minus className="h-4 w-4" />
-          </button>
-        </AstryxTooltip>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button
+              type="button"
+              onClick={() => zoomOut()}
+              className="p-2 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white border-b border-zinc-200 dark:border-zinc-800 transition-colors cursor-pointer"
+              aria-label="Zoom out"
+            >
+              <Minus className="h-4 w-4" />
+            </button>
+          </TooltipTrigger>
+          <TooltipContent side="right">
+            <p className="font-mono text-xs">Zoom Out</p>
+          </TooltipContent>
+        </Tooltip>
 
-        <AstryxTooltip content="Fit to Screen" placement="end" delay={100}>
-          <button
-            type="button"
-            onClick={() => fitView({ padding: 0.16, duration: 400 })}
-            className="p-2 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white border-b border-zinc-200 dark:border-zinc-800 transition-colors cursor-pointer"
-            aria-label="Fit view"
-          >
-            <Maximize2 className="h-4 w-4" />
-          </button>
-        </AstryxTooltip>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button
+              type="button"
+              onClick={() => fitView({ padding: 0.16, duration: 400 })}
+              className="p-2 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white border-b border-zinc-200 dark:border-zinc-800 transition-colors cursor-pointer"
+              aria-label="Fit view"
+            >
+              <Maximize2 className="h-4 w-4" />
+            </button>
+          </TooltipTrigger>
+          <TooltipContent side="right">
+            <p className="font-mono text-xs">Fit to Screen</p>
+          </TooltipContent>
+        </Tooltip>
 
-        <AstryxTooltip content="Reset View" placement="end" delay={100}>
-          <button
-            type="button"
-            onClick={() => setViewport({ x: 0, y: 0, zoom: 0.72 }, { duration: 400 })}
-            className="p-2 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white transition-colors rounded-b-xl cursor-pointer"
-            aria-label="Reset diagram view"
-          >
-            <RotateCcw className="h-4 w-4" />
-          </button>
-        </AstryxTooltip>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button
+              type="button"
+              onClick={() => setViewport({ x: 0, y: 0, zoom: 0.72 }, { duration: 400 })}
+              className="p-2 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white transition-colors rounded-b-xl cursor-pointer"
+              aria-label="Reset diagram view"
+            >
+              <RotateCcw className="h-4 w-4" />
+            </button>
+          </TooltipTrigger>
+          <TooltipContent side="right">
+            <p className="font-mono text-xs">Reset View</p>
+          </TooltipContent>
+        </Tooltip>
       </div>
+    </TooltipProvider>
   )
 }
 
@@ -177,8 +204,8 @@ export function SearchyArchitectureFlow() {
   const [nodes, , onNodesChange] = useNodesState(initialNodes)
 
   const edges: Edge[] = useMemo(() => {
-    const emeraldStroke = isDark ? "#34d399" : "#059669"
-    const zincStroke = isDark ? "#71717a" : "#52525b"
+    const emeraldStroke = "var(--console-cool)"
+    const zincStroke = "var(--console-rule-2)"
 
     return [
       {
@@ -233,29 +260,29 @@ export function SearchyArchitectureFlow() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-8 pb-2">
         <div className="space-y-1 max-w-xl">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+            <h3 className="text-sm font-medium text-ink">
               End-to-End Vercel + AWS EC2 Production Topology
             </h3>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 font-semibold whitespace-nowrap shrink-0">
+            <span className="console-chip console-chip-cool console-measured whitespace-nowrap shrink-0">
               Interactive Graph
             </span>
           </div>
-          <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          <p className="text-xs text-ink-2 leading-relaxed">
             Vercel edge rewrites route traffic into Caddy HTTPS on EC2 t3.micro, backed by internal Docker services, OpenBao Vault, and AWS S3.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono text-zinc-500 dark:text-zinc-400 shrink-0 md:justify-end">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs console-measured text-muted-ink shrink-0 md:justify-end">
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" /> Public Edge / AWS Cloud
+            <span className="h-2 w-2 rounded-full bg-cool shrink-0" /> Public Edge / AWS Cloud
           </span>
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
-            <span className="h-2 w-2 rounded-full bg-zinc-500 shrink-0" /> Internal Docker Network
+            <span className="h-2 w-2 rounded-full bg-rule-2 shrink-0" /> Internal Docker Network
           </span>
         </div>
       </div>
 
-      <div className="h-[640px] w-full rounded-2xl border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 overflow-hidden relative shadow-inner transition-colors">
+      <div className="h-[640px] w-full rounded-[10px] border border-rule bg-paper overflow-hidden relative transition-colors">
         <ReactFlow
           key={resolvedTheme}
           nodes={nodes}
@@ -271,12 +298,12 @@ export function SearchyArchitectureFlow() {
             variant={BackgroundVariant.Dots}
             gap={18}
             size={1.5}
-            color={isDark ? "#27272a" : "#cbd5e1"}
+            color="var(--console-rule)"
           />
           <SearchyFlowToolbar />
         </ReactFlow>
 
-        <div className="absolute top-4 right-4 z-10 pointer-events-none bg-white/90 border border-zinc-200 dark:bg-zinc-900/80 dark:border-zinc-800 px-3 py-1 rounded-full text-[11px] font-mono text-zinc-600 dark:text-zinc-400 backdrop-blur shadow-xs">
+        <div className="console-measured absolute top-4 right-4 z-10 pointer-events-none bg-paper-2/90 border border-rule px-3 py-1 rounded-[6px] text-[11px] text-muted-ink backdrop-blur">
           Interactive Canvas (Scroll to Zoom / Drag to Pan)
         </div>
       </div>
