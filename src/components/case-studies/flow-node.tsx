@@ -7,7 +7,7 @@ export interface FlowNodeData extends Record<string, unknown> {
   title: string
   subtitle: string
   badge: string
-  badgeVariant?: "sky" | "emerald" | "amber" | "violet"
+  badgeVariant?: "sky" | "emerald" | "amber" | "violet" | "zinc"
   metrics?: string
 }
 
@@ -20,6 +20,7 @@ export const CustomArchitectureNode = memo(
       emerald: "border-emerald-500/40 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-400",
       amber: "border-amber-500/40 bg-amber-50 text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-400",
       violet: "border-violet-500/40 bg-violet-50 text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-400",
+      zinc: "border-zinc-300 bg-zinc-100 text-zinc-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200",
     }[data.badgeVariant || "sky"]
 
     const accentBorder = {
@@ -27,6 +28,7 @@ export const CustomArchitectureNode = memo(
       emerald: "hover:border-emerald-500/60",
       amber: "hover:border-amber-500/60",
       violet: "hover:border-violet-500/60",
+      zinc: "hover:border-zinc-400 dark:hover:border-zinc-600",
     }[data.badgeVariant || "sky"]
 
     return (

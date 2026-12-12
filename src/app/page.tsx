@@ -1,6 +1,7 @@
 import { Hero } from "@/components/sections/Hero"
 import { MetricsBar } from "@/components/sections/MetricsBar"
 import { CaseStudyGrid } from "@/components/sections/CaseStudyGrid"
+import { PersonalProjects } from "@/components/sections/PersonalProjects"
 import { ExperienceTimeline } from "@/components/sections/ExperienceTimeline"
 import { TechArchitecture } from "@/components/sections/TechArchitecture"
 
@@ -10,6 +11,7 @@ export default function HomePage() {
       <Hero />
       <MetricsBar />
       <CaseStudyGrid />
+      <PersonalProjects />
       <ExperienceTimeline />
       <TechArchitecture />
     </div>

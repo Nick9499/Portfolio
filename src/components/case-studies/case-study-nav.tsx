@@ -2,58 +2,64 @@
 
 import React, { useEffect, useState } from "react"
 import { motion } from "framer-motion"
-import { CheckCircle2, Workflow, Boxes, ChevronRight } from "lucide-react"
+import { ChevronRight } from "lucide-react"
 
 export interface SectionItem {
   id: string
   number: string
   title: string
-  subtitle: string
-  icon: React.ComponentType<{ className?: string }>
+  subtitle?: string
 }
 
-const SECTIONS: SectionItem[] = [
+const DEFAULT_SECTIONS: SectionItem[] = [
   {
     id: "overview",
     number: "01",
     title: "Problem & Impact",
     subtitle: "Challenge, Solution & Impact",
-    icon: CheckCircle2,
   },
   {
     id: "architecture",
     number: "02",
     title: "HLD / LLD Architecture",
     subtitle: "Topology & System Design",
-    icon: Workflow,
   },
   {
     id: "demo",
     number: "03",
     title: "Interactive PoC Sandbox",
     subtitle: "Live Functional Prototype",
-    icon: Boxes,
   },
 ]
 
-export function CaseStudyNav() {
-  const [activeSection, setActiveSection] = useState<string>("overview")
+interface CaseStudyNavProps {
+  sections?: SectionItem[]
+  label?: string
+}
+
+export function CaseStudyNav({
+  sections = DEFAULT_SECTIONS,
+  label = "Spec Sections",
+}: CaseStudyNavProps) {
+  const [activeSection, setActiveSection] = useState<string>(sections[0]?.id ?? "overview")
 
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 180
 
-      for (let i = SECTIONS.length - 1; i >= 0; i--) {
-        const el = document.getElementById(SECTIONS[i].id)
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sections[i].id)
         if (el) {
           const top = el.offsetTop
           if (scrollPosition >= top) {
-            setActiveSection(SECTIONS[i].id)
+            setActiveSection(sections[i].id)
             return
           }
         }
       }
-      setActiveSection(SECTIONS[0].id)
+      if (sections[0]) {
+        setActiveSection(sections[0].id)
+      }
     }
 
     window.addEventListener("scroll", handleScroll, { passive: true })
@@ -62,7 +68,7 @@ export function CaseStudyNav() {
     return () => {
       window.removeEventListener("scroll", handleScroll)
     }
-  }, [])
+  }, [sections])
 
   const scrollToSection = (id: string) => {
     setActiveSection(id)
@@ -85,7 +91,7 @@ export function CaseStudyNav() {
       {/* Mobile Sticky Quick Navigation (< lg) - Minimalistic Animated Underline */}
       <div className="lg:hidden sticky top-14 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 mb-6 backdrop-blur-md bg-white/85 dark:bg-zinc-950/85 border-b border-zinc-200/80 dark:border-zinc-800/80 transition-colors">
         <div className="flex items-center gap-5 overflow-x-auto no-scrollbar relative">
-          {SECTIONS.map((sec) => {
+          {sections.map((sec) => {
             const isActive = activeSection === sec.id
             return (
               <button
@@ -119,12 +125,14 @@ export function CaseStudyNav() {
       <aside className="hidden lg:block w-64 shrink-0 select-none self-start sticky top-20">
         <div className="space-y-3">
           <div className="px-3 flex items-center justify-between font-mono text-[11px] text-zinc-500 uppercase tracking-wider">
-            <span>Spec Sections</span>
-            <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">3 Parts</span>
+            <span>{label}</span>
+            <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">
+              {sections.length} Parts
+            </span>
           </div>
 
-          <nav className="space-y-1 relative" aria-label="Case Study Sections">
-            {SECTIONS.map((sec) => {
+          <nav className="space-y-1 relative" aria-label={label}>
+            {sections.map((sec) => {
               const isActive = activeSection === sec.id
 
               return (

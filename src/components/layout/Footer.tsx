@@ -43,6 +43,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/#projects"
+                  className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
+                >
+                  Personal Projects
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/#experience"
                   className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
                 >

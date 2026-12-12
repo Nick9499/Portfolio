@@ -16,6 +16,26 @@ export interface CaseStudyItem {
   technologies?: string[];
 }
 
+export interface PersonalProjectItem {
+  slug: string;
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  status: string;
+  liveUrl: string;
+  apiHealthUrl: string;
+  frontendRepo: string;
+  backendRepo: string;
+  stack: {
+    frontend: string[];
+    backend: string[];
+    infra: string[];
+  };
+  highlights: string[];
+  metrics: { label: string; value: string; detail: string }[];
+}
+
 export const PROFILE_DATA = {
   name: "Subhajit Sarkar",
   title: "Engineering Lead & Senior Frontend Engineer",
@@ -240,3 +260,59 @@ export const SKILLS_MATRIX = {
     "Code Reviews & Mentorship",
   ],
 };
+
+export const PERSONAL_PROJECTS_DATA: PersonalProjectItem[] = [
+  {
+    slug: "searchy",
+    id: "PROJ-01",
+    name: "Searchy",
+    tagline: "Multi-Tenant AI Workspace, Cloud Drive & Agentic Document Engine",
+    description:
+      "End-to-end full-stack platform I designed, built, and deployed across Vercel and AWS EC2. Combines an S3-backed cloud file drive, background Google Drive BullMQ imports, an AI agent with tool calling & multi-format document generation (PDF, DOCX, XLSX, PPTX), OpenBao Transit encryption, and multi-tenant organizations.",
+    status: "Live • Vercel + AWS EC2",
+    liveUrl: "https://searchy-frontend.vercel.app/",
+    apiHealthUrl: "https://searchy-frontend.vercel.app/health",
+    frontendRepo: "https://github.com/Nick9499/searchy-frontend",
+    backendRepo: "https://github.com/Nick9499/Searchy",
+    stack: {
+      frontend: [
+        "React 19",
+        "TypeScript",
+        "Vite 6",
+        "TanStack Router",
+        "Tailwind CSS",
+        "Radix UI",
+        "Recharts",
+      ],
+      backend: [
+        "Node.js 24",
+        "Express 5",
+        "PostgreSQL 17",
+        "Drizzle ORM",
+        "Redis 7 + BullMQ",
+        "Vercel AI SDK",
+        "OpenBao (Vault)",
+      ],
+      infra: [
+        "AWS EC2 (t3.micro)",
+        "AWS S3",
+        "Caddy 2 (Auto HTTPS)",
+        "Vercel Edge Rewrites",
+        "Docker Compose",
+        "GitHub Actions + GHCR",
+      ],
+    },
+    highlights: [
+      "Vercel SPA proxying /api/* and /health via edge rewrites to Caddy TLS termination on AWS EC2",
+      "5-container t3.micro Docker Compose stack: Caddy, Node 24 API, Postgres 17, Redis 7, and memory-capped OpenBao (192MB)",
+      "Zero-trust secret handling via OpenBao AppRole auth, KV v2 secrets, and Transit key encryption (searchy-app-key)",
+      "Multi-model AI Agent (Gemini + Groq + Tavily) streaming NDJSON responses with Drive tools & native PDF/DOCX/XLSX/PPTX synthesis",
+    ],
+    metrics: [
+      { label: "Hosting", value: "AWS + Vercel", detail: "EC2 t3.micro & S3 + Vercel" },
+      { label: "Secrets", value: "OpenBao", detail: "AppRole + Transit Key" },
+      { label: "Containers", value: "5 Services", detail: "Caddy TLS + isolated DB/Redis" },
+      { label: "CI/CD", value: "GH Actions", detail: "Lint, Vitest, GHCR & Rollout" },
+    ],
+  },
+];

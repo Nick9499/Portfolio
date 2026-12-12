@@ -33,6 +33,12 @@ export function Navbar() {
             Case Studies
           </Link>
           <Link
+            href="/#projects"
+            className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+          >
+            Projects
+          </Link>
+          <Link
             href="/#experience"
             className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
           >
@@ -88,6 +94,13 @@ export function Navbar() {
             className="block py-1 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white"
           >
             Case Studies
+          </Link>
+          <Link
+            href="/#projects"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block py-1 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white"
+          >
+            Projects
           </Link>
           <Link
             href="/#experience"
