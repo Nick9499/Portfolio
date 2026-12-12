@@ -93,16 +93,37 @@ export function ExperienceTimeline() {
                       transition={{ duration: 0.35, ease: MOTION_EASE }}
                       className="overflow-hidden console-well border-t border-rule"
                     >
-                      <ul className="px-4 py-4 sm:px-6 sm:py-5 sm:pl-14 space-y-2.5 text-xs sm:text-sm text-ink-2 leading-relaxed">
-                        {exp.highlights.map((item, i) => (
-                          <li key={i} className="flex items-start gap-3">
-                            <span className="console-measured text-[11px] text-cool pt-0.5 shrink-0">
-                              {String(i + 1).padStart(2, "0")}
-                            </span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      <div className="p-3.5 sm:p-5 sm:pl-14">
+                        <div
+                          className={`console-panels grid-cols-1 ${
+                            exp.highlights.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"
+                          }`}
+                        >
+                          {exp.highlights.map((item, i) => (
+                            <div
+                              key={item.title}
+                              className="console-panel-cell p-3.5 sm:p-4 space-y-1.5"
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <div className="flex items-center gap-2 min-w-0">
+                                  <span className="console-measured text-[11px] text-cool shrink-0">
+                                    {String(i + 1).padStart(2, "0")}
+                                  </span>
+                                  <h4 className="text-xs sm:text-sm font-medium text-ink truncate">
+                                    {item.title}
+                                  </h4>
+                                </div>
+                                <span className="console-chip console-chip-cool console-measured shrink-0">
+                                  {item.badge}
+                                </span>
+                              </div>
+                              <p className="text-xs text-ink-2 leading-relaxed">
+                                {item.detail}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
