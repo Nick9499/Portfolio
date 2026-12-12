@@ -6,21 +6,21 @@
 :root {
   color-scheme: light dark;
 
-  /* Console Paper (Light Mode) */
-  --console-paper: oklch(98% 0.006 85);
-  --console-paper-2: oklch(95% 0.008 85);
-  --console-paper-3: oklch(91.5% 0.009 85);
-  --console-ink: oklch(19% 0.01 60);
-  --console-ink-2: oklch(33% 0.01 60);
-  --console-muted: oklch(48% 0.012 65);
-  --console-rule: oklch(84% 0.012 80);
-  --console-rule-2: oklch(72% 0.014 80);
+  /* Console Paper (Light Mode - Crisp Light Neutral) */
+  --console-paper: oklch(99.5% 0.002 250);
+  --console-paper-2: oklch(97.8% 0.003 250);
+  --console-paper-3: oklch(95.2% 0.004 250);
+  --console-ink: oklch(18% 0.008 250);
+  --console-ink-2: oklch(34% 0.008 250);
+  --console-muted: oklch(50% 0.008 250);
+  --console-rule: oklch(89% 0.006 250);
+  --console-rule-2: oklch(79% 0.008 250);
 
   /* Amber = Person / Operator / Primary Control */
   --console-accent: oklch(46% 0.13 65);
   --console-accent-hi: oklch(40% 0.14 65);
-  --console-accent-ink: oklch(98% 0.006 85);
-  --console-accent-soft: oklch(92% 0.04 75);
+  --console-accent-ink: oklch(99% 0.002 250);
+  --console-accent-soft: oklch(94.5% 0.03 75);
   --console-focus: oklch(46% 0.13 65);
 
   /* Chart & Scrollbar Instrument Tokens */
@@ -28,20 +28,20 @@
   --chart-2: oklch(0.52 0.14 250);
   --chart-3: oklch(0.46 0.13 65);
   --chart-4: oklch(0.48 0.14 150);
-  --chart-5: oklch(0.42 0.012 65);
-  --console-scrollbar: oklch(65% 0.01 80 / 0.45);
-  --console-scrollbar-hover: oklch(48% 0.012 65 / 0.7);
-  --console-shadow-soft: 0 2px 8px oklch(19% 0.01 60 / 0.08);
+  --chart-5: oklch(0.42 0.012 250);
+  --console-scrollbar: oklch(70% 0.006 250 / 0.45);
+  --console-scrollbar-hover: oklch(50% 0.008 250 / 0.7);
+  --console-shadow-soft: 0 2px 8px oklch(18% 0.008 250 / 0.06);
 
   /* Cool = Instrument / Measurement / Telemetry */
   --console-cool: oklch(50% 0.14 250);
-  --console-cool-soft: oklch(92% 0.03 245);
+  --console-cool-soft: oklch(94.5% 0.025 245);
 
   /* Status (diffs and health only) */
   --console-ok: oklch(48% 0.14 150);
-  --console-ok-soft: oklch(93% 0.03 150);
+  --console-ok-soft: oklch(94.5% 0.025 150);
   --console-bad: oklch(52% 0.17 25);
-  --console-bad-soft: oklch(93% 0.035 25);
+  --console-bad-soft: oklch(94.5% 0.03 25);
 
   --dur-micro: 120ms;
   --dur-short: 220ms;
