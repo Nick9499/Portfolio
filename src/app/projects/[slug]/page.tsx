@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { CaseStudyNav, type SectionItem } from "@/components/case-studies/case-study-nav"
 import { SearchyArchitectureFlow } from "@/components/projects/searchy-architecture-flow"
 import { SearchySpecExplorer } from "@/components/projects/searchy-spec-explorer"
+import { HairlineInfraStackFigure } from "@/components/visuals/HairlineInfraStackFigure"
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -308,6 +309,9 @@ async function ProjectContent({
                 </CardContent>
               </Card>
             </div>
+
+            {/* Interactive Hairline 4-Tier AWS + Vercel Layer Stack */}
+            <HairlineInfraStackFigure href="#architecture" className="w-full" />
           </section>
 
           {/* SECTION 2: AWS & Full-Stack HLD */}

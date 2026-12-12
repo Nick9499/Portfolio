@@ -15,6 +15,7 @@ import { DesignSystemFlow } from "@/components/case-studies/design-system-flow"
 import { TipTapPlayground } from "@/components/case-studies/tiptap-playground"
 import { GenBIArchitectureFlow } from "@/components/case-studies/genbi-architecture-flow"
 import { GenBISimulator } from "@/components/case-studies/genbi-simulator"
+import { HairlineNormalizedStateFigure } from "@/components/visuals/HairlineNormalizedStateFigure"
 import {
   ChevronLeft,
   BriefcaseBusiness,
@@ -433,6 +434,8 @@ const res = await fetch(data.endpoint, {
 
                   {slug === "enterprise-hierarchical-state-engine" && (
                     <div className="space-y-4 font-mono text-xs">
+                      <HairlineNormalizedStateFigure />
+
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                         <div className="p-3.5 rounded-lg border border-emerald-500/30 bg-emerald-500/5 text-zinc-800 dark:text-zinc-300">
                           <div className="text-emerald-700 dark:text-emerald-400 font-medium mb-1">1. Normalized byId Store</div>

@@ -14,6 +14,7 @@ import {
   Laptop,
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
+import { HairlineCaseStudyFigure } from "@/components/visuals/HairlineCaseStudyFigure"
 
 interface StatMetric {
   label: string
@@ -353,6 +354,9 @@ export function ProblemImpactSection({ slug, title }: ProblemImpactProps) {
           })}
         </div>
       </div>
+
+      {/* Pointer-Reactive Isometric Overview (CS-01, CS-02, CS-04) */}
+      <HairlineCaseStudyFigure slug={slug} />
 
       {/* Before vs After Comparison */}
       <div>
