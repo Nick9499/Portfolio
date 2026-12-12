@@ -341,18 +341,18 @@ export function GenBISimulator() {
           })}
         </div>
 
-        <span className="text-[11px] font-mono text-muted-ink flex items-center gap-1.5 whitespace-nowrap shrink-0 py-2">
+        <span className="hidden sm:flex text-[11px] font-mono text-muted-ink items-center gap-1.5 whitespace-nowrap shrink-0 py-2">
           <Activity className="w-3.5 h-3.5 text-ok shrink-0" />
           <span>Interactive GenBI Sandbox</span>
         </span>
       </div>
 
       {/* Interactive Canvas Viewport */}
-      <div className="p-5 sm:p-6 min-h-[360px] flex flex-col justify-center">
+      <div className="p-3.5 sm:p-6 min-h-[320px] sm:min-h-[360px] flex flex-col justify-center">
         {/* MODE 1: CHUNKED SSE STREAM */}
         {activeMode === "chat" && (
           <div className="space-y-4 max-w-3xl">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="console-chip">
                   HTTP/SSE STREAM (CHUNKS)

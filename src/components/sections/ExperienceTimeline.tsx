@@ -47,14 +47,14 @@ export function ExperienceTimeline() {
                   type="button"
                   onClick={() => toggleExpand(index)}
                   aria-expanded={isExpanded}
-                  className="w-full text-left px-5 py-5 sm:px-6 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-paper transition-colors duration-200"
+                  className="w-full text-left px-4 py-4 sm:px-6 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 cursor-pointer hover:bg-paper transition-colors duration-200"
                 >
-                  <div className="flex items-start gap-4">
+                  <div className="flex items-start gap-3 sm:gap-4">
                     <span className="console-measured text-xs text-cool pt-1 shrink-0">
                       0{index + 1}
                     </span>
                     <div>
-                      <h3 className="text-lg font-medium text-ink">
+                      <h3 className="text-base sm:text-lg font-medium text-ink">
                         {exp.company}
                       </h3>
                       <p className="text-xs sm:text-sm font-medium text-console-accent mt-0.5">
@@ -63,7 +63,7 @@ export function ExperienceTimeline() {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs console-measured text-cool pl-8 sm:pl-0">
+                  <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 text-xs console-measured text-cool pl-7 sm:pl-0">
                     <span className="inline-flex items-center gap-1.5">
                       <Calendar className="h-3.5 w-3.5 text-muted-ink" />
                       {exp.period}
@@ -93,7 +93,7 @@ export function ExperienceTimeline() {
                       transition={{ duration: 0.35, ease: MOTION_EASE }}
                       className="overflow-hidden console-well border-t border-rule"
                     >
-                      <ul className="px-5 sm:px-6 py-5 pl-5 sm:pl-14 space-y-2.5 text-xs sm:text-sm text-ink-2 leading-relaxed">
+                      <ul className="px-4 py-4 sm:px-6 sm:py-5 sm:pl-14 space-y-2.5 text-xs sm:text-sm text-ink-2 leading-relaxed">
                         {exp.highlights.map((item, i) => (
                           <li key={i} className="flex items-start gap-3">
                             <span className="console-measured text-[11px] text-cool pt-0.5 shrink-0">

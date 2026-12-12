@@ -61,7 +61,7 @@ export function TechArchitecture() {
               <motion.div
                 key={cat.key}
                 {...scrollReveal(index * 0.06)}
-                className="console-panel-cell p-6"
+                className="console-panel-cell p-4 sm:p-6"
               >
                 <div className="flex items-start gap-3 mb-4">
                   <div className="p-2 rounded-[6px] border border-rule bg-paper-3 text-cool shrink-0">

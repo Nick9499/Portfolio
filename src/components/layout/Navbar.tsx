@@ -78,7 +78,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden ml-0.5 rounded-[6px] border border-rule-2 bg-paper-2 p-1.5 text-ink-2 hover:bg-paper-3 hover:text-ink transition-colors"
+            className="md:hidden ml-0.5 rounded-[6px] border border-rule-2 bg-paper-2 p-2 text-ink-2 hover:bg-paper-3 hover:text-ink transition-colors"
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -88,48 +88,48 @@ export function Navbar() {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-rule bg-paper-2 px-4 sm:px-6 py-3 space-y-2.5">
+        <div className="md:hidden border-t border-rule bg-paper-2 px-4 sm:px-6 py-3 space-y-1">
           <SectionLink
             sectionId="case-studies"
             onClick={() => setMobileMenuOpen(false)}
-            className="block py-1 text-sm font-medium text-ink-2 hover:text-ink"
+            className="block py-2 text-sm font-medium text-ink-2 hover:text-ink"
           >
             Case Studies
           </SectionLink>
           <SectionLink
             sectionId="projects"
             onClick={() => setMobileMenuOpen(false)}
-            className="block py-1 text-sm font-medium text-ink-2 hover:text-ink"
+            className="block py-2 text-sm font-medium text-ink-2 hover:text-ink"
           >
             Projects
           </SectionLink>
           <SectionLink
             sectionId="experience"
             onClick={() => setMobileMenuOpen(false)}
-            className="block py-1 text-sm font-medium text-ink-2 hover:text-ink"
+            className="block py-2 text-sm font-medium text-ink-2 hover:text-ink"
           >
             Experience
           </SectionLink>
           <SectionLink
             sectionId="skills"
             onClick={() => setMobileMenuOpen(false)}
-            className="block py-1 text-sm font-medium text-ink-2 hover:text-ink"
+            className="block py-2 text-sm font-medium text-ink-2 hover:text-ink"
           >
             Architecture
           </SectionLink>
-          <div className="pt-2.5 border-t border-rule flex gap-2">
+          <div className="pt-3 mt-1 border-t border-rule flex gap-2">
             <a
               href="/Subhajit_Sarkar_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="console-btn-primary flex-1 h-8 px-3 text-xs inline-flex items-center justify-center gap-1.5"
+              className="console-btn-primary flex-1 h-10 px-3 text-xs inline-flex items-center justify-center gap-1.5"
             >
               <FileDown className="h-3.5 w-3.5" />
               <span>Download Resume</span>
             </a>
             <a
               href={`mailto:${PROFILE_DATA.email}`}
-              className="console-btn-secondary h-8 px-3 text-xs inline-flex items-center justify-center"
+              className="console-btn-secondary h-10 px-3.5 text-xs inline-flex items-center justify-center"
             >
               Contact
             </a>

@@ -189,14 +189,14 @@ export function SearchySpecExplorer() {
           })}
         </div>
 
-        <span className="text-[11px] font-mono text-muted-ink flex items-center gap-1.5 whitespace-nowrap shrink-0 py-2">
+        <span className="hidden sm:flex text-[11px] font-mono text-muted-ink items-center gap-1.5 whitespace-nowrap shrink-0 py-2">
           <Activity className="w-3.5 h-3.5 text-ok shrink-0" />
           <span>Production Blueprint</span>
         </span>
       </div>
 
       {/* Tab Body */}
-      <div className="p-5 sm:p-6">
+      <div className="p-3.5 sm:p-6">
         {/* TAB 1: AWS EC2 + CADDY + OPENBAO + CI/CD */}
         {activeTab === "infra" && (
           <div className="space-y-6">
@@ -272,8 +272,8 @@ export function SearchySpecExplorer() {
             </div>
 
             {/* CI/CD & Rollout Pipeline */}
-            <div className="console-well rounded-xl p-4 space-y-3">
-              <div className="flex items-center justify-between border-b border-rule pb-2">
+            <div className="console-well rounded-xl p-3.5 sm:p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-2">
                 <span className="flex items-center gap-2 text-xs font-mono font-medium text-ink">
                   <GitBranch className="h-3.5 w-3.5 text-cool" />
                   <span>GitHub Actions CI/CD &amp; EC2 Rollout (deploy.sh)</span>
@@ -393,7 +393,7 @@ export function SearchySpecExplorer() {
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-rule flex items-center justify-between text-[10px] text-muted-ink">
+                <div className="pt-2 border-t border-rule flex flex-wrap items-center justify-between gap-2 text-[10px] text-muted-ink">
                   <span>In-browser previews: docx-preview, pptx-preview, xlsx</span>
                   <span className="text-ok font-medium">Heartbeat Keepalive</span>
                 </div>

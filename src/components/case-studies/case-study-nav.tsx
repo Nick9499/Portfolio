@@ -75,7 +75,7 @@ export function CaseStudyNav({
     const el = document.getElementById(id)
 
     if (el) {
-      const topOffset = 84
+      const topOffset = window.innerWidth < 1024 ? 112 : 84
       const elementPosition = el.getBoundingClientRect().top
       const offsetPosition = elementPosition + window.pageYOffset - topOffset
 
@@ -89,7 +89,7 @@ export function CaseStudyNav({
   return (
     <>
       {/* Mobile Sticky Quick Navigation (< lg) - Console Animated Underline */}
-      <div className="lg:hidden sticky top-16 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 mb-6 backdrop-blur-md bg-paper-2/95 border-b border-rule transition-colors">
+      <div className="lg:hidden sticky top-14 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 mb-6 bg-paper-2 border-b border-rule transition-colors">
         <div className="flex items-center gap-5 overflow-x-auto no-scrollbar relative">
           {sections.map((sec) => {
             const isActive = activeSection === sec.id

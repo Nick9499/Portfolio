@@ -44,7 +44,7 @@ export function PersonalProjects() {
             <motion.div key={project.id} {...scrollReveal(index * 0.06)}>
               <div className="console-panels grid-cols-1 lg:grid-cols-12">
                 {/* Left: Summary, Stack & Actions */}
-                <div className="console-panel-cell lg:col-span-7 flex flex-col justify-between p-6 sm:p-8 space-y-6">
+                <div className="console-panel-cell lg:col-span-7 flex flex-col justify-between p-4 sm:p-6 lg:p-8 space-y-5 sm:space-y-6">
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center gap-2.5 text-xs">
                       <span className="console-chip console-chip-cool console-measured">
@@ -69,38 +69,44 @@ export function PersonalProjects() {
                     </p>
 
                     {/* Stack Rows */}
-                    <div className="space-y-2.5 pt-1">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-xs font-medium text-muted-ink w-20 shrink-0">
+                    <div className="space-y-3 sm:space-y-2.5 pt-1">
+                      <div className="flex flex-col items-start gap-1.5 sm:flex-row sm:flex-wrap sm:items-center">
+                        <span className="text-xs font-medium text-muted-ink sm:w-20 shrink-0">
                           Frontend
                         </span>
-                        {project.stack.frontend.map((item) => (
-                          <span key={item} className="console-chip console-measured">
-                            {item}
-                          </span>
-                        ))}
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {project.stack.frontend.map((item) => (
+                            <span key={item} className="console-chip console-measured">
+                              {item}
+                            </span>
+                          ))}
+                        </div>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-xs font-medium text-muted-ink w-20 shrink-0">
+                      <div className="flex flex-col items-start gap-1.5 sm:flex-row sm:flex-wrap sm:items-center">
+                        <span className="text-xs font-medium text-muted-ink sm:w-20 shrink-0">
                           Backend
                         </span>
-                        {project.stack.backend.map((item) => (
-                          <span key={item} className="console-chip console-measured">
-                            {item}
-                          </span>
-                        ))}
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {project.stack.backend.map((item) => (
+                            <span key={item} className="console-chip console-measured">
+                              {item}
+                            </span>
+                          ))}
+                        </div>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-xs font-medium text-muted-ink w-20 shrink-0">
+                      <div className="flex flex-col items-start gap-1.5 sm:flex-row sm:flex-wrap sm:items-center">
+                        <span className="text-xs font-medium text-muted-ink sm:w-20 shrink-0">
                           AWS/Infra
                         </span>
-                        {project.stack.infra.map((item) => (
-                          <span key={item} className="console-chip console-chip-cool console-measured">
-                            {item}
-                          </span>
-                        ))}
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {project.stack.infra.map((item) => (
+                            <span key={item} className="console-chip console-chip-cool console-measured">
+                              {item}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>

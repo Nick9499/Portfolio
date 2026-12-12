@@ -259,7 +259,7 @@ export function GenBIArchitectureFlow() {
         </div>
       </div>
 
-      <div className="h-[640px] w-full rounded-[10px] border border-rule bg-paper overflow-hidden relative transition-colors">
+      <div className="h-[380px] sm:h-[520px] lg:h-[640px] w-full rounded-[10px] border border-rule bg-paper overflow-hidden relative transition-colors">
         <ReactFlow
           key={resolvedTheme}
           nodes={nodes}
@@ -280,7 +280,7 @@ export function GenBIArchitectureFlow() {
           <GenBIToolbar />
         </ReactFlow>
 
-        <div className="console-measured absolute top-4 right-4 z-10 pointer-events-none bg-paper-2/90 border border-rule px-3 py-1 rounded-[6px] text-[11px] text-muted-ink backdrop-blur">
+        <div className="hidden sm:block console-measured absolute top-4 right-4 z-10 pointer-events-none bg-paper-2/90 border border-rule px-3 py-1 rounded-[6px] text-[11px] text-muted-ink backdrop-blur">
           Interactive Canvas (Scroll to Zoom / Drag to Pan)
         </div>
       </div>

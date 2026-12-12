@@ -29,7 +29,7 @@ export function Hero() {
             <div className="space-y-4">
               <motion.h1
                 {...mountReveal(0.06)}
-                className="text-4xl sm:text-5xl font-medium tracking-[-0.03em] text-ink leading-[1.04]"
+                className="text-[1.875rem] sm:text-5xl font-medium tracking-[-0.03em] text-ink leading-[1.06]"
               >
                 Architecting resilient frontend systems and leading multi-platform teams.
               </motion.h1>
@@ -61,12 +61,12 @@ export function Hero() {
 
             <motion.div
               {...mountReveal(0.24)}
-              className="flex flex-wrap items-center gap-3 pt-1"
+              className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1"
             >
               <SectionLink
                 sectionId="case-studies"
                 href="#case-studies"
-                className="console-btn-primary inline-flex h-10 px-4 text-sm items-center gap-2 whitespace-nowrap"
+                className="console-btn-primary inline-flex h-11 sm:h-10 px-4 text-sm items-center gap-2 whitespace-nowrap"
               >
                 <span>Explore Case Studies</span>
                 <ChevronRight className="h-4 w-4" />
@@ -76,7 +76,7 @@ export function Hero() {
                 href="/Subhajit_Sarkar_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="console-btn-secondary inline-flex h-10 px-4 text-sm items-center gap-2 whitespace-nowrap"
+                className="console-btn-secondary inline-flex h-11 sm:h-10 px-4 text-sm items-center gap-2 whitespace-nowrap"
               >
                 <FileDown className="h-4 w-4 text-cool" />
                 <span>Resume (PDF)</span>
@@ -84,7 +84,7 @@ export function Hero() {
 
               <a
                 href={`mailto:${PROFILE_DATA.email}`}
-                className="text-sm font-medium text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-console-accent transition-colors px-2"
+                className="inline-flex items-center min-h-10 text-sm font-medium text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-console-accent transition-colors px-2"
               >
                 Email directly
               </a>

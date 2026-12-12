@@ -320,7 +320,7 @@ export function ArchitectureFlow() {
       </div>
 
       {/* Canvas Box */}
-      <div className="h-[540px] w-full rounded-[10px] border border-rule bg-paper overflow-hidden relative transition-colors duration-200">
+      <div className="h-[380px] sm:h-[480px] lg:h-[540px] w-full rounded-[10px] border border-rule bg-paper overflow-hidden relative transition-colors duration-200">
         <ReactFlow
           key={resolvedTheme}
           nodes={nodes}

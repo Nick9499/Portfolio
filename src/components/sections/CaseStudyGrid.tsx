@@ -38,10 +38,10 @@ export function CaseStudyGrid() {
             >
               <Link
                 href={`/work/${study.slug}`}
-                className="flex flex-col justify-between w-full p-6 sm:p-7 group"
+                className="flex flex-col justify-between w-full p-4 sm:p-6 lg:p-7 group"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="console-chip console-chip-cool console-measured">
                       {study.id}
                     </span>
