@@ -2,7 +2,8 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import { Button as AstryxButton } from "@astryxdesign/core/Button"
+import { Badge as AstryxBadge } from "@astryxdesign/core/Badge"
 import { FileDown, Menu, X } from "lucide-react"
 import { ThemeToggle } from "@/components/theme/ThemeToggle"
 import { BrandLogo } from "@/components/brand/BrandLogo"
@@ -25,7 +26,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-7 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+        <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-zinc-500 dark:text-zinc-400">
           <Link
             href="/#case-studies"
             className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
@@ -50,6 +51,13 @@ export function Navbar() {
           >
             Architecture
           </Link>
+          <Link
+            href="/astryx"
+            className="inline-flex items-center gap-1.5 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+          >
+            <span>Astryx UI</span>
+            <AstryxBadge variant="neutral" label="v0.7" />
+          </Link>
         </nav>
 
         {/* Minimal Action Controls */}
@@ -58,21 +66,17 @@ export function Navbar() {
           <ThemeToggle />
 
           {/* Single clean Resume CTA (desktop & tablet) */}
-          <Button
-            size="sm"
-            asChild
-            className="hidden sm:inline-flex h-8 px-3 text-xs bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-medium rounded-lg ml-1"
-          >
-            <a
+          <div className="hidden sm:inline-flex ml-1">
+            <AstryxButton
+              size="sm"
+              variant="primary"
+              label="Resume"
+              icon={<FileDown className="h-3.5 w-3.5" />}
               href="/Subhajit_Sarkar_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1"
-            >
-              <FileDown className="h-3 w-3" />
-              <span>Resume</span>
-            </a>
-          </Button>
+            />
+          </div>
 
           {/* Mobile hamburger */}
           <button
@@ -116,30 +120,31 @@ export function Navbar() {
           >
             Architecture
           </Link>
+          <Link
+            href="/astryx"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center justify-between py-1 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white"
+          >
+            <span>Astryx UI Lab</span>
+            <AstryxBadge variant="neutral" label="v0.7" />
+          </Link>
           <div className="pt-2.5 border-t border-zinc-200 dark:border-zinc-800 flex gap-2">
-            <Button
+            <AstryxButton
               size="sm"
-              asChild
-              className="flex-1 h-8 text-xs bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-medium rounded-lg"
-            >
-              <a
-                href="/Subhajit_Sarkar_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1.5"
-              >
-                <FileDown className="h-3.5 w-3.5" />
-                <span>Download Resume</span>
-              </a>
-            </Button>
-            <Button
-              variant="outline"
+              variant="primary"
+              width="100%"
+              label="Download Resume"
+              icon={<FileDown className="h-3.5 w-3.5" />}
+              href="/Subhajit_Sarkar_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            />
+            <AstryxButton
               size="sm"
-              asChild
-              className="h-8 text-xs border-zinc-200 bg-white text-zinc-900 shadow-xs hover:bg-zinc-50 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
-            >
-              <a href="mailto:sarkarsubhajit9499@gmail.com">Contact</a>
-            </Button>
+              variant="secondary"
+              label="Contact"
+              href="mailto:sarkarsubhajit9499@gmail.com"
+            />
           </div>
         </div>
       )}

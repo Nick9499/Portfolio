@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
 }
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('portfolio-theme');var r=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var d=document.documentElement;d.classList.remove('light','dark');d.classList.add(r);}catch(e){}})();`
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('portfolio-theme');var r=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var d=document.documentElement;d.classList.remove('light','dark');d.classList.add(r);d.setAttribute('data-theme',r);}catch(e){}})();`
 
 export default function RootLayout({
   children,

@@ -1,11 +1,13 @@
 "use client"
 
-import Link from "next/link"
 import { motion } from "framer-motion"
+import { Badge as AstryxBadge } from "@astryxdesign/core/Badge"
+import { Button as AstryxButton } from "@astryxdesign/core/Button"
+import { Card as AstryxCard } from "@astryxdesign/core/Card"
+import { Divider as AstryxDivider } from "@astryxdesign/core/Divider"
+import { StatusDot as AstryxStatusDot } from "@astryxdesign/core/StatusDot"
 import { PERSONAL_PROJECTS_DATA } from "@/data/portfolio-data"
 import { scrollReveal } from "@/lib/motion"
-import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
 import { HairlineInfraStackFigure } from "@/components/visuals/HairlineInfraStackFigure"
 import {
   ArrowUpRight,
@@ -38,25 +40,21 @@ export function PersonalProjects() {
               Full-stack applications built and operated end-to-end—covering React frontends, Node.js APIs, queues, secrets management, and AWS deployment.
             </p>
           </div>
-          <span className="font-mono text-xs text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 bg-emerald-500/5 rounded-md px-2.5 py-1 w-fit whitespace-nowrap shrink-0">
-            Open Source • AWS + Vercel
-          </span>
+          <AstryxBadge variant="green" label="Open Source • AWS + Vercel" />
         </motion.div>
 
         {/* Project Cards */}
         <div className="space-y-6">
           {PERSONAL_PROJECTS_DATA.map((project, index) => (
             <motion.div key={project.id} {...scrollReveal(index * 0.06)}>
-              <Card className="border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/40 shadow-none">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 p-6 sm:p-8">
+              <AstryxCard variant="default" elevation="low" padding={6} width="100%">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
                   {/* Left: Summary, Stack & Actions */}
                   <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
                     <div className="space-y-4">
                       <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-                        <span className="font-medium text-emerald-700 dark:text-emerald-400">
-                          {project.id}
-                        </span>
-                        <span className="text-zinc-300 dark:text-zinc-700">•</span>
+                        <AstryxBadge variant="green" label={project.id} />
+                        <AstryxStatusDot variant="success" label="Production live" isPulsing />
                         <span className="text-zinc-600 dark:text-zinc-400">
                           {project.status}
                         </span>
@@ -82,12 +80,7 @@ export function PersonalProjects() {
                             Frontend
                           </span>
                           {project.stack.frontend.map((item) => (
-                            <span
-                              key={item}
-                              className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
-                            >
-                              {item}
-                            </span>
+                            <AstryxBadge key={item} variant="neutral" label={item} />
                           ))}
                         </div>
 
@@ -96,12 +89,7 @@ export function PersonalProjects() {
                             Backend
                           </span>
                           {project.stack.backend.map((item) => (
-                            <span
-                              key={item}
-                              className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
-                            >
-                              {item}
-                            </span>
+                            <AstryxBadge key={item} variant="neutral" label={item} />
                           ))}
                         </div>
 
@@ -110,90 +98,64 @@ export function PersonalProjects() {
                             AWS/Infra
                           </span>
                           {project.stack.infra.map((item) => (
-                            <span
-                              key={item}
-                              className="rounded-md border border-emerald-500/25 bg-emerald-500/5 px-2 py-0.5 font-mono text-[11px] text-emerald-800 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300"
-                            >
-                              {item}
-                            </span>
+                            <AstryxBadge key={item} variant="green" label={item} />
                           ))}
                         </div>
                       </div>
                     </div>
 
                     {/* Actions */}
-                    <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-zinc-200 dark:border-zinc-800/80">
-                      <Button
-                        size="sm"
-                        asChild
-                        className="h-9 px-4 bg-zinc-950 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-medium text-xs whitespace-nowrap shrink-0 transition-colors"
-                      >
-                        <Link href={`/projects/${project.slug}`} className="flex items-center gap-1.5">
-                          <span>Read Full-Stack Spec</span>
-                          <ChevronRight className="h-3.5 w-3.5" />
-                        </Link>
-                      </Button>
+                    <div className="space-y-4">
+                      <AstryxDivider variant="subtle" />
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <AstryxButton
+                          size="sm"
+                          variant="primary"
+                          label="Read Full-Stack Spec"
+                          href={`/projects/${project.slug}`}
+                          endContent={<ChevronRight className="h-3.5 w-3.5" />}
+                        />
 
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        asChild
-                        className="h-9 px-3.5 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-900 font-mono text-xs whitespace-nowrap shrink-0 transition-colors"
-                      >
-                        <a
+                        <AstryxButton
+                          size="sm"
+                          variant="secondary"
+                          label="Live App"
+                          icon={<Globe className="h-3.5 w-3.5" />}
+                          endContent={<ExternalLink className="h-3 w-3 opacity-60" />}
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-1.5"
-                        >
-                          <Globe className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                          <span>Live App</span>
-                          <ExternalLink className="h-3 w-3 text-zinc-400" />
-                        </a>
-                      </Button>
+                        />
 
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        asChild
-                        className="h-9 px-3 text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100 font-mono text-xs whitespace-nowrap shrink-0 transition-colors"
-                      >
-                        <a
+                        <AstryxButton
+                          size="sm"
+                          variant="ghost"
+                          label="Frontend"
+                          icon={<FolderGit2 className="h-3.5 w-3.5" />}
+                          endContent={<ArrowUpRight className="h-3 w-3 opacity-60" />}
                           href={project.frontendRepo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-1.5"
-                        >
-                          <FolderGit2 className="h-3.5 w-3.5" />
-                          <span>Frontend</span>
-                          <ArrowUpRight className="h-3 w-3 opacity-60" />
-                        </a>
-                      </Button>
+                        />
 
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        asChild
-                        className="h-9 px-3 text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100 font-mono text-xs whitespace-nowrap shrink-0 transition-colors"
-                      >
-                        <a
+                        <AstryxButton
+                          size="sm"
+                          variant="ghost"
+                          label="Backend"
+                          icon={<FolderGit2 className="h-3.5 w-3.5" />}
+                          endContent={<ArrowUpRight className="h-3 w-3 opacity-60" />}
                           href={project.backendRepo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-1.5"
-                        >
-                          <FolderGit2 className="h-3.5 w-3.5" />
-                          <span>Backend</span>
-                          <ArrowUpRight className="h-3 w-3 opacity-60" />
-                        </a>
-                      </Button>
+                        />
+                      </div>
                     </div>
                   </div>
 
                   {/* Right: Stacked 4-Tier Hairline Production Topology */}
                   <HairlineInfraStackFigure href={`/projects/${project.slug}`} />
                 </div>
-              </Card>
+              </AstryxCard>
             </motion.div>
           ))}
         </div>

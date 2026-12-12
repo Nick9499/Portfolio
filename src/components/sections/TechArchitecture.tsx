@@ -1,6 +1,8 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { Badge as AstryxBadge } from "@astryxdesign/core/Badge"
+import { Card as AstryxCard } from "@astryxdesign/core/Card"
 import { SKILLS_MATRIX } from "@/data/portfolio-data"
 import { scrollReveal } from "@/lib/motion"
 import { AppWindow, Cpu, Smartphone, Users } from "lucide-react"
@@ -61,35 +63,28 @@ export function TechArchitecture() {
           {categories.map((cat, index) => {
             const Icon = cat.icon
             return (
-              <motion.div
-                key={cat.key}
-                {...scrollReveal(index * 0.06)}
-                className="rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900/40 transition-colors duration-200"
-              >
-                <div className="flex items-start gap-3 mb-4">
-                  <div className="p-2 rounded-lg border border-zinc-200 bg-zinc-50 text-emerald-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-emerald-400 shrink-0">
-                    <Icon className="h-4 w-4" />
+              <motion.div key={cat.key} {...scrollReveal(index * 0.06)}>
+                <AstryxCard variant="default" padding={6} width="100%">
+                  <div className="flex items-start gap-3 mb-4">
+                    <div className="p-2 rounded-lg border border-zinc-200 bg-zinc-50 text-emerald-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-emerald-400 shrink-0">
+                      <Icon className="h-4 w-4" />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-semibold text-zinc-950 dark:text-zinc-100">
+                        {cat.title}
+                      </h3>
+                      <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
+                        {cat.description}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-base font-semibold text-zinc-950 dark:text-zinc-100">
-                      {cat.title}
-                    </h3>
-                    <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
-                      {cat.description}
-                    </p>
-                  </div>
-                </div>
 
-                <div className="flex flex-wrap gap-1.5 pt-2">
-                  {cat.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-mono text-xs text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
+                  <div className="flex flex-wrap gap-1.5 pt-2">
+                    {cat.skills.map((skill) => (
+                      <AstryxBadge key={skill} variant="neutral" label={skill} />
+                    ))}
+                  </div>
+                </AstryxCard>
               </motion.div>
             )
           })}

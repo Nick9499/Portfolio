@@ -1,12 +1,14 @@
 "use client"
 
-import Link from "next/link"
 import { motion } from "framer-motion"
+import { Badge as AstryxBadge } from "@astryxdesign/core/Badge"
+import { Banner as AstryxBanner } from "@astryxdesign/core/Banner"
+import { Button as AstryxButton } from "@astryxdesign/core/Button"
+import { StatusDot as AstryxStatusDot } from "@astryxdesign/core/StatusDot"
 import { PROFILE_DATA } from "@/data/portfolio-data"
 import { mountReveal } from "@/lib/motion"
-import { Button } from "@/components/ui/button"
 import { HairlineSystemFigure } from "@/components/visuals/HairlineSystemFigure"
-import { ChevronRight, FileDown, Mail, ShieldCheck } from "lucide-react"
+import { ArrowUpRight, ChevronRight, FileDown, Mail, ShieldCheck } from "lucide-react"
 
 export function Hero() {
   return (
@@ -15,12 +17,16 @@ export function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left: Engineering Narrative & CTAs */}
           <div className="lg:col-span-7 space-y-6">
-            <motion.p
+            <motion.div
               {...mountReveal(0)}
-              className="font-mono text-xs text-emerald-700 dark:text-emerald-400"
+              className="flex flex-wrap items-center gap-2.5"
             >
-              Engineering Lead • 5+ Years Experience
-            </motion.p>
+              <AstryxStatusDot variant="success" label="Active Engineering Lead" isPulsing />
+              <span className="font-mono text-xs text-emerald-700 dark:text-emerald-400">
+                Engineering Lead • 5+ Years Experience
+              </span>
+              <AstryxBadge variant="neutral" label="Meta Astryx Preview" />
+            </motion.div>
 
             <div className="space-y-4">
               <motion.h1
@@ -41,62 +47,60 @@ export function Hero() {
               </motion.p>
             </div>
 
-            <motion.div
-              {...mountReveal(0.18)}
-              className="inline-flex items-start sm:items-center gap-2.5 rounded-lg border border-zinc-200 bg-white px-3.5 py-2 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400 leading-relaxed"
-            >
-              <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5 sm:mt-0" />
-              <span>
-                Enterprise work is under NDA and presented below via structured{" "}
-                <span className="text-zinc-900 dark:text-zinc-200 font-medium">
-                  HLD/LLD case studies
-                </span>{" "}
-                and isolated sandboxes.
-              </span>
+            <motion.div {...mountReveal(0.18)}>
+              <AstryxBanner
+                status="info"
+                container="card"
+                collapsible={false}
+                icon={<ShieldCheck className="h-4 w-4" />}
+                title="NDA-Protected Enterprise Systems"
+                description={
+                  <span>
+                    Enterprise work is under NDA and presented below via structured{" "}
+                    <span className="font-medium">HLD/LLD case studies</span> and isolated sandboxes.
+                  </span>
+                }
+                endContent={
+                  <AstryxButton
+                    size="sm"
+                    variant="secondary"
+                    label="Inspect Astryx Lab"
+                    href="/astryx"
+                    endContent={<ArrowUpRight className="h-3.5 w-3.5" />}
+                  />
+                }
+              />
             </motion.div>
 
             <motion.div
               {...mountReveal(0.24)}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 w-full sm:w-auto"
+              className="flex flex-wrap items-center gap-2.5 pt-2"
             >
-              <Button
+              <AstryxButton
                 size="lg"
-                className="w-full sm:w-auto justify-center bg-zinc-950 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-medium gap-2 transition-colors whitespace-nowrap"
-                asChild
-              >
-                <Link href="#case-studies">
-                  <span>Explore Case Studies</span>
-                  <ChevronRight className="h-4 w-4" />
-                </Link>
-              </Button>
+                variant="primary"
+                label="Explore Case Studies"
+                href="#case-studies"
+                endContent={<ChevronRight className="h-4 w-4" />}
+              />
 
-              <Button
-                variant="outline"
+              <AstryxButton
                 size="lg"
-                className="w-full sm:w-auto justify-center font-medium gap-2 border-zinc-200 bg-white text-zinc-800 hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:bg-zinc-900 dark:hover:text-white transition-colors whitespace-nowrap"
-                asChild
-              >
-                <a
-                  href="/Subhajit_Sarkar_Resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <FileDown className="h-4 w-4 text-zinc-500 dark:text-zinc-400" />
-                  <span>Resume (PDF)</span>
-                </a>
-              </Button>
+                variant="secondary"
+                label="Resume (PDF)"
+                icon={<FileDown className="h-4 w-4" />}
+                href="/Subhajit_Sarkar_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              />
 
-              <Button
-                variant="outline"
+              <AstryxButton
                 size="lg"
-                className="w-full sm:w-auto justify-center font-medium gap-2 border-zinc-200 bg-white text-zinc-800 hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:bg-zinc-900 dark:hover:text-white transition-colors whitespace-nowrap"
-                asChild
-              >
-                <a href={`mailto:${PROFILE_DATA.email}`}>
-                  <Mail className="h-4 w-4 text-zinc-500 dark:text-zinc-400" />
-                  <span>Email</span>
-                </a>
-              </Button>
+                variant="ghost"
+                label="Email"
+                icon={<Mail className="h-4 w-4" />}
+                href={`mailto:${PROFILE_DATA.email}`}
+              />
             </motion.div>
           </div>
 
