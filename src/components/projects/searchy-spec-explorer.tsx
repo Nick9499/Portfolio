@@ -20,8 +20,8 @@ import {
   ShieldCheck,
   Terminal,
 } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Badge as AstryxBadge } from "@astryxdesign/core/Badge"
+import { Button as AstryxButton } from "@astryxdesign/core/Button"
 
 type ExplorerTab = "infra" | "ai" | "api"
 
@@ -211,12 +211,7 @@ export function SearchySpecExplorer() {
                   Hardened single-host deployment where only Caddy exposes ports 80/443; Postgres, Redis, and OpenBao remain isolated on the internal bridge network.
                 </p>
               </div>
-              <Badge
-                variant="outline"
-                className="border-emerald-500/30 text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 font-mono text-[10px] w-fit whitespace-nowrap shrink-0"
-              >
-                5 Services • Grafana Loki Logs
-              </Badge>
+              <AstryxBadge variant="green" label="5 Services • Grafana Loki Logs" />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
@@ -323,12 +318,7 @@ export function SearchySpecExplorer() {
                   Auto-routes queries between fast and reasoning models, streaming tool calls over NDJSON directly to React 19 UI components.
                 </p>
               </div>
-              <Badge
-                variant="outline"
-                className="border-emerald-500/30 text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 font-mono text-[10px] w-fit whitespace-nowrap shrink-0"
-              >
-                Native S3 File Synthesis
-              </Badge>
+              <AstryxBadge variant="green" label="Native S3 File Synthesis" />
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
@@ -429,20 +419,15 @@ export function SearchySpecExplorer() {
                 </p>
               </div>
 
-              <Button
+              <AstryxButton
                 size="sm"
-                variant="outline"
+                variant="secondary"
                 onClick={checkLiveHealth}
-                disabled={healthState.status === "checking"}
-                className="border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900 font-mono text-xs h-8 px-3.5 gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                {healthState.status === "checking" ? (
-                  <RefreshCw className="h-3.5 w-3.5 animate-spin text-emerald-600 dark:text-emerald-400" />
-                ) : (
-                  <Play className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 fill-current" />
-                )}
-                <span>Ping /health</span>
-              </Button>
+                isDisabled={healthState.status === "checking"}
+                isLoading={healthState.status === "checking"}
+                label="Ping /health"
+                icon={<Play className="h-3.5 w-3.5" />}
+              />
             </div>
 
             {/* Express 5 Route Surface Grid */}

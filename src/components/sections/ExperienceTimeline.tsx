@@ -2,6 +2,9 @@
 
 import * as React from "react"
 import { motion, AnimatePresence } from "framer-motion"
+import { Badge as AstryxBadge } from "@astryxdesign/core/Badge"
+import { Card as AstryxCard } from "@astryxdesign/core/Card"
+import { Divider as AstryxDivider } from "@astryxdesign/core/Divider"
 import { EXPERIENCE_DATA } from "@/data/portfolio-data"
 import { MOTION_EASE, scrollReveal } from "@/lib/motion"
 import { BriefcaseBusiness, Calendar, ChevronDown, MapPin } from "lucide-react"
@@ -47,11 +50,11 @@ export function ExperienceTimeline() {
                 className="relative pl-5 sm:pl-8"
               >
                 {/* Timeline node */}
-                <span className="absolute -left-3 top-6 flex h-6 w-6 items-center justify-center rounded-full border border-zinc-200 bg-white text-emerald-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-emerald-400">
+                <span className="absolute -left-3 top-6 flex h-6 w-6 items-center justify-center rounded-full border border-zinc-200 bg-white text-emerald-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-emerald-400 z-10">
                   <BriefcaseBusiness className="h-3 w-3" />
                 </span>
 
-                <div className="rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/40 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors duration-200 overflow-hidden">
+                <AstryxCard variant="default" padding={0} width="100%">
                   <button
                     type="button"
                     onClick={() => toggleExpand(index)}
@@ -77,16 +80,15 @@ export function ExperienceTimeline() {
                         <MapPin className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
                         {exp.location}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-zinc-700 dark:text-zinc-300 pl-1">
-                        <span className="text-[11px] tabular-nums text-zinc-500 dark:text-zinc-400">
-                          {exp.highlights.length} highlights
-                        </span>
-                        <ChevronDown
-                          className={`h-4 w-4 transition-transform duration-200 ${
-                            isExpanded ? "rotate-180 text-emerald-600 dark:text-emerald-400" : ""
-                          }`}
-                        />
-                      </span>
+                      <AstryxBadge
+                        variant="neutral"
+                        label={`${exp.highlights.length} highlights`}
+                      />
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform duration-200 ${
+                          isExpanded ? "rotate-180 text-emerald-600 dark:text-emerald-400" : ""
+                        }`}
+                      />
                     </div>
                   </button>
 
@@ -100,7 +102,10 @@ export function ExperienceTimeline() {
                         transition={{ duration: 0.25, ease: MOTION_EASE }}
                         className="overflow-hidden"
                       >
-                        <ul className="px-5 sm:px-6 pb-5 sm:pb-6 pt-4 border-t border-zinc-200 dark:border-zinc-800/80 space-y-2.5 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                        <div className="px-5 sm:px-6">
+                          <AstryxDivider variant="subtle" />
+                        </div>
+                        <ul className="px-5 sm:px-6 pb-5 sm:pb-6 pt-4 space-y-2.5 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
                           {exp.highlights.map((item, i) => (
                             <li key={i} className="flex items-start gap-2.5">
                               <span className="mt-2 h-1.5 w-1.5 rounded-full bg-emerald-600/70 dark:bg-emerald-400/70 shrink-0" />
@@ -111,7 +116,7 @@ export function ExperienceTimeline() {
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </AstryxCard>
               </motion.div>
             )
           })}

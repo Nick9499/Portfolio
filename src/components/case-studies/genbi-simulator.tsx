@@ -20,7 +20,7 @@ import {
   Sparkles,
   RefreshCw,
 } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
+import { Badge as AstryxBadge } from "@astryxdesign/core/Badge"
 import { useTheme } from "@/components/theme/ThemeProvider"
 import {
   ResponsiveContainer,
@@ -355,12 +355,7 @@ export function GenBISimulator() {
           <div className="space-y-4 max-w-3xl">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Badge
-                  variant="outline"
-                  className="text-[10px] font-mono border-zinc-300 text-zinc-700 bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:bg-zinc-900"
-                >
-                  HTTP/SSE STREAM (CHUNKS)
-                </Badge>
+                <AstryxBadge variant="neutral" label="HTTP/SSE STREAM (CHUNKS)" />
                 <span className="text-[11px] font-mono text-zinc-500 tabular-nums">
                   {tokenCount} tokens • TTFT: &lt;180ms
                 </span>
@@ -492,12 +487,7 @@ export function GenBISimulator() {
                       {chartConfigs[selectedChart].subtitle}
                     </span>
                   </div>
-                  <Badge
-                    variant="outline"
-                    className="text-[10px] font-mono border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-900 whitespace-nowrap shrink-0"
-                  >
-                    {chartConfigs[selectedChart].badge}
-                  </Badge>
+                  <AstryxBadge variant="neutral" label={chartConfigs[selectedChart].badge} />
                 </div>
 
                 {/* Animated Chart Canvas */}
@@ -725,12 +715,7 @@ export function GenBISimulator() {
                     <span className="text-xs font-mono font-medium text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
                       &lt;iframe sandbox=&quot;allow-scripts&quot;&gt;
                     </span>
-                    <Badge
-                      variant="outline"
-                      className="text-[10px] font-mono border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 bg-white dark:bg-zinc-950 whitespace-nowrap shrink-0"
-                    >
-                      Opaque Origin (null)
-                    </Badge>
+                    <AstryxBadge variant="neutral" label="Opaque Origin (null)" />
                   </div>
                   <p className="text-[11px] text-zinc-600 dark:text-zinc-400 mt-1">
                     AI-generated dashboard HTML runs without `allow-same-origin`. Direct DOM,

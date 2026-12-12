@@ -15,12 +15,7 @@ import "@xyflow/react/dist/style.css"
 import { CustomArchitectureNode, type CustomNode } from "./flow-node"
 import { useTheme } from "@/components/theme/ThemeProvider"
 import { Plus, Minus, Maximize2, RotateCcw } from "lucide-react"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
+import { Tooltip as AstryxTooltip } from "@astryxdesign/core/Tooltip"
 
 const nodeTypes = {
   customNode: CustomArchitectureNode,
@@ -108,65 +103,51 @@ function DesignSystemToolbar() {
   const { zoomIn, zoomOut, fitView } = useReactFlow()
 
   return (
-    <TooltipProvider delayDuration={100}>
       <div className="absolute bottom-4 left-4 z-20 flex flex-col rounded-xl border border-zinc-200 bg-white shadow-md dark:border-zinc-800 dark:bg-zinc-900 overflow-visible transition-colors">
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              onClick={() => zoomIn({ duration: 300 })}
-              className="flex h-8 w-8 items-center justify-center text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white transition-colors border-b border-zinc-200 dark:border-zinc-800 rounded-t-xl"
-              aria-label="Zoom In"
-            >
-              <Plus className="h-4 w-4" />
-            </button>
-          </TooltipTrigger>
-          <TooltipContent side="right">Zoom In (+)</TooltipContent>
-        </Tooltip>
+        <AstryxTooltip content="Zoom In (+)" placement="end" delay={100}>
+          <button
+            type="button"
+            onClick={() => zoomIn({ duration: 300 })}
+            className="flex h-8 w-8 items-center justify-center text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white transition-colors border-b border-zinc-200 dark:border-zinc-800 rounded-t-xl"
+            aria-label="Zoom In"
+          >
+            <Plus className="h-4 w-4" />
+          </button>
+        </AstryxTooltip>
 
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              onClick={() => zoomOut({ duration: 300 })}
-              className="flex h-8 w-8 items-center justify-center text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white transition-colors border-b border-zinc-200 dark:border-zinc-800"
-              aria-label="Zoom Out"
-            >
-              <Minus className="h-4 w-4" />
-            </button>
-          </TooltipTrigger>
-          <TooltipContent side="right">Zoom Out (-)</TooltipContent>
-        </Tooltip>
+        <AstryxTooltip content="Zoom Out (-)" placement="end" delay={100}>
+          <button
+            type="button"
+            onClick={() => zoomOut({ duration: 300 })}
+            className="flex h-8 w-8 items-center justify-center text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white transition-colors border-b border-zinc-200 dark:border-zinc-800"
+            aria-label="Zoom Out"
+          >
+            <Minus className="h-4 w-4" />
+          </button>
+        </AstryxTooltip>
 
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              onClick={() => fitView({ duration: 400, padding: 0.16 })}
-              className="flex h-8 w-8 items-center justify-center text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white transition-colors border-b border-zinc-200 dark:border-zinc-800"
-              aria-label="Fit to View"
-            >
-              <Maximize2 className="h-3.5 w-3.5" />
-            </button>
-          </TooltipTrigger>
-          <TooltipContent side="right">Fit to Canvas</TooltipContent>
-        </Tooltip>
+        <AstryxTooltip content="Fit to Canvas" placement="end" delay={100}>
+          <button
+            type="button"
+            onClick={() => fitView({ duration: 400, padding: 0.16 })}
+            className="flex h-8 w-8 items-center justify-center text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white transition-colors border-b border-zinc-200 dark:border-zinc-800"
+            aria-label="Fit to View"
+          >
+            <Maximize2 className="h-3.5 w-3.5" />
+          </button>
+        </AstryxTooltip>
 
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              onClick={() => fitView({ duration: 400, padding: 0.2 })}
-              className="flex h-8 w-8 items-center justify-center text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white transition-colors rounded-b-xl"
-              aria-label="Reset Orientation"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-            </button>
-          </TooltipTrigger>
-          <TooltipContent side="right">Reset View</TooltipContent>
-        </Tooltip>
+        <AstryxTooltip content="Reset View" placement="end" delay={100}>
+          <button
+            type="button"
+            onClick={() => fitView({ duration: 400, padding: 0.2 })}
+            className="flex h-8 w-8 items-center justify-center text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white transition-colors rounded-b-xl"
+            aria-label="Reset Orientation"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+          </button>
+        </AstryxTooltip>
       </div>
-    </TooltipProvider>
   )
 }
 
