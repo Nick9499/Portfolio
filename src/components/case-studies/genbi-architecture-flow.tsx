@@ -181,8 +181,8 @@ export function GenBIArchitectureFlow() {
   const [nodes, , onNodesChange] = useNodesState(initialNodes)
 
   const edges: Edge[] = useMemo(() => {
-    const zincStroke = isDark ? "#71717a" : "#52525b"
-    const emeraldStroke = isDark ? "#34d399" : "#059669"
+    const zincStroke = "var(--console-rule-2)"
+    const emeraldStroke = "var(--console-cool)"
 
     return [
       {
@@ -237,29 +237,29 @@ export function GenBIArchitectureFlow() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-8 pb-2">
         <div className="space-y-1 max-w-xl">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            <h3 className="text-sm font-medium text-ink">
               Multi-Modal GenBI &amp; Zero-Trust Sandbox Flow
             </h3>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 font-medium whitespace-nowrap shrink-0">
+            <span className="console-chip console-chip-cool console-measured whitespace-nowrap shrink-0">
               Interactive Graph
             </span>
           </div>
-          <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          <p className="text-xs text-ink-2 leading-relaxed">
             Single prompt routing to 3 distinct branches with host-governed postMessage IPC and backend allowlists.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono text-zinc-500 dark:text-zinc-400 shrink-0 md:justify-end">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs console-measured text-muted-ink shrink-0 md:justify-end">
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
-            <span className="h-2 w-2 rounded-full bg-zinc-500 shrink-0" /> Stream / Sandbox IPC
+            <span className="h-2 w-2 rounded-full bg-rule-2 shrink-0" /> Stream / Sandbox IPC
           </span>
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" /> Semantic &amp; Allowlist API
+            <span className="h-2 w-2 rounded-full bg-cool shrink-0" /> Semantic &amp; Allowlist API
           </span>
         </div>
       </div>
 
-      <div className="h-[640px] w-full rounded-2xl border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 overflow-hidden relative shadow-inner transition-colors">
+      <div className="h-[640px] w-full rounded-[10px] border border-rule bg-paper overflow-hidden relative transition-colors">
         <ReactFlow
           key={resolvedTheme}
           nodes={nodes}
@@ -275,12 +275,12 @@ export function GenBIArchitectureFlow() {
             variant={BackgroundVariant.Dots}
             gap={18}
             size={1.5}
-            color={isDark ? "#27272a" : "#cbd5e1"}
+            color="var(--console-rule)"
           />
           <GenBIToolbar />
         </ReactFlow>
 
-        <div className="absolute top-4 right-4 z-10 pointer-events-none bg-white/90 border border-zinc-200 dark:bg-zinc-900/80 dark:border-zinc-800 px-3 py-1 rounded-full text-[11px] font-mono text-zinc-600 dark:text-zinc-400 backdrop-blur shadow-xs">
+        <div className="console-measured absolute top-4 right-4 z-10 pointer-events-none bg-paper-2/90 border border-rule px-3 py-1 rounded-[6px] text-[11px] text-muted-ink backdrop-blur">
           Interactive Canvas (Scroll to Zoom / Drag to Pan)
         </div>
       </div>

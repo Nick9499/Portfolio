@@ -45,9 +45,22 @@ export default function RootLayout({
       className="scroll-smooth antialiased"
     >
       <head>
+        <link
+          rel="preconnect"
+          href="https://fonts.googleapis.com"
+        />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap"
+          rel="stylesheet"
+        />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 selection:bg-emerald-500/25 selection:text-emerald-700 dark:selection:text-emerald-300 font-sans">
+      <body className="min-h-screen bg-paper text-ink selection:bg-accent-soft selection:text-ink font-sans">
         <AppShell>{children}</AppShell>
       </body>
     </html>

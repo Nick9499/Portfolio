@@ -2,7 +2,8 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import { SectionLink } from "./SectionLink"
+import { PROFILE_DATA } from "@/data/portfolio-data"
 import { FileDown, Menu, X } from "lucide-react"
 import { ThemeToggle } from "@/components/theme/ThemeToggle"
 import { BrandLogo } from "@/components/brand/BrandLogo"
@@ -11,73 +12,73 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-zinc-200/60 bg-white/75 dark:border-zinc-800/60 dark:bg-zinc-950/75 backdrop-blur-md transition-colors duration-200">
+    <header className="sticky top-0 z-40 w-full border-b border-rule bg-paper transition-colors duration-200">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link
           href="/"
-          className="group flex items-center gap-2.5 font-medium text-sm text-zinc-900 dark:text-zinc-100 transition-opacity hover:opacity-85"
+          className="group flex items-center gap-2.5 text-sm font-medium text-ink transition-opacity hover:opacity-85"
         >
-          <BrandLogo size={28} />
-          <span className="font-semibold tracking-tight text-sm">
+          <BrandLogo size={26} />
+          <span className="font-medium tracking-tight text-sm">
             Subhajit Sarkar
           </span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-7 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-          <Link
-            href="/#case-studies"
-            className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+        <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-muted-ink">
+          <SectionLink
+            sectionId="case-studies"
+            className="hover:text-ink transition-colors"
           >
             Case Studies
-          </Link>
-          <Link
-            href="/#projects"
-            className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+          </SectionLink>
+          <SectionLink
+            sectionId="projects"
+            className="hover:text-ink transition-colors"
           >
             Projects
-          </Link>
-          <Link
-            href="/#experience"
-            className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+          </SectionLink>
+          <SectionLink
+            sectionId="experience"
+            className="hover:text-ink transition-colors"
           >
             Experience
-          </Link>
-          <Link
-            href="/#skills"
-            className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+          </SectionLink>
+          <SectionLink
+            sectionId="skills"
+            className="hover:text-ink transition-colors"
           >
             Architecture
-          </Link>
+          </SectionLink>
         </nav>
 
-        {/* Minimal Action Controls */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          {/* Theme Toggle */}
+        {/* Operator Action Controls */}
+        <div className="flex items-center gap-2">
+          <a
+            href={`mailto:${PROFILE_DATA.email}`}
+            className="hidden lg:inline-flex text-xs font-medium text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-console-accent transition-colors px-1.5"
+          >
+            Contact
+          </a>
+
           <ThemeToggle />
 
-          {/* Single clean Resume CTA (desktop & tablet) */}
-          <Button
-            size="sm"
-            asChild
-            className="hidden sm:inline-flex h-8 px-3 text-xs bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-medium rounded-lg ml-1"
+          <a
+            href="/Subhajit_Sarkar_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="console-btn-primary hidden sm:inline-flex h-8 px-3 text-xs items-center gap-1.5 whitespace-nowrap"
           >
-            <a
-              href="/Subhajit_Sarkar_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1"
-            >
-              <FileDown className="h-3 w-3" />
-              <span>Resume</span>
-            </a>
-          </Button>
+            <FileDown className="h-3.5 w-3.5" />
+            <span>Resume</span>
+          </a>
 
           {/* Mobile hamburger */}
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden ml-0.5 rounded-md p-1.5 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 focus:outline-none"
+            className="md:hidden ml-0.5 rounded-[6px] border border-rule-2 bg-paper-2 p-1.5 text-ink-2 hover:bg-paper-3 hover:text-ink transition-colors"
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -87,59 +88,51 @@ export function Navbar() {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-zinc-200 bg-white/95 dark:border-zinc-800 dark:bg-zinc-950/95 backdrop-blur-md px-4 py-3 space-y-2.5 animate-in slide-in-from-top-2 duration-200">
-          <Link
-            href="/#case-studies"
+        <div className="md:hidden border-t border-rule bg-paper-2 px-4 sm:px-6 py-3 space-y-2.5">
+          <SectionLink
+            sectionId="case-studies"
             onClick={() => setMobileMenuOpen(false)}
-            className="block py-1 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white"
+            className="block py-1 text-sm font-medium text-ink-2 hover:text-ink"
           >
             Case Studies
-          </Link>
-          <Link
-            href="/#projects"
+          </SectionLink>
+          <SectionLink
+            sectionId="projects"
             onClick={() => setMobileMenuOpen(false)}
-            className="block py-1 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white"
+            className="block py-1 text-sm font-medium text-ink-2 hover:text-ink"
           >
             Projects
-          </Link>
-          <Link
-            href="/#experience"
+          </SectionLink>
+          <SectionLink
+            sectionId="experience"
             onClick={() => setMobileMenuOpen(false)}
-            className="block py-1 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white"
+            className="block py-1 text-sm font-medium text-ink-2 hover:text-ink"
           >
             Experience
-          </Link>
-          <Link
-            href="/#skills"
+          </SectionLink>
+          <SectionLink
+            sectionId="skills"
             onClick={() => setMobileMenuOpen(false)}
-            className="block py-1 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white"
+            className="block py-1 text-sm font-medium text-ink-2 hover:text-ink"
           >
             Architecture
-          </Link>
-          <div className="pt-2.5 border-t border-zinc-200 dark:border-zinc-800 flex gap-2">
-            <Button
-              size="sm"
-              asChild
-              className="flex-1 h-8 text-xs bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-medium rounded-lg"
+          </SectionLink>
+          <div className="pt-2.5 border-t border-rule flex gap-2">
+            <a
+              href="/Subhajit_Sarkar_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="console-btn-primary flex-1 h-8 px-3 text-xs inline-flex items-center justify-center gap-1.5"
             >
-              <a
-                href="/Subhajit_Sarkar_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1.5"
-              >
-                <FileDown className="h-3.5 w-3.5" />
-                <span>Download Resume</span>
-              </a>
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              asChild
-              className="h-8 text-xs border-zinc-200 bg-white text-zinc-900 shadow-xs hover:bg-zinc-50 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+              <FileDown className="h-3.5 w-3.5" />
+              <span>Download Resume</span>
+            </a>
+            <a
+              href={`mailto:${PROFILE_DATA.email}`}
+              className="console-btn-secondary h-8 px-3 text-xs inline-flex items-center justify-center"
             >
-              <a href="mailto:sarkarsubhajit9499@gmail.com">Contact</a>
-            </Button>
+              Contact
+            </a>
           </div>
         </div>
       )}

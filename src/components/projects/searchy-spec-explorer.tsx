@@ -20,8 +20,6 @@ import {
   ShieldCheck,
   Terminal,
 } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 
 type ExplorerTab = "infra" | "ai" | "api"
 
@@ -153,9 +151,9 @@ export function SearchySpecExplorer() {
   }
 
   return (
-    <div className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 overflow-hidden transition-colors">
+    <div className="rounded-2xl border border-rule bg-paper overflow-hidden transition-colors">
       {/* Minimalistic Sliding Underline Tabs Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 px-4 pt-1">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-rule bg-paper-2 px-4 pt-1">
         <div className="flex items-center gap-6 overflow-x-auto no-scrollbar relative">
           {(
             [
@@ -173,16 +171,16 @@ export function SearchySpecExplorer() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`relative flex items-center gap-2 py-3 px-0.5 text-xs font-mono transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
-                    ? "text-zinc-950 dark:text-zinc-100 font-bold"
-                    : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 font-medium"
+                    ? "text-ink font-medium"
+                    : "text-muted-ink hover:text-ink font-normal"
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-emerald-600 dark:text-emerald-400" : "text-zinc-400"}`} />
+                <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-console-accent" : "text-muted-ink"}`} />
                 <span>{tab.label}</span>
                 {isActive && (
                   <motion.div
                     layoutId="searchySpecActiveTab"
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-emerald-600 dark:bg-emerald-400"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-console-accent"
                     transition={{ type: "spring", stiffness: 450, damping: 35 }}
                   />
                 )}
@@ -191,8 +189,8 @@ export function SearchySpecExplorer() {
           })}
         </div>
 
-        <span className="text-[11px] font-mono text-zinc-500 flex items-center gap-1.5 whitespace-nowrap shrink-0 py-2">
-          <Activity className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+        <span className="text-[11px] font-mono text-muted-ink flex items-center gap-1.5 whitespace-nowrap shrink-0 py-2">
+          <Activity className="w-3.5 h-3.5 text-ok shrink-0" />
           <span>Production Blueprint</span>
         </span>
       </div>
@@ -204,51 +202,46 @@ export function SearchySpecExplorer() {
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h4 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                <h4 className="font-display text-sm font-medium text-ink">
                   AWS EC2 t3.micro Docker Stack (.deploy/docker-compose.prod.yml)
                 </h4>
-                <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
+                <p className="text-xs text-ink-2 mt-0.5">
                   Hardened single-host deployment where only Caddy exposes ports 80/443; Postgres, Redis, and OpenBao remain isolated on the internal bridge network.
                 </p>
               </div>
-              <Badge
-                variant="outline"
-                className="border-emerald-500/30 text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 font-mono text-[10px] w-fit whitespace-nowrap shrink-0"
-              >
+              <span className="console-chip-cool w-fit whitespace-nowrap shrink-0">
                 5 Services • Grafana Loki Logs
-              </Badge>
+              </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div className="console-panels grid-cols-1 md:grid-cols-2 lg:grid-cols-3 rounded-xl overflow-hidden">
               {CONTAINERS.map((svc) => {
                 const Icon = svc.icon
                 return (
                   <div
                     key={svc.name}
-                    className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/50 p-4 flex flex-col justify-between space-y-2.5"
+                    className="console-panel-cell p-4 flex flex-col justify-between space-y-2.5"
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">
-                          <Icon className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <div className="flex items-center gap-2 font-mono text-xs font-medium text-ink">
+                          <Icon className="h-4 w-4 text-cool shrink-0" />
                           <span>{svc.name}</span>
                         </div>
                         <span
-                          className={`text-[10px] font-mono px-2 py-0.5 rounded border whitespace-nowrap ${
-                            svc.publicFacing
-                              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                              : "border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-600 dark:text-zinc-400"
+                          className={`whitespace-nowrap ${
+                            svc.publicFacing ? "console-chip-amber" : "console-chip"
                           }`}
                         >
                           {svc.exposure}
                         </span>
                       </div>
 
-                      <div className="text-[11px] font-mono text-zinc-500 truncate">
+                      <div className="text-[11px] font-mono text-muted-ink truncate">
                         {svc.image}
                       </div>
 
-                      <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                      <p className="text-xs text-ink-2 leading-relaxed">
                         {svc.role}
                       </p>
                     </div>
@@ -257,21 +250,21 @@ export function SearchySpecExplorer() {
               })}
 
               {/* AWS S3 External Storage Card */}
-              <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-500/10 p-4 flex flex-col justify-between space-y-2.5">
+              <div className="console-panel-cell bg-cool-soft p-4 flex flex-col justify-between space-y-2.5">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">
-                      <HardDrive className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <div className="flex items-center gap-2 font-mono text-xs font-medium text-ink">
+                      <HardDrive className="h-4 w-4 text-cool shrink-0" />
                       <span>aws-s3</span>
                     </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-emerald-500/30 bg-white/80 dark:bg-zinc-950 text-emerald-700 dark:text-emerald-300 whitespace-nowrap">
+                    <span className="console-chip-cool whitespace-nowrap">
                       Managed Storage
                     </span>
                   </div>
-                  <div className="text-[11px] font-mono text-zinc-500">
+                  <div className="text-[11px] font-mono text-muted-ink">
                     @aws-sdk/client-s3 + s3-request-presigner
                   </div>
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  <p className="text-xs text-ink-2 leading-relaxed">
                     Zero local disk file bloat on the EC2 instance—direct presigned client uploads, Drive import staging, and generated document storage.
                   </p>
                 </div>
@@ -279,30 +272,30 @@ export function SearchySpecExplorer() {
             </div>
 
             {/* CI/CD & Rollout Pipeline */}
-            <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/40 p-4 space-y-3">
-              <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-2">
-                <span className="flex items-center gap-2 text-xs font-mono font-bold text-zinc-900 dark:text-zinc-100">
-                  <GitBranch className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+            <div className="console-well rounded-xl p-4 space-y-3">
+              <div className="flex items-center justify-between border-b border-rule pb-2">
+                <span className="flex items-center gap-2 text-xs font-mono font-medium text-ink">
+                  <GitBranch className="h-3.5 w-3.5 text-cool" />
                   <span>GitHub Actions CI/CD &amp; EC2 Rollout (deploy.sh)</span>
                 </span>
-                <span className="text-[10px] font-mono text-zinc-500">Zero manual build on EC2</span>
+                <span className="text-[10px] font-mono text-muted-ink">Zero manual build on EC2</span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
-                <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-3 space-y-1">
-                  <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">1. CI QUALITY GATES</div>
-                  <p className="text-[11px] text-zinc-600 dark:text-zinc-400 font-sans">
+              <div className="console-panels grid-cols-1 sm:grid-cols-3 rounded-lg overflow-hidden text-xs font-mono">
+                <div className="console-panel-cell p-3 space-y-1">
+                  <div className="text-[10px] text-cool font-medium">1. CI QUALITY GATES</div>
+                  <p className="text-[11px] text-ink-2 font-sans">
                     Biome lint, <code className="font-mono">tsc --noEmit</code>, <code className="font-mono">esbuild</code> bundle, and Vitest tests against ephemeral Postgres 17 &amp; Redis 7 CI containers.
                   </p>
                 </div>
-                <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-3 space-y-1">
-                  <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">2. GHCR MULTI-STAGE IMAGE</div>
-                  <p className="text-[11px] text-zinc-600 dark:text-zinc-400 font-sans">
+                <div className="console-panel-cell p-3 space-y-1">
+                  <div className="text-[10px] text-cool font-medium">2. GHCR MULTI-STAGE IMAGE</div>
+                  <p className="text-[11px] text-ink-2 font-sans">
                     Builds lean <code className="font-mono">node:24-slim</code> production image and pushes <code className="font-mono">:latest</code> + commit SHA to GitHub Container Registry.
                   </p>
                 </div>
-                <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-3 space-y-1">
-                  <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">3. EC2 ATOMIC DEPLOY</div>
-                  <p className="text-[11px] text-zinc-600 dark:text-zinc-400 font-sans">
+                <div className="console-panel-cell p-3 space-y-1">
+                  <div className="text-[10px] text-cool font-medium">3. EC2 ATOMIC DEPLOY</div>
+                  <p className="text-[11px] text-ink-2 font-sans">
                     Pulls pre-built image, waits for <code className="font-mono">pg_isready</code>, executes Drizzle migrations (<code className="font-mono">dist/db/migrate.js</code>), and prunes old images.
                   </p>
                 </div>
@@ -316,25 +309,22 @@ export function SearchySpecExplorer() {
           <div className="space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h4 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                <h4 className="font-display text-sm font-medium text-ink">
                   Vercel AI SDK Multi-Model Tool Calling (Gemini + Groq + Tavily)
                 </h4>
-                <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
+                <p className="text-xs text-ink-2 mt-0.5">
                   Auto-routes queries between fast and reasoning models, streaming tool calls over NDJSON directly to React 19 UI components.
                 </p>
               </div>
-              <Badge
-                variant="outline"
-                className="border-emerald-500/30 text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 font-mono text-[10px] w-fit whitespace-nowrap shrink-0"
-              >
+              <span className="console-chip-cool w-fit whitespace-nowrap shrink-0">
                 Native S3 File Synthesis
-              </Badge>
+              </span>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
               {/* Left: Interactive Tool Selector */}
               <div className="lg:col-span-5 space-y-2">
-                <div className="text-[11px] font-mono text-zinc-500 font-medium px-1">
+                <div className="text-[11px] font-mono text-muted-ink font-medium px-1">
                   Select Agent Tool
                 </div>
                 {AGENT_TOOLS.map((t, idx) => {
@@ -344,21 +334,21 @@ export function SearchySpecExplorer() {
                       key={t.name}
                       type="button"
                       onClick={() => setSelectedToolIdx(idx)}
-                      className={`w-full text-left rounded-xl border p-3 transition-all cursor-pointer ${
+                      className={`w-full text-left rounded-xl border p-3 transition-colors cursor-pointer ${
                         selected
-                          ? "border-emerald-600 dark:border-emerald-400 bg-emerald-500/5 dark:bg-emerald-500/10"
-                          : "border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 hover:border-zinc-300 dark:hover:border-zinc-700"
+                          ? "border-rule-2 bg-accent-soft"
+                          : "border-rule bg-paper-2 hover:bg-paper-3 hover:border-rule-2"
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">
+                        <span className="font-mono text-xs font-medium text-ink">
                           {t.name}()
                         </span>
                         {selected && (
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-console-accent" />
                         )}
                       </div>
-                      <p className="text-[11px] text-zinc-600 dark:text-zinc-400 mt-1 leading-relaxed">
+                      <p className="text-[11px] text-ink-2 mt-1 leading-relaxed">
                         {t.desc}
                       </p>
                     </button>
@@ -367,45 +357,45 @@ export function SearchySpecExplorer() {
               </div>
 
               {/* Right: Live Simulated Tool Payload Trace */}
-              <div className="lg:col-span-7 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 font-mono text-xs flex flex-col justify-between space-y-4">
+              <div className="lg:col-span-7 console-well rounded-xl p-4 font-mono text-xs flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-2 text-[11px] text-zinc-500">
-                    <span className="flex items-center gap-1.5 font-semibold text-zinc-800 dark:text-zinc-200">
-                      <FileText className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <div className="flex items-center justify-between border-b border-rule pb-2 text-[11px] text-muted-ink">
+                    <span className="flex items-center gap-1.5 font-medium text-ink">
+                      <FileText className="h-3.5 w-3.5 text-cool" />
                       <span>NDJSON Stream Event Inspector</span>
                     </span>
                     <span>Zod Validated</span>
                   </div>
 
                   <div className="space-y-2.5 text-[11px]">
-                    <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3 space-y-1">
-                      <div className="text-zinc-400 text-[10px]">STEP 1 • TOOL_CALL DISPATCH</div>
-                      <div className="text-zinc-900 dark:text-zinc-100 font-bold">
+                    <div className="rounded-lg border border-rule bg-paper p-3 space-y-1">
+                      <div className="text-muted-ink text-[10px]">STEP 1 • TOOL_CALL DISPATCH</div>
+                      <div className="text-ink font-medium">
                         {`{ type: "tool-call", toolName: "${AGENT_TOOLS[selectedToolIdx].name}", args: ${AGENT_TOOLS[selectedToolIdx].sampleArg} }`}
                       </div>
                     </div>
 
-                    <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3 space-y-1">
-                      <div className="text-zinc-400 text-[10px]">STEP 2 • SERVER EXECUTION &amp; QUOTA LOGGING</div>
-                      <div className="text-zinc-700 dark:text-zinc-300">
-                        Verified against <code className="text-emerald-600 dark:text-emerald-400">aiUsage.service</code> &amp; user scope (<code className="text-zinc-500">userId</code>) before execution.
+                    <div className="rounded-lg border border-rule bg-paper p-3 space-y-1">
+                      <div className="text-muted-ink text-[10px]">STEP 2 • SERVER EXECUTION &amp; QUOTA LOGGING</div>
+                      <div className="text-ink-2">
+                        Verified against <code className="text-cool">aiUsage.service</code> &amp; user scope (<code className="text-muted-ink">userId</code>) before execution.
                       </div>
                     </div>
 
-                    <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-500/10 p-3 space-y-1">
-                      <div className="text-emerald-700 dark:text-emerald-400 text-[10px] font-bold">
+                    <div className="rounded-lg border border-rule-2 bg-ok-soft p-3 space-y-1">
+                      <div className="text-ok text-[10px] font-medium">
                         STEP 3 • TOOL_RESULT STREAMED TO FRONTEND
                       </div>
-                      <div className="text-zinc-900 dark:text-zinc-100">
+                      <div className="text-ink">
                         {AGENT_TOOLS[selectedToolIdx].sampleResult}
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-[10px] text-zinc-500">
+                <div className="pt-2 border-t border-rule flex items-center justify-between text-[10px] text-muted-ink">
                   <span>In-browser previews: docx-preview, pptx-preview, xlsx</span>
-                  <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Heartbeat Keepalive</span>
+                  <span className="text-ok font-medium">Heartbeat Keepalive</span>
                 </div>
               </div>
             </div>
@@ -416,51 +406,50 @@ export function SearchySpecExplorer() {
         {activeTab === "api" && (
           <div className="space-y-5">
             {/* Live Health Ping Bar */}
-            <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="console-well rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-1 min-w-0">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                  <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
+                  <ShieldCheck className="h-4 w-4 text-cool shrink-0" />
+                  <span className="text-xs font-medium text-ink">
                     Live Edge-to-EC2 Health Probe
                   </span>
                 </div>
-                <p className="text-[11px] font-mono text-zinc-600 dark:text-zinc-400 break-all">
+                <p className="text-[11px] font-mono text-ink-2 break-all">
                   {healthState.message}
                 </p>
               </div>
 
-              <Button
-                size="sm"
-                variant="outline"
+              <button
+                type="button"
                 onClick={checkLiveHealth}
                 disabled={healthState.status === "checking"}
-                className="border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900 font-mono text-xs h-8 px-3.5 gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                className="console-btn-secondary h-8 px-3.5 font-mono text-xs whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
               >
                 {healthState.status === "checking" ? (
-                  <RefreshCw className="h-3.5 w-3.5 animate-spin text-emerald-600 dark:text-emerald-400" />
+                  <RefreshCw className="h-3.5 w-3.5 animate-spin text-console-accent" />
                 ) : (
-                  <Play className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 fill-current" />
+                  <Play className="h-3.5 w-3.5 text-console-accent fill-current" />
                 )}
                 <span>Ping /health</span>
-              </Button>
+              </button>
             </div>
 
             {/* Express 5 Route Surface Grid */}
             <div>
-              <div className="text-[11px] font-mono text-zinc-500 font-medium mb-2.5 px-1">
+              <div className="text-[11px] font-mono text-muted-ink font-medium mb-2.5 px-1">
                 Production Express 5 Route Modules (src/app.ts)
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              <div className="console-panels grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 rounded-xl overflow-hidden">
                 {API_MODULES.map((mod) => (
                   <div
                     key={mod.path}
-                    className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-3 space-y-1"
+                    className="console-panel-cell p-3.5 space-y-1"
                   >
-                    <div className="flex items-center gap-1.5 font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <div className="flex items-center gap-1.5 font-mono text-xs font-medium text-ink">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-ok shrink-0" />
                       <span>{mod.path}</span>
                     </div>
-                    <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-snug">
+                    <p className="text-[11px] text-ink-2 leading-snug">
                       {mod.scope}
                     </p>
                   </div>

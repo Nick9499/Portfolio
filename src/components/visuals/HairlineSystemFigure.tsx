@@ -304,18 +304,27 @@ export function HairlineSystemFigure() {
 
   const activeNode = NODES.find((n) => n.id === activeId) ?? NODES[4]
 
-  const prismFill = isDark ? "#09090b" : "#ffffff"
-  const baseStroke = isDark ? "#3f3f46" : "#d4d4d8"
-  const traceStroke = isDark ? "#27272a" : "#e4e4e7"
-  const highlightStroke = isDark ? "#34d399" : "#059669"
+  const prismFill = "var(--console-paper-2)"
+  const baseStroke = "var(--console-rule-2)"
+  const traceStroke = "var(--console-rule)"
+  const highlightStroke = "var(--console-cool)"
 
   return (
     <div
       ref={containerRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 select-none overflow-hidden"
+      className="relative rounded-[10px] border border-rule bg-paper-3 select-none overflow-hidden"
     >
+      <div className="flex items-center justify-between border-b border-rule bg-paper-2 px-4 py-2.5 text-xs">
+        <span className="font-medium text-ink">
+          Platform Topology
+        </span>
+        <span className="console-measured text-cool">
+          web / mv3 / flutter / aws
+        </span>
+      </div>
+
       <div className="aspect-[380/310] w-full flex items-center justify-center">
         <svg
           ref={svgRef}
@@ -412,18 +421,20 @@ export function HairlineSystemFigure() {
       <button
         type="button"
         onClick={() => router.push(activeNode.href)}
-        className="w-full border-t border-zinc-200 dark:border-zinc-800 px-4 py-3 flex items-center justify-between gap-3 bg-zinc-50/70 hover:bg-zinc-100/80 dark:bg-zinc-900/40 dark:hover:bg-zinc-900/80 transition-colors font-mono text-xs text-left cursor-pointer"
+        className="w-full border-t border-rule px-4 py-3 flex items-center justify-between gap-3 bg-paper-2 hover:bg-paper transition-colors text-xs text-left cursor-pointer"
       >
         <div className="flex items-center gap-2 min-w-0">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 shrink-0" />
-          <span className="font-medium text-zinc-950 dark:text-zinc-100 truncate">
+          <span className="console-measured text-cool shrink-0">
+            {activeNode.id}
+          </span>
+          <span className="font-medium text-ink truncate">
             {activeNode.label}
           </span>
-          <span className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate hidden sm:inline">
-            • {activeNode.role}
+          <span className="text-muted-ink truncate hidden sm:inline">
+            {activeNode.role}
           </span>
         </div>
-        <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-400 shrink-0">
+        <span className="inline-flex items-center gap-1 text-console-accent font-medium shrink-0">
           <span>Inspect</span>
           <ArrowUpRight className="h-3.5 w-3.5" />
         </span>

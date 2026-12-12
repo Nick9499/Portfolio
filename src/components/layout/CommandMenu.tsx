@@ -91,7 +91,7 @@ export function CommandMenu({ open, setOpen }: CommandMenuProps) {
         onClick={() => setOpen(false)}
       />
 
-      <div className="relative z-50 w-full max-w-xl rounded-xl border border-zinc-200 bg-white shadow-xl dark:border-zinc-800 dark:bg-zinc-950 overflow-hidden">
+      <div className="relative z-50 w-full max-w-xl rounded-xl border border-rule-2 bg-paper shadow-xl overflow-hidden">
         <Command>
           <CommandInput placeholder="Type a command or search..." autoFocus />
           <CommandList>
@@ -99,18 +99,18 @@ export function CommandMenu({ open, setOpen }: CommandMenuProps) {
 
             <CommandGroup heading="Navigation">
               <CommandItem onSelect={() => scrollTo("case-studies")}>
-                <FolderGit2 className="mr-2 h-4 w-4 text-zinc-400" />
+                <FolderGit2 className="mr-2 h-4 w-4 text-muted-ink" />
                 <span>Jump to Case Studies</span>
                 <CommandShortcut>#work</CommandShortcut>
               </CommandItem>
               <CommandItem onSelect={() => scrollTo("experience")}>
-                <BriefcaseBusiness className="mr-2 h-4 w-4 text-zinc-400" />
+                <BriefcaseBusiness className="mr-2 h-4 w-4 text-muted-ink" />
                 <span>Jump to Experience</span>
                 <CommandShortcut>#career</CommandShortcut>
               </CommandItem>
               <CommandItem onSelect={() => scrollTo("skills")}>
-                <Layers className="mr-2 h-4 w-4 text-zinc-400" />
-                <span>Jump to Skills & Architecture</span>
+                <Layers className="mr-2 h-4 w-4 text-muted-ink" />
+                <span>Jump to Skills &amp; Architecture</span>
                 <CommandShortcut>#stack</CommandShortcut>
               </CommandItem>
             </CommandGroup>
@@ -122,8 +122,8 @@ export function CommandMenu({ open, setOpen }: CommandMenuProps) {
                   router.push("/work/multi-app-design-system-migration")
                 }}
               >
-                <Code2 className="mr-2 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                <span>CS-01: Design System & Tailwind Migration</span>
+                <Code2 className="mr-2 h-4 w-4 text-cool" />
+                <span>CS-01: Design System &amp; Tailwind Migration</span>
               </CommandItem>
               <CommandItem
                 onSelect={() => {
@@ -131,8 +131,8 @@ export function CommandMenu({ open, setOpen }: CommandMenuProps) {
                   router.push("/work/genai-document-visualization-workspace")
                 }}
               >
-                <Code2 className="mr-2 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                <span>CS-02: GenAI Document Streaming & Viz Engine</span>
+                <Code2 className="mr-2 h-4 w-4 text-cool" />
+                <span>CS-02: GenAI Document Streaming &amp; Viz Engine</span>
               </CommandItem>
               <CommandItem
                 onSelect={() => {
@@ -140,7 +140,7 @@ export function CommandMenu({ open, setOpen }: CommandMenuProps) {
                   router.push("/work/enterprise-hierarchical-state-engine")
                 }}
               >
-                <Code2 className="mr-2 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                <Code2 className="mr-2 h-4 w-4 text-cool" />
                 <span>CS-03: Normalized Hierarchical State Engine</span>
               </CommandItem>
               <CommandItem
@@ -149,12 +149,12 @@ export function CommandMenu({ open, setOpen }: CommandMenuProps) {
                   router.push("/work/chrome-extension-architecture")
                 }}
               >
-                <ShieldCheck className="mr-2 h-4 w-4 text-emerald-400" />
-                <span>CS-04: Chrome Extension MV3 & API Firewall</span>
+                <ShieldCheck className="mr-2 h-4 w-4 text-cool" />
+                <span>CS-04: Chrome Extension MV3 &amp; API Firewall</span>
               </CommandItem>
             </CommandGroup>
 
-            <CommandGroup heading="Actions & Contact">
+            <CommandGroup heading="Actions &amp; Contact">
               <CommandItem
                 onSelect={() =>
                   runCommand(() => {
@@ -162,22 +162,22 @@ export function CommandMenu({ open, setOpen }: CommandMenuProps) {
                   })
                 }
               >
-                <FileText className="mr-2 h-4 w-4 text-zinc-400" />
+                <FileText className="mr-2 h-4 w-4 text-muted-ink" />
                 <span>Download Resume (PDF)</span>
-                <ExternalLink className="ml-auto h-3 w-3 text-zinc-500" />
+                <ExternalLink className="ml-auto h-3 w-3 text-muted-ink" />
               </CommandItem>
               <CommandItem onSelect={copyEmail}>
                 {copiedEmail ? (
-                  <Check className="mr-2 h-4 w-4 text-emerald-400" />
+                  <Check className="mr-2 h-4 w-4 text-ok" />
                 ) : (
-                  <Mail className="mr-2 h-4 w-4 text-zinc-400" />
+                  <Mail className="mr-2 h-4 w-4 text-muted-ink" />
                 )}
                 <span>
                   {copiedEmail ? "Email copied to clipboard!" : "Copy Email Address (sarkarsubhajit9499@gmail.com)"}
                 </span>
               </CommandItem>
               <CommandItem onSelect={toggleTheme}>
-                <SunMoon className="mr-2 h-4 w-4 text-zinc-400" />
+                <SunMoon className="mr-2 h-4 w-4 text-muted-ink" />
                 <span>
                   {resolvedTheme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
                 </span>

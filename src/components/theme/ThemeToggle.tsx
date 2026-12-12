@@ -14,7 +14,7 @@ export function ThemeToggle({ className }: { className?: string }) {
 
   if (!mounted) {
     return (
-      <div className={`h-8 w-8 rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/80 ${className || ""}`} />
+      <div className={`h-8 w-8 rounded-[6px] border border-rule-2 bg-paper-2 ${className || ""}`} />
     )
   }
 
@@ -26,13 +26,12 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={toggleTheme}
       aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
       title={`Switch to ${isDark ? "light" : "dark"} mode`}
-      className={`relative flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-white transition-all focus:outline-none ${className || ""}`}
+      className={`relative flex h-8 w-8 items-center justify-center rounded-[6px] border border-rule-2 bg-paper-2 text-ink-2 hover:bg-paper-3 hover:text-ink transition-colors duration-200 cursor-pointer ${className || ""}`}
     >
       {isDark ? (
-        // slop-ignore: semantic amber sun icon for dark-mode toggle
-        <Sun className="h-4 w-4 text-amber-400 transition-transform duration-200 rotate-0 hover:rotate-45" />
+        <Sun className="h-4 w-4 text-console-accent" />
       ) : (
-        <Moon className="h-4 w-4 text-zinc-700 transition-transform duration-200" />
+        <Moon className="h-4 w-4 text-ink-2" />
       )}
       <span className="sr-only">Toggle theme</span>
     </button>

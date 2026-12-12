@@ -4,8 +4,6 @@ import Link from "next/link"
 import { motion } from "framer-motion"
 import { PERSONAL_PROJECTS_DATA } from "@/data/portfolio-data"
 import { scrollReveal } from "@/lib/motion"
-import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
 import { HairlineInfraStackFigure } from "@/components/visuals/HairlineInfraStackFigure"
 import {
   ArrowUpRight,
@@ -19,181 +17,146 @@ export function PersonalProjects() {
   return (
     <section
       id="projects"
-      className="py-16 sm:py-20 border-t border-zinc-200 dark:border-zinc-800/80 transition-colors duration-200"
+      className="scroll-mt-14 py-14 sm:py-16 border-t border-rule transition-colors duration-200"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
           {...scrollReveal(0)}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8"
         >
           <div className="space-y-2">
-            <p className="font-mono text-xs text-emerald-700 dark:text-emerald-400">
-              Full-Stack Personal Build
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+            <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-ink leading-[1.08]">
               Production Side Projects
             </h2>
-            <p className="text-zinc-600 dark:text-zinc-400 max-w-2xl text-sm leading-relaxed">
-              Full-stack applications built and operated end-to-end—covering React frontends, Node.js APIs, queues, secrets management, and AWS deployment.
+            <p className="text-ink-2 max-w-2xl text-sm sm:text-base leading-relaxed">
+              Full-stack applications built and operated end-to-end covering React frontends, Node.js APIs, queues, secrets management, and AWS deployment.
             </p>
           </div>
-          <span className="font-mono text-xs text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 bg-emerald-500/5 rounded-md px-2.5 py-1 w-fit whitespace-nowrap shrink-0">
-            Open Source • AWS + Vercel
+          <span className="console-chip console-chip-cool console-measured w-fit whitespace-nowrap shrink-0">
+            AWS + Vercel
           </span>
         </motion.div>
 
-        {/* Project Cards */}
+        {/* Unified Console Cut-Surface Card */}
         <div className="space-y-6">
           {PERSONAL_PROJECTS_DATA.map((project, index) => (
             <motion.div key={project.id} {...scrollReveal(index * 0.06)}>
-              <Card className="border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/40 shadow-none">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 p-6 sm:p-8">
-                  {/* Left: Summary, Stack & Actions */}
-                  <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
-                    <div className="space-y-4">
-                      <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-                        <span className="font-medium text-emerald-700 dark:text-emerald-400">
-                          {project.id}
-                        </span>
-                        <span className="text-zinc-300 dark:text-zinc-700">•</span>
-                        <span className="text-zinc-600 dark:text-zinc-400">
-                          {project.status}
-                        </span>
-                      </div>
-
-                      <div className="space-y-1">
-                        <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-                          {project.name}
-                        </h3>
-                        <p className="text-sm font-medium text-emerald-700 dark:text-emerald-400">
-                          {project.tagline}
-                        </p>
-                      </div>
-
-                      <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                        {project.description}
-                      </p>
-
-                      {/* Stack Rows */}
-                      <div className="space-y-2.5 pt-1">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-[11px] font-mono text-zinc-500 w-20 shrink-0">
-                            Frontend
-                          </span>
-                          {project.stack.frontend.map((item) => (
-                            <span
-                              key={item}
-                              className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
-                            >
-                              {item}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-[11px] font-mono text-zinc-500 w-20 shrink-0">
-                            Backend
-                          </span>
-                          {project.stack.backend.map((item) => (
-                            <span
-                              key={item}
-                              className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
-                            >
-                              {item}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-[11px] font-mono text-zinc-500 w-20 shrink-0">
-                            AWS/Infra
-                          </span>
-                          {project.stack.infra.map((item) => (
-                            <span
-                              key={item}
-                              className="rounded-md border border-emerald-500/25 bg-emerald-500/5 px-2 py-0.5 font-mono text-[11px] text-emerald-800 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300"
-                            >
-                              {item}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
+              <div className="console-panels grid-cols-1 lg:grid-cols-12">
+                {/* Left: Summary, Stack & Actions */}
+                <div className="console-panel-cell lg:col-span-7 flex flex-col justify-between p-6 sm:p-8 space-y-6">
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                      <span className="console-chip console-chip-cool console-measured">
+                        {project.id}
+                      </span>
+                      <span className="console-measured text-muted-ink">
+                        {project.status}
+                      </span>
                     </div>
 
-                    {/* Actions */}
-                    <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-zinc-200 dark:border-zinc-800/80">
-                      <Button
-                        size="sm"
-                        asChild
-                        className="h-9 px-4 bg-zinc-950 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-medium text-xs whitespace-nowrap shrink-0 transition-colors"
-                      >
-                        <Link href={`/projects/${project.slug}`} className="flex items-center gap-1.5">
-                          <span>Read Full-Stack Spec</span>
-                          <ChevronRight className="h-3.5 w-3.5" />
-                        </Link>
-                      </Button>
+                    <div className="space-y-1.5">
+                      <h3 className="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-ink">
+                        {project.name}
+                      </h3>
+                      <p className="text-sm font-medium text-console-accent">
+                        {project.tagline}
+                      </p>
+                    </div>
 
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        asChild
-                        className="h-9 px-3.5 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-900 font-mono text-xs whitespace-nowrap shrink-0 transition-colors"
-                      >
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-1.5"
-                        >
-                          <Globe className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                          <span>Live App</span>
-                          <ExternalLink className="h-3 w-3 text-zinc-400" />
-                        </a>
-                      </Button>
+                    <p className="text-sm text-ink-2 leading-relaxed">
+                      {project.description}
+                    </p>
 
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        asChild
-                        className="h-9 px-3 text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100 font-mono text-xs whitespace-nowrap shrink-0 transition-colors"
-                      >
-                        <a
-                          href={project.frontendRepo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-1.5"
-                        >
-                          <FolderGit2 className="h-3.5 w-3.5" />
-                          <span>Frontend</span>
-                          <ArrowUpRight className="h-3 w-3 opacity-60" />
-                        </a>
-                      </Button>
+                    {/* Stack Rows */}
+                    <div className="space-y-2.5 pt-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-xs font-medium text-muted-ink w-20 shrink-0">
+                          Frontend
+                        </span>
+                        {project.stack.frontend.map((item) => (
+                          <span key={item} className="console-chip console-measured">
+                            {item}
+                          </span>
+                        ))}
+                      </div>
 
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        asChild
-                        className="h-9 px-3 text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100 font-mono text-xs whitespace-nowrap shrink-0 transition-colors"
-                      >
-                        <a
-                          href={project.backendRepo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-1.5"
-                        >
-                          <FolderGit2 className="h-3.5 w-3.5" />
-                          <span>Backend</span>
-                          <ArrowUpRight className="h-3 w-3 opacity-60" />
-                        </a>
-                      </Button>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-xs font-medium text-muted-ink w-20 shrink-0">
+                          Backend
+                        </span>
+                        {project.stack.backend.map((item) => (
+                          <span key={item} className="console-chip console-measured">
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-xs font-medium text-muted-ink w-20 shrink-0">
+                          AWS/Infra
+                        </span>
+                        {project.stack.infra.map((item) => (
+                          <span key={item} className="console-chip console-chip-cool console-measured">
+                            {item}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
 
-                  {/* Right: Stacked 4-Tier Hairline Production Topology */}
-                  <HairlineInfraStackFigure href={`/projects/${project.slug}`} />
+                  {/* Actions */}
+                  <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-rule">
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="console-btn-primary inline-flex h-9 px-4 text-xs items-center gap-1.5 whitespace-nowrap"
+                    >
+                      <span>Read Full-Stack Spec</span>
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </Link>
+
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="console-btn-secondary inline-flex h-9 px-3.5 text-xs items-center gap-1.5 whitespace-nowrap"
+                    >
+                      <Globe className="h-3.5 w-3.5 text-cool" />
+                      <span>Live App</span>
+                      <ExternalLink className="h-3 w-3 opacity-60" />
+                    </a>
+
+                    <a
+                      href={project.frontendRepo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-console-accent transition-colors px-1.5"
+                    >
+                      <FolderGit2 className="h-3.5 w-3.5" />
+                      <span>Frontend</span>
+                      <ArrowUpRight className="h-3 w-3 opacity-60" />
+                    </a>
+
+                    <a
+                      href={project.backendRepo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-console-accent transition-colors px-1.5"
+                    >
+                      <FolderGit2 className="h-3.5 w-3.5" />
+                      <span>Backend</span>
+                      <ArrowUpRight className="h-3 w-3 opacity-60" />
+                    </a>
+                  </div>
                 </div>
-              </Card>
+
+                {/* Right: Deepest-step Console Well wrapping Hairline Production Topology */}
+                <HairlineInfraStackFigure
+                  href={`/projects/${project.slug}`}
+                  embedded
+                  className="lg:col-span-5"
+                />
+              </div>
             </motion.div>
           ))}
         </div>

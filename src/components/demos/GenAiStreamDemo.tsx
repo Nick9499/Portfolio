@@ -1,8 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import { BarChart3, Bot, Play, RotateCcw } from "lucide-react"
 import { useTheme } from "@/components/theme/ThemeProvider"
 import {
@@ -28,18 +26,18 @@ type ChartType = (typeof CHART_TYPES)[number]
 const QUARTER_COLORS = ["#6366f1", "#06b6d4", "#10b981", "#f59e0b"]
 
 const AST_BADGES: Record<ChartType, { label: string; badgeClass: string }> = {
-  bar: { label: "BAR AST", badgeClass: "text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800" },
-  area: { label: "AREA AST", badgeClass: "text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800" },
-  line: { label: "LINE AST", badgeClass: "text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800" },
-  pie: { label: "DONUT AST", badgeClass: "text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20" },
+  bar: { label: "BAR AST", badgeClass: "text-ink-2 bg-paper-2 border-rule" },
+  area: { label: "AREA AST", badgeClass: "text-ink-2 bg-paper-2 border-rule" },
+  line: { label: "LINE AST", badgeClass: "text-ink-2 bg-paper-2 border-rule" },
+  pie: { label: "DONUT AST", badgeClass: "text-cool bg-cool-soft border-rule-2" },
 }
 
 function CustomTooltip({ active, payload }: any) {
   if (active && payload && payload.length) {
     const data = payload[0].payload
     return (
-      <div className="rounded-lg border border-zinc-200 bg-white p-2.5 text-xs font-mono shadow-md dark:border-zinc-800 dark:bg-zinc-950 space-y-1">
-        <div className="font-bold text-zinc-900 dark:text-zinc-100 pb-0.5 border-b border-zinc-100 dark:border-zinc-800">
+      <div className="rounded-lg border border-rule bg-paper p-2.5 text-xs font-mono space-y-1">
+        <div className="font-medium text-ink pb-0.5 border-b border-rule">
           {data.quarter} Summary
         </div>
         {payload.map((entry: any, i: number) => (
@@ -137,99 +135,87 @@ export function GenAiStreamDemo() {
   return (
     <div className="space-y-6">
       {/* Controls & Cache Status Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 rounded-xl border border-zinc-200 bg-zinc-50/90 p-3.5 sm:p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-950/70 dark:shadow-none transition-colors">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 rounded-[10px] border border-rule bg-paper-3 p-3.5 sm:p-4 transition-colors">
         <div className="flex items-start sm:items-center gap-3 min-w-0">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mt-0.5 sm:mt-0">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] bg-cool-soft text-cool border border-rule mt-0.5 sm:mt-0">
             <Bot className="h-4 w-4" />
           </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+              <span className="text-xs font-medium text-ink">
                 AI Document Stream Orchestrator
               </span>
-              <Badge
-                variant="outline"
-                className={`text-[10px] uppercase font-mono ${
-                  cacheStatus === "fetching"
-                    ? "border-zinc-300 text-zinc-700 bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:bg-zinc-800"
-                    : cacheStatus === "fresh"
-                    ? "border-emerald-500/40 text-emerald-700 bg-emerald-50 dark:text-emerald-300 dark:bg-emerald-500/10"
-                    : "border-zinc-300 text-zinc-600 dark:border-zinc-700 dark:text-zinc-400"
+              <span
+                className={`console-chip console-measured ${
+                  cacheStatus === "fresh" ? "console-chip-cool" : ""
                 }`}
               >
                 TanStack Query: {cacheStatus}
-              </Badge>
+              </span>
             </div>
-            <span className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-tight">
+            <span className="text-xs text-muted-ink leading-tight">
               Simulating Server-Sent Events (SSE) token pipeline with optimistic state caching
             </span>
           </div>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          {/* Outline Button for Simulate Stream */}
-          <Button
-            size="sm"
-            variant="outline"
+          <button
+            type="button"
             onClick={startStream}
             disabled={isStreaming}
-            className="whitespace-nowrap shrink-0 justify-center border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 font-semibold text-xs h-8 px-3.5 gap-1.5 shadow-xs cursor-pointer disabled:opacity-50"
+            className="console-btn-primary whitespace-nowrap shrink-0 inline-flex items-center justify-center text-xs h-8 px-3.5 gap-1.5 cursor-pointer disabled:opacity-50"
           >
-            <Play className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 fill-current" />
+            <Play className="h-3.5 w-3.5 shrink-0 fill-current" />
             <span className="whitespace-nowrap">{isStreaming ? "Streaming..." : "Simulate Stream"}</span>
-          </Button>
+          </button>
 
-          {/* Ghost Icon Button for Retry / Reset */}
-          <Button
-            size="sm"
-            variant="ghost"
+          <button
+            type="button"
             onClick={resetStream}
-            className="h-8 w-8 p-0 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 hover:bg-zinc-200/60 dark:hover:bg-zinc-800/70 shrink-0 cursor-pointer rounded-lg"
+            className="console-btn-secondary h-8 w-8 p-0 inline-flex items-center justify-center shrink-0 cursor-pointer"
             title="Reset Stream"
             aria-label="Reset Stream"
           >
             <RotateCcw className="h-3.5 w-3.5 shrink-0" />
-          </Button>
+          </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+      <div className="console-panels grid-cols-1 lg:grid-cols-2">
         {/* Streaming Terminal Window */}
-        <div className="rounded-xl border border-zinc-200 bg-white p-4 font-mono text-xs flex flex-col justify-between h-[280px] shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:shadow-none transition-colors">
+        <div className="console-well p-4 console-measured text-xs flex flex-col justify-between h-[280px] transition-colors">
           <div>
-            <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-2 mb-3 text-zinc-500 text-[11px]">
-              <div className="flex items-center gap-2">
-                <span className={`h-2 w-2 rounded-full bg-emerald-500 ${isStreaming ? "animate-pulse" : ""}`} />
-                <span className="text-zinc-700 dark:text-zinc-300">event-stream / chunk-decoder</span>
-              </div>
+            <div className="flex items-center justify-between border-b border-rule pb-2 mb-3 text-muted-ink text-[11px]">
+              <span className="text-cool">event-stream / chunk-decoder</span>
               <span>Tokens: {tokenCount}</span>
             </div>
 
-            <div className="text-zinc-800 dark:text-zinc-300 leading-relaxed font-sans text-xs">
+            <div className="text-ink leading-relaxed font-sans text-xs">
               {streamedText || (
-                <span className="text-zinc-400 dark:text-zinc-600 italic font-mono">
+                <span className="text-muted-ink italic console-measured">
                   Press &apos;Simulate Stream&apos; to trigger SSE token decoding and schema synthesis...
                 </span>
               )}
-              {isStreaming && <span className="inline-block w-1.5 h-3.5 bg-emerald-500 ml-1 animate-pulse" />}
+              {isStreaming && <span className="inline-block w-1.5 h-3.5 bg-console-accent ml-1" />}
             </div>
           </div>
 
-          <div className="pt-3 border-t border-zinc-200 dark:border-zinc-900 flex items-center justify-between text-[10px] text-zinc-500 font-mono">
+          <div className="pt-3 border-t border-rule flex items-center justify-between text-[11px] text-muted-ink">
             <span>Buffer: 60 FPS requestAnimationFrame batching</span>
-            <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Zero UI frame drops</span>
+            <span className="text-ok font-medium">Zero UI frame drops</span>
           </div>
         </div>
 
-        {/* Dynamic Chart Visualization (Recharts Library with Multiple Animated Types) */}
-        <div className="rounded-xl border border-zinc-200 bg-white p-4 flex flex-col justify-between h-[280px] shadow-sm dark:border-zinc-800 dark:bg-zinc-900/40 dark:shadow-none transition-colors">
+        {/* Dynamic Chart Visualization */}
+        <div className="console-panel-cell p-4 flex flex-col justify-between h-[280px] transition-colors">
           <div>
-            <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800/80 pb-2 mb-3">
-              <div className="flex items-center gap-2 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-                <BarChart3 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+            <div className="flex items-center justify-between border-b border-rule pb-2 mb-3">
+              <div className="flex items-center gap-2 text-xs font-medium text-ink">
+                <BarChart3 className="h-4 w-4 text-cool" />
                 <span>Dynamic Schema Renderer</span>
               </div>
-              <span className={`text-[10px] font-mono uppercase font-bold px-2 py-0.5 rounded border ${AST_BADGES[chartType].badgeClass}`}>
+              <span className="console-chip console-chip-cool console-measured">
                 {AST_BADGES[chartType].label}
               </span>
             </div>

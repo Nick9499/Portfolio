@@ -1,0 +1,114 @@
+/* Hallmark · shape: Marquee Hero · genre: modern-minimal · theme: Console (deal 3/3, seed engineering-lead-senior-frontend-c405·0836858a·2026-12-12·r0) · redesign: full
+ * hero: Poster · nav: floating pill · footer: mast · imagery: the product (Hairline architecture diagrams) · signature: Console 1px cut-surface audit trail & instrument frame · console: paper/graphite · modes: light+dark
+ * axes: dark/grotesk-sans/chromatic-amber · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · parity between Console paper (light) and graphite (dark) with strict amber=operator / cool=instrument semantics */
+
+:root {
+  color-scheme: light dark;
+
+  /* Console Paper (Light Mode) */
+  --console-paper: oklch(98% 0.006 85);
+  --console-paper-2: oklch(95% 0.008 85);
+  --console-paper-3: oklch(91.5% 0.009 85);
+  --console-ink: oklch(19% 0.01 60);
+  --console-ink-2: oklch(33% 0.01 60);
+  --console-muted: oklch(48% 0.012 65);
+  --console-rule: oklch(84% 0.012 80);
+  --console-rule-2: oklch(72% 0.014 80);
+
+  /* Amber = Person / Operator / Primary Control */
+  --console-accent: oklch(46% 0.13 65);
+  --console-accent-hi: oklch(40% 0.14 65);
+  --console-accent-ink: oklch(98% 0.006 85);
+  --console-accent-soft: oklch(92% 0.04 75);
+  --console-focus: oklch(46% 0.13 65);
+
+  /* Chart & Scrollbar Instrument Tokens */
+  --chart-1: oklch(0.55 0.08 250);
+  --chart-2: oklch(0.52 0.14 250);
+  --chart-3: oklch(0.46 0.13 65);
+  --chart-4: oklch(0.48 0.14 150);
+  --chart-5: oklch(0.42 0.012 65);
+  --console-scrollbar: oklch(65% 0.01 80 / 0.45);
+  --console-scrollbar-hover: oklch(48% 0.012 65 / 0.7);
+  --console-shadow-soft: 0 2px 8px oklch(19% 0.01 60 / 0.08);
+
+  /* Cool = Instrument / Measurement / Telemetry */
+  --console-cool: oklch(50% 0.14 250);
+  --console-cool-soft: oklch(92% 0.03 245);
+
+  /* Status (diffs and health only) */
+  --console-ok: oklch(48% 0.14 150);
+  --console-ok-soft: oklch(93% 0.03 150);
+  --console-bad: oklch(52% 0.17 25);
+  --console-bad-soft: oklch(93% 0.035 25);
+
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --ease-out-hallmark: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark {
+  /* Console Graphite (Dark Mode) */
+  --console-paper: oklch(17% 0.008 250);
+  --console-paper-2: oklch(21% 0.009 250);
+  --console-paper-3: oklch(13.5% 0.007 250);
+  --console-ink: oklch(95% 0.005 250);
+  --console-ink-2: oklch(83% 0.008 250);
+  --console-muted: oklch(71% 0.01 250);
+  --console-rule: oklch(31% 0.01 250);
+  --console-rule-2: oklch(42% 0.012 250);
+
+  --console-accent: oklch(82% 0.15 80);
+  --console-accent-hi: oklch(86% 0.14 80);
+  --console-accent-ink: oklch(18% 0.04 75);
+  --console-accent-soft: oklch(29% 0.05 80);
+  --console-focus: oklch(82% 0.15 80);
+
+  --console-cool: oklch(77% 0.12 245);
+  --console-cool-soft: oklch(29% 0.05 245);
+
+  --console-ok: oklch(76% 0.15 150);
+  --console-ok-soft: oklch(24.5% 0.03 150);
+  --console-bad: oklch(70% 0.17 25);
+  --console-bad-soft: oklch(24.5% 0.035 25);
+
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.77 0.12 245);
+  --chart-3: oklch(0.82 0.15 80);
+  --chart-4: oklch(0.76 0.15 150);
+  --chart-5: oklch(0.55 0.01 250);
+  --console-scrollbar: oklch(55% 0.01 250 / 0.45);
+  --console-scrollbar-hover: oklch(71% 0.01 250 / 0.7);
+  --console-shadow-soft: none;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--console-accent) 25%, transparent);
+  color: var(--console-ink);
+}
+
+@theme inline {
+  --color-paper: var(--console-paper);
+  --color-paper-2: var(--console-paper-2);
+  --color-paper-3: var(--console-paper-3);
+  --color-ink: var(--console-ink);
+  --color-ink-2: var(--console-ink-2);
+  --color-muted-ink: var(--console-muted);
+  --color-rule: var(--console-rule);
+  --color-rule-2: var(--console-rule-2);
+  --color-console-accent: var(--console-accent);
+  --color-console-accent-hi: var(--console-accent-hi);
+  --color-accent-ink: var(--console-accent-ink);
+  --color-accent-soft: var(--console-accent-soft);
+  --color-cool: var(--console-cool);
+  --color-cool-soft: var(--console-cool-soft);
+  --color-ok: var(--console-ok);
+  --color-ok-soft: var(--console-ok-soft);
+  --color-bad: var(--console-bad);
+  --color-bad-soft: var(--console-bad-soft);
+
+  --font-display: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+}

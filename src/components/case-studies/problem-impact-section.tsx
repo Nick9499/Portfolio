@@ -13,7 +13,6 @@ import {
   Clock,
   Laptop,
 } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
 import { HairlineCaseStudyFigure } from "@/components/visuals/HairlineCaseStudyFigure"
 
 interface StatMetric {
@@ -48,16 +47,16 @@ const CASE_STUDY_SPECS: Record<string, CaseStudySpec> = {
       "Modernizing a fragmented multi-app ecosystem from legacy Material-UI into a zero-runtime Tailwind design system to unblock React 19 and eliminate style collision.",
     summary: (
       <>
-        Replaced <span className="text-zinc-950 dark:text-zinc-100 font-medium">Material-UI v4&apos;s 45ms style injection</span> and{" "}
-        <span className="text-zinc-950 dark:text-zinc-100 font-medium">Quill RTE</span> across{" "}
-        <span className="text-zinc-950 dark:text-zinc-100 font-medium">4 production apps</span> with an in-house{" "}
-        <span className="text-zinc-950 dark:text-zinc-100 font-medium">Figma-to-Tailwind component architecture</span> (
-        <code className="text-xs font-mono px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-emerald-700 dark:text-emerald-400">
+        Replaced <span className="text-ink font-medium">Material-UI v4&apos;s 45ms style injection</span> and{" "}
+        <span className="text-ink font-medium">Quill RTE</span> across{" "}
+        <span className="text-ink font-medium">4 production apps</span> with an in-house{" "}
+        <span className="text-ink font-medium">Figma-to-Tailwind component architecture</span> (
+        <code className="text-xs font-mono px-1 py-0.5 rounded bg-paper-2 border border-rule text-cool">
           @internal/ui
         </code>
-        ), achieving <span className="text-zinc-950 dark:text-zinc-100 font-medium">0ms CSS overhead</span>, a{" "}
-        <span className="text-zinc-950 dark:text-zinc-100 font-medium">-58.9% bundle reduction</span>, and a{" "}
-        <span className="text-zinc-950 dark:text-zinc-100 font-medium">zero-downtime React 19 rollout</span>.
+        ), achieving <span className="text-ink font-medium">0ms CSS overhead</span>, a{" "}
+        <span className="text-ink font-medium">-58.9% bundle reduction</span>, and a{" "}
+        <span className="text-ink font-medium">zero-downtime React 19 rollout</span>.
       </>
     ),
     metricsSublabel: "Audited via react-scan",
@@ -281,16 +280,16 @@ export function ProblemImpactSection({ slug, title }: ProblemImpactProps) {
 
   if (!spec) {
     return (
-      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-5 sm:p-6 space-y-3">
+      <div className="rounded-[10px] border border-rule bg-paper-2 p-5 sm:p-6 space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-mono font-medium text-emerald-700 dark:text-emerald-400">
+          <span className="text-xs font-medium text-console-accent">
             Architectural Outcome
           </span>
-          <Badge variant="outline" className="border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 text-[11px] font-mono">
+          <span className="console-chip console-chip-cool console-measured">
             Production Architecture
-          </Badge>
+          </span>
         </div>
-        <p className="text-sm sm:text-base text-zinc-900 dark:text-zinc-100 leading-relaxed font-medium">
+        <p className="text-sm sm:text-base text-ink leading-relaxed font-medium">
           {title}
         </p>
       </div>
@@ -300,24 +299,21 @@ export function ProblemImpactSection({ slug, title }: ProblemImpactProps) {
   return (
     <div className="space-y-8 font-sans">
       {/* Problem Statement Card */}
-      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-5 sm:p-6 space-y-3">
+      <div className="rounded-[10px] border border-rule bg-paper-2 p-5 sm:p-6 space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-mono font-medium text-emerald-700 dark:text-emerald-400">
+          <span className="text-xs font-medium text-console-accent">
             Problem Statement &amp; Scope
           </span>
-          <Badge
-            variant="outline"
-            className="border-emerald-500/30 text-emerald-700 dark:text-emerald-300 bg-emerald-500/5 text-[11px] font-mono shrink-0"
-          >
+          <span className="console-chip console-chip-cool console-measured shrink-0">
             {spec.badge}
-          </Badge>
+          </span>
         </div>
 
-        <h3 className="text-base sm:text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 leading-snug">
+        <h3 className="text-base sm:text-lg font-medium tracking-[-0.02em] text-ink leading-snug">
           {spec.headline}
         </h3>
 
-        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+        <p className="text-xs sm:text-sm text-ink-2 leading-relaxed">
           {spec.summary}
         </p>
       </div>
@@ -325,28 +321,28 @@ export function ProblemImpactSection({ slug, title }: ProblemImpactProps) {
       {/* Metrics Grid */}
       <div>
         <div className="flex items-center justify-between mb-3 px-0.5">
-          <span className="text-xs font-mono font-medium text-zinc-500">
+          <span className="text-xs font-medium text-muted-ink">
             Verified Production Metrics
           </span>
-          <span className="text-[11px] font-mono text-zinc-400">{spec.metricsSublabel}</span>
+          <span className="console-measured text-[11px] text-cool">{spec.metricsSublabel}</span>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="console-panels grid-cols-2 lg:grid-cols-4">
           {spec.metrics.map((m) => {
             const Icon = m.icon
             return (
               <div
                 key={m.label}
-                className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 flex flex-col justify-between"
+                className="console-panel-cell p-4 sm:p-5 flex flex-col justify-between"
               >
-                <div className="flex items-center justify-between text-zinc-500 dark:text-zinc-400 mb-2">
-                  <Icon className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                  <span className="text-[11px] font-mono text-zinc-500">{m.label}</span>
+                <div className="flex items-center justify-between text-muted-ink mb-2">
+                  <Icon className="w-4 h-4 text-cool shrink-0" />
+                  <span className="text-[11px] text-muted-ink">{m.label}</span>
                 </div>
-                <div className="text-2xl sm:text-3xl font-semibold tracking-tight tabular-nums text-zinc-950 dark:text-zinc-50 font-mono">
+                <div className="console-measured text-2xl sm:text-3xl font-normal tracking-[-0.03em] text-ink">
                   {m.value}
                 </div>
-                <div className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
+                <div className="text-xs text-ink-2 mt-1">
                   {m.detail}
                 </div>
               </div>
@@ -361,29 +357,29 @@ export function ProblemImpactSection({ slug, title }: ProblemImpactProps) {
       {/* Before vs After Comparison */}
       <div>
         <div className="flex items-center justify-between mb-3 px-0.5">
-          <span className="text-xs font-mono font-medium text-zinc-500">
+          <span className="text-xs font-medium text-muted-ink">
             Before vs After Architecture
           </span>
-          <span className="text-[11px] font-mono text-zinc-400">{spec.comparisonSublabel}</span>
+          <span className="console-measured text-[11px] text-cool">{spec.comparisonSublabel}</span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Bottlenecks (Neutral Monochrome) */}
-          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/40 p-5 space-y-4">
-            <div className="flex items-center gap-2 text-zinc-900 dark:text-zinc-100 font-mono text-xs font-medium">
-              <AlertTriangle className="w-4 h-4 text-zinc-500 dark:text-zinc-400 shrink-0" />
+        <div className="console-panels grid-cols-1 md:grid-cols-2">
+          {/* Bottlenecks */}
+          <div className="console-panel-cell p-5 space-y-4">
+            <div className="flex items-center gap-2 text-ink text-xs font-medium">
+              <AlertTriangle className="w-4 h-4 text-console-accent shrink-0" />
               <span>{spec.bottleneckTitle}</span>
             </div>
 
-            <ul className="space-y-3 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
+            <ul className="space-y-3 text-xs sm:text-sm text-ink-2">
               {spec.bottlenecks.map((item) => (
                 <li key={item.title} className="flex items-start gap-2.5">
-                  <span className="text-zinc-400 dark:text-zinc-500 shrink-0 mt-0.5 font-mono">–</span>
+                  <span className="console-measured text-bad shrink-0 mt-0.5">–</span>
                   <div>
-                    <span className="text-zinc-950 dark:text-zinc-100 font-medium block">
+                    <span className="text-ink font-medium block">
                       {item.title}
                     </span>
-                    <p className="text-zinc-600 dark:text-zinc-400 text-xs mt-0.5 leading-relaxed">
+                    <p className="text-muted-ink text-xs mt-0.5 leading-relaxed">
                       {item.description}
                     </p>
                   </div>
@@ -392,22 +388,22 @@ export function ProblemImpactSection({ slug, title }: ProblemImpactProps) {
             </ul>
           </div>
 
-          {/* Solution (Emerald Accent) */}
-          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-950/15 p-5 space-y-4">
-            <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-mono text-xs font-medium">
+          {/* Solution */}
+          <div className="console-well p-5 space-y-4">
+            <div className="flex items-center gap-2 text-ok text-xs font-medium">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>{spec.solutionTitle}</span>
             </div>
 
-            <ul className="space-y-3 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
+            <ul className="space-y-3 text-xs sm:text-sm text-ink-2">
               {spec.solutions.map((item) => (
                 <li key={item.title} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-1" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-ok shrink-0 mt-1" />
                   <div>
-                    <span className="text-zinc-950 dark:text-zinc-100 font-medium block">
+                    <span className="text-ink font-medium block">
                       {item.title}
                     </span>
-                    <p className="text-zinc-600 dark:text-zinc-400 text-xs mt-0.5 leading-relaxed">
+                    <p className="text-muted-ink text-xs mt-0.5 leading-relaxed">
                       {item.description}
                     </p>
                   </div>
@@ -420,70 +416,70 @@ export function ProblemImpactSection({ slug, title }: ProblemImpactProps) {
 
       {/* Extra Figma-to-Code visual breakdown for CS-01 */}
       {slug === "multi-app-design-system-migration" && (
-        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/30 p-5 sm:p-6 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-3">
+        <div className="rounded-[10px] border border-rule bg-paper-2 p-5 sm:p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3">
             <div className="flex items-center gap-2">
-              <Boxes className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-              <h4 className="text-xs font-mono font-medium text-zinc-950 dark:text-zinc-100">
+              <Boxes className="w-4 h-4 text-cool" />
+              <h4 className="text-xs font-medium text-ink">
                 Figma-to-Code: In-House Component Hierarchy
               </h4>
             </div>
-            <span className="text-[11px] font-mono text-zinc-500">
+            <span className="console-measured text-[11px] text-muted-ink">
               Shared across Web + 3 Chrome Extensions
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
-            <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-2">
-              <div className="flex items-center justify-between text-xs font-mono font-medium text-zinc-900 dark:text-zinc-100">
+          <div className="console-panels grid-cols-1 md:grid-cols-3">
+            <div className="console-panel-cell p-4 space-y-2">
+              <div className="flex items-center justify-between text-xs font-medium text-ink">
                 <span>1. Figma Tokens &amp; Specs</span>
-                <span className="text-[11px] text-zinc-500">Presets</span>
+                <span className="console-measured text-[11px] text-muted-ink">Presets</span>
               </div>
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              <p className="text-xs text-ink-2 leading-relaxed">
                 Design system tokens (colors, spacing scale, typography, elevation) exported from Figma into Tailwind configuration presets.
               </p>
-              <div className="flex flex-wrap gap-1 pt-1 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">
-                <span className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">Colors</span>
-                <span className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">Spacing</span>
-                <span className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">Radii</span>
+              <div className="flex flex-wrap gap-1 pt-1">
+                <span className="console-chip console-measured">Colors</span>
+                <span className="console-chip console-measured">Spacing</span>
+                <span className="console-chip console-measured">Radii</span>
               </div>
             </div>
 
-            <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-950/15 p-4 space-y-2">
-              <div className="flex items-center justify-between text-xs font-mono font-medium text-emerald-800 dark:text-emerald-300">
+            <div className="console-well p-4 space-y-2">
+              <div className="flex items-center justify-between text-xs font-medium text-ink">
                 <span>2. Primitive Atoms</span>
-                <span className="text-[11px] text-emerald-700 dark:text-emerald-400">0ms Runtime</span>
+                <span className="console-measured text-[11px] text-cool">0ms Runtime</span>
               </div>
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              <p className="text-xs text-ink-2 leading-relaxed">
                 Pure Tailwind CSS + TypeScript atomic components with zero external UI dependencies and zero specificity clashes.
               </p>
-              <div className="flex flex-wrap gap-1 pt-1 font-mono text-[11px] text-emerald-800 dark:text-emerald-300">
-                <span className="px-1.5 py-0.5 rounded bg-emerald-500/15">Button</span>
-                <span className="px-1.5 py-0.5 rounded bg-emerald-500/15">Input</span>
-                <span className="px-1.5 py-0.5 rounded bg-emerald-500/15">Modal</span>
-                <span className="px-1.5 py-0.5 rounded bg-emerald-500/15">Tooltip</span>
+              <div className="flex flex-wrap gap-1 pt-1">
+                <span className="console-chip console-chip-cool console-measured">Button</span>
+                <span className="console-chip console-chip-cool console-measured">Input</span>
+                <span className="console-chip console-chip-cool console-measured">Modal</span>
+                <span className="console-chip console-chip-cool console-measured">Tooltip</span>
               </div>
             </div>
 
-            <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-2">
-              <div className="flex items-center justify-between text-xs font-mono font-medium text-zinc-900 dark:text-zinc-100">
+            <div className="console-panel-cell p-4 space-y-2">
+              <div className="flex items-center justify-between text-xs font-medium text-ink">
                 <span>3. Composite Widgets</span>
-                <span className="text-[11px] text-zinc-500">Domain UI</span>
+                <span className="console-measured text-[11px] text-muted-ink">Domain UI</span>
               </div>
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              <p className="text-xs text-ink-2 leading-relaxed">
                 Complex business components combining multiple primitives for reuse across web and Chrome extension views.
               </p>
-              <div className="flex flex-wrap gap-1 pt-1 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">
-                <span className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">Data Tables</span>
-                <span className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">Filter Bars</span>
-                <span className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">TipTap RTE</span>
+              <div className="flex flex-wrap gap-1 pt-1">
+                <span className="console-chip console-measured">Data Tables</span>
+                <span className="console-chip console-measured">Filter Bars</span>
+                <span className="console-chip console-measured">TipTap RTE</span>
               </div>
             </div>
           </div>
 
-          <div className="pt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-zinc-500 dark:text-zinc-400 border-t border-zinc-200 dark:border-zinc-800">
+          <div className="pt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] console-measured text-muted-ink border-t border-rule">
             <span>Targets: Web Platform, Extension A (Gmail), Extension B (LinkedIn), Extension C (Portal)</span>
-            <span className="text-emerald-700 dark:text-emerald-400 font-medium">100% Shared UI Package</span>
+            <span className="text-cool font-medium">100% Shared UI Package</span>
           </div>
         </div>
       )}

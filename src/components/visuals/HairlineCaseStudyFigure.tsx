@@ -282,21 +282,21 @@ export function HairlineCaseStudyFigure({ slug }: { slug: string }) {
 
   const activeNode = spec.nodes.find((n) => n.id === activeId) ?? spec.nodes[0]
 
-  const prismFill = isDark ? "#09090b" : "#ffffff"
-  const baseStroke = isDark ? "#3f3f46" : "#d4d4d8"
-  const traceStroke = isDark ? "#27272a" : "#e4e4e7"
-  const highlightStroke = isDark ? "#34d399" : "#059669"
+  const prismFill = "var(--console-paper-2)"
+  const baseStroke = "var(--console-rule-2)"
+  const traceStroke = "var(--console-rule)"
+  const highlightStroke = "var(--console-cool)"
 
   return (
     <div
       ref={containerRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 select-none overflow-hidden"
+      className="rounded-[10px] border border-rule bg-paper-3 select-none overflow-hidden"
     >
-      <div className="px-4 py-2.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between font-mono text-[11px] text-zinc-500">
-        <span className="text-zinc-800 dark:text-zinc-200 font-medium">{spec.caption}</span>
-        <span>Move pointer over modules</span>
+      <div className="px-4 py-2.5 border-b border-rule bg-paper-2 flex items-center justify-between text-xs text-muted-ink">
+        <span className="text-ink font-medium">{spec.caption}</span>
+        <span className="console-measured text-[11px]">Move pointer over modules</span>
       </div>
 
       <div className="h-[220px] sm:h-[245px] w-full flex items-center justify-center">
@@ -373,14 +373,14 @@ export function HairlineCaseStudyFigure({ slug }: { slug: string }) {
       </div>
 
       {/* External Readout Bar (Rule 10) */}
-      <div className="border-t border-zinc-200 dark:border-zinc-800 px-4 py-3 flex flex-wrap items-center justify-between gap-2 bg-zinc-50/70 dark:bg-zinc-900/40 font-mono text-xs">
+      <div className="border-t border-rule px-4 py-3 flex flex-wrap items-center justify-between gap-2 bg-paper-2 text-xs">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 shrink-0" />
-          <span className="font-medium text-zinc-950 dark:text-zinc-100">
+          <span className="console-measured text-cool shrink-0">{activeNode.id}</span>
+          <span className="font-medium text-ink">
             {activeNode.label}
           </span>
         </div>
-        <span className="text-[11px] text-zinc-600 dark:text-zinc-400 truncate">
+        <span className="console-measured text-[11px] text-muted-ink truncate">
           {activeNode.detail}
         </span>
       </div>
