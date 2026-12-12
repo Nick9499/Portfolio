@@ -124,7 +124,7 @@ export function CaseStudyNav({
       {/* Desktop Sticky Vertical Tabs Sidebar (>= lg) - Minimalistic One-Line with Animated Left Green Border */}
       <aside className="hidden lg:block w-64 shrink-0 select-none self-start sticky top-20">
         <div className="space-y-3">
-          <div className="px-3 flex items-center justify-between font-mono text-[11px] text-zinc-500 uppercase tracking-wider">
+          <div className="px-3 flex items-center justify-between font-mono text-[11px] text-zinc-500">
             <span>{label}</span>
             <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">
               {sections.length} Parts

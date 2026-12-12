@@ -28,10 +28,10 @@ type ChartType = (typeof CHART_TYPES)[number]
 const QUARTER_COLORS = ["#6366f1", "#06b6d4", "#10b981", "#f59e0b"]
 
 const AST_BADGES: Record<ChartType, { label: string; badgeClass: string }> = {
-  bar: { label: "BAR AST", badgeClass: "text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 border-indigo-500/20" },
-  area: { label: "AREA AST", badgeClass: "text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 border-cyan-500/20" },
-  line: { label: "LINE AST", badgeClass: "text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20" },
-  pie: { label: "DONUT AST", badgeClass: "text-purple-600 dark:text-purple-400 bg-purple-500/10 border-purple-500/20" },
+  bar: { label: "BAR AST", badgeClass: "text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800" },
+  area: { label: "AREA AST", badgeClass: "text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800" },
+  line: { label: "LINE AST", badgeClass: "text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800" },
+  pie: { label: "DONUT AST", badgeClass: "text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20" },
 }
 
 function CustomTooltip({ active, payload }: any) {
@@ -199,7 +199,7 @@ export function GenAiStreamDemo() {
           <div>
             <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-2 mb-3 text-zinc-500 text-[11px]">
               <div className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className={`h-2 w-2 rounded-full bg-emerald-500 ${isStreaming ? "animate-pulse" : ""}`} />
                 <span className="text-zinc-700 dark:text-zinc-300">event-stream / chunk-decoder</span>
               </div>
               <span>Tokens: {tokenCount}</span>

@@ -153,7 +153,7 @@ export function SearchySpecExplorer() {
   }
 
   return (
-    <div className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 overflow-hidden shadow-md dark:shadow-2xl transition-colors">
+    <div className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 overflow-hidden transition-colors">
       {/* Minimalistic Sliding Underline Tabs Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 px-4 pt-1">
         <div className="flex items-center gap-6 overflow-x-auto no-scrollbar relative">
@@ -334,7 +334,7 @@ export function SearchySpecExplorer() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
               {/* Left: Interactive Tool Selector */}
               <div className="lg:col-span-5 space-y-2">
-                <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 font-semibold px-1">
+                <div className="text-[11px] font-mono text-zinc-500 font-medium px-1">
                   Select Agent Tool
                 </div>
                 {AGENT_TOOLS.map((t, idx) => {
@@ -447,7 +447,7 @@ export function SearchySpecExplorer() {
 
             {/* Express 5 Route Surface Grid */}
             <div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 font-semibold mb-2.5 px-1">
+              <div className="text-[11px] font-mono text-zinc-500 font-medium mb-2.5 px-1">
                 Production Express 5 Route Modules (src/app.ts)
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">

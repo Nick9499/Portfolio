@@ -29,7 +29,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-xs font-semibold text-zinc-900 dark:text-zinc-200 uppercase tracking-wider font-mono mb-3">
+            <h4 className="text-xs font-medium text-zinc-900 dark:text-zinc-200 font-mono mb-3">
               Navigation
             </h4>
             <ul className="space-y-2 text-sm">
@@ -79,17 +79,17 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-xs font-semibold text-zinc-900 dark:text-zinc-200 uppercase tracking-wider font-mono mb-3">
+            <h4 className="text-xs font-medium text-zinc-900 dark:text-zinc-200 font-mono mb-3">
               Connect
             </h4>
-            <ul className="space-y-2 text-sm font-mono text-xs">
+            <ul className="space-y-2 font-mono text-xs">
               <li>
                 <a
                   href={`mailto:${PROFILE_DATA.email}`}
                   className="flex items-center gap-2 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
                 >
                   <Mail className="h-3.5 w-3.5 text-zinc-400 shrink-0" />
-                  <span className="truncate max-w-[200px] xs:max-w-none">{PROFILE_DATA.email}</span>
+                  <span className="break-all sm:break-normal">{PROFILE_DATA.email}</span>
                 </a>
               </li>
               <li>
@@ -108,13 +108,13 @@ export function Footer() {
         {/* Colophon */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500 text-center sm:text-left">
           <div className="flex items-center justify-center sm:justify-start gap-2">
-            <Terminal className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+            <Terminal className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <span>
-              Built with Next.js (App Router), Tailwind CSS, shadcn/ui & Framer Motion
+              Next.js App Router • Tailwind CSS • ReactFlow
             </span>
           </div>
           <div>
-            © 2026 Subhajit Sarkar. All rights reserved.
+            © 2026 {PROFILE_DATA.name}
           </div>
         </div>
       </div>

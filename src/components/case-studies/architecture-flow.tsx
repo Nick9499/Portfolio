@@ -107,6 +107,8 @@ export function ArchitectureFlow() {
     const shadowStyle = isDark
       ? "0 4px 16px rgba(0, 0, 0, 0.4)"
       : "0 4px 16px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05)"
+    const zincBorder = isDark ? "1.5px solid #3f3f46" : "1.5px solid #d4d4d8"
+    const emeraldBorder = isDark ? "1.5px solid #10b981" : "1.5px solid #059669"
 
     return [
       {
@@ -115,24 +117,21 @@ export function ArchitectureFlow() {
         data: {
           label: (
             <div className="text-left font-sans select-none">
-              <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider">
-                <span className="h-2 w-2 rounded-full bg-red-500 animate-pulse" />
-                <span className={isDark ? "text-red-400" : "text-red-600 font-extrabold"}>
-                  Untrusted Context
-                </span>
+              <div className="font-mono text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                Untrusted Context
               </div>
-              <div className={`text-sm font-bold ${titleColor} mt-1`}>Host Page DOM</div>
+              <div className={`text-sm font-semibold ${titleColor} mt-1`}>Host Page DOM</div>
               <div className={`text-[11px] ${subColor} font-mono mt-0.5`}>LinkedIn / Salesforce / Web</div>
             </div>
           ),
         },
         style: {
           background: cardBg,
-          border: isDark ? "2px solid #ef4444" : "2px solid #dc2626",
+          border: zincBorder,
           borderRadius: "12px",
           padding: "14px",
           width: 250,
-          boxShadow: `${shadowStyle}, 0 0 0 1px ${isDark ? "rgba(239, 68, 68, 0.2)" : "rgba(220, 38, 38, 0.15)"}`,
+          boxShadow: shadowStyle,
         },
       },
       {
@@ -141,23 +140,21 @@ export function ArchitectureFlow() {
         data: {
           label: (
             <div className="text-left font-sans select-none">
-              <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider">
-                <span className={isDark ? "text-amber-400" : "text-amber-600 font-extrabold"}>
-                  DOM Bridge
-                </span>
+              <div className="font-mono text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                DOM Bridge
               </div>
-              <div className={`text-sm font-bold ${titleColor} mt-1`}>Content Script</div>
-              <div className={`text-[11px] ${subColor} font-mono mt-0.5`}>Scraper & MutationObserver</div>
+              <div className={`text-sm font-semibold ${titleColor} mt-1`}>Content Script</div>
+              <div className={`text-[11px] ${subColor} font-mono mt-0.5`}>Scraper &amp; MutationObserver</div>
             </div>
           ),
         },
         style: {
           background: cardBg,
-          border: isDark ? "2px solid #f59e0b" : "2px solid #d97706",
+          border: zincBorder,
           borderRadius: "12px",
           padding: "14px",
           width: 250,
-          boxShadow: `${shadowStyle}, 0 0 0 1px ${isDark ? "rgba(245, 158, 11, 0.2)" : "rgba(217, 119, 6, 0.15)"}`,
+          boxShadow: shadowStyle,
         },
       },
       {
@@ -166,24 +163,22 @@ export function ArchitectureFlow() {
         data: {
           label: (
             <div className="text-left font-sans select-none">
-              <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider">
-                <Shield className={`h-3 w-3 ${isDark ? "text-emerald-400" : "text-emerald-600"}`} />
-                <span className={isDark ? "text-emerald-400" : "text-emerald-600 font-extrabold"}>
-                  CSS & DOM Isolation
-                </span>
+              <div className="flex items-center gap-1.5 font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                <Shield className="h-3 w-3" />
+                <span>CSS &amp; DOM Isolation</span>
               </div>
-              <div className={`text-sm font-bold ${titleColor} mt-1`}>Sandboxed iFrame</div>
+              <div className={`text-sm font-semibold ${titleColor} mt-1`}>Sandboxed iFrame</div>
               <div className={`text-[11px] ${subColor} font-mono mt-0.5`}>React + Tailwind UI (Zero Bleed)</div>
             </div>
           ),
         },
         style: {
           background: cardBg,
-          border: isDark ? "2px solid #10b981" : "2px solid #059669",
+          border: emeraldBorder,
           borderRadius: "12px",
           padding: "14px",
           width: 260,
-          boxShadow: `${shadowStyle}, 0 0 0 1px ${isDark ? "rgba(16, 185, 129, 0.2)" : "rgba(5, 150, 105, 0.15)"}`,
+          boxShadow: shadowStyle,
         },
       },
       {
@@ -192,24 +187,22 @@ export function ArchitectureFlow() {
         data: {
           label: (
             <div className="text-left font-sans select-none">
-              <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider">
-                <Lock className={`h-3 w-3 ${isDark ? "text-purple-400" : "text-purple-600"}`} />
-                <span className={isDark ? "text-purple-400" : "text-purple-600 font-extrabold"}>
-                  Zero-Trust Firewall
-                </span>
+              <div className="flex items-center gap-1.5 font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                <Lock className="h-3 w-3" />
+                <span>Zero-Trust Firewall</span>
               </div>
-              <div className={`text-sm font-bold ${titleColor} mt-1`}>Manifest V3 Service Worker</div>
-              <div className={`text-[11px] ${subColor} font-mono mt-0.5`}>Allowlist Check & Token Vault</div>
+              <div className={`text-sm font-semibold ${titleColor} mt-1`}>Manifest V3 Service Worker</div>
+              <div className={`text-[11px] ${subColor} font-mono mt-0.5`}>Allowlist Check &amp; Token Vault</div>
             </div>
           ),
         },
         style: {
           background: cardBg,
-          border: isDark ? "2px solid #8b5cf6" : "2px solid #7c3aed",
+          border: emeraldBorder,
           borderRadius: "12px",
           padding: "14px",
           width: 280,
-          boxShadow: `${shadowStyle}, 0 0 0 1px ${isDark ? "rgba(139, 92, 246, 0.2)" : "rgba(124, 58, 237, 0.15)"}`,
+          boxShadow: shadowStyle,
         },
       },
       {
@@ -218,30 +211,36 @@ export function ArchitectureFlow() {
         data: {
           label: (
             <div className="text-left font-sans select-none">
-              <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider">
-                <Server className={`h-3 w-3 ${isDark ? "text-sky-400" : "text-sky-600"}`} />
-                <span className={isDark ? "text-sky-400" : "text-sky-600 font-extrabold"}>
-                  Secure Enterprise API
-                </span>
+              <div className="flex items-center gap-1.5 font-mono text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
+                <Server className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+                <span>Secure Enterprise API</span>
               </div>
-              <div className={`text-sm font-bold ${titleColor} mt-1`}>Dedicated Backend API</div>
+              <div className={`text-sm font-semibold ${titleColor} mt-1`}>Dedicated Backend API</div>
               <div className={`text-[11px] ${subColor} font-mono mt-0.5`}>https://api.taghash.io/v1</div>
             </div>
           ),
         },
         style: {
           background: cardBg,
-          border: isDark ? "2px solid #0284c7" : "2px solid #0284c7",
+          border: zincBorder,
           borderRadius: "12px",
           padding: "14px",
           width: 280,
-          boxShadow: `${shadowStyle}, 0 0 0 1px ${isDark ? "rgba(2, 132, 199, 0.2)" : "rgba(2, 132, 199, 0.15)"}`,
+          boxShadow: shadowStyle,
         },
       },
     ]
   }, [isDark])
 
   const edges = useMemo<Edge[]>(() => {
+    const zincStroke = isDark ? "#71717a" : "#52525b"
+    const emeraldStroke = isDark ? "#10b981" : "#059669"
+    const labelColor = isDark ? "#e4e4e7" : "#27272a"
+    const emeraldLabelColor = isDark ? "#34d399" : "#047857"
+    const bgFill = isDark ? "#09090b" : "#ffffff"
+    const borderZinc = isDark ? "#27272a" : "#e4e4e7"
+    const borderEmerald = isDark ? "#064e3b" : "#a7f3d0"
+
     return [
       {
         id: "e1-2",
@@ -249,22 +248,9 @@ export function ArchitectureFlow() {
         target: "2",
         label: "DOM Mutations",
         animated: true,
-        style: {
-          stroke: isDark ? "#f59e0b" : "#d97706",
-          strokeWidth: 2.5,
-        },
-        labelStyle: {
-          fill: isDark ? "#fbbf24" : "#92400e",
-          fontFamily: "monospace",
-          fontSize: 11,
-          fontWeight: 700,
-        },
-        labelBgStyle: {
-          fill: isDark ? "#09090b" : "#ffffff",
-          fillOpacity: 0.98,
-          stroke: isDark ? "#78350f" : "#fde68a",
-          strokeWidth: 1.5,
-        },
+        style: { stroke: zincStroke, strokeWidth: 2 },
+        labelStyle: { fill: labelColor, fontFamily: "monospace", fontSize: 11, fontWeight: 500 },
+        labelBgStyle: { fill: bgFill, fillOpacity: 0.98, stroke: borderZinc, strokeWidth: 1 },
         labelBgPadding: [8, 4] as [number, number],
         labelBgBorderRadius: 6,
       },
@@ -274,22 +260,9 @@ export function ArchitectureFlow() {
         target: "3",
         label: "postMessage(originCheck)",
         animated: true,
-        style: {
-          stroke: isDark ? "#38bdf8" : "#0284c7",
-          strokeWidth: 2.5,
-        },
-        labelStyle: {
-          fill: isDark ? "#38bdf8" : "#0369a1",
-          fontFamily: "monospace",
-          fontSize: 11,
-          fontWeight: 700,
-        },
-        labelBgStyle: {
-          fill: isDark ? "#09090b" : "#ffffff",
-          fillOpacity: 0.98,
-          stroke: isDark ? "#0369a1" : "#bae6fd",
-          strokeWidth: 1.5,
-        },
+        style: { stroke: zincStroke, strokeWidth: 2 },
+        labelStyle: { fill: labelColor, fontFamily: "monospace", fontSize: 11, fontWeight: 500 },
+        labelBgStyle: { fill: bgFill, fillOpacity: 0.98, stroke: borderZinc, strokeWidth: 1 },
         labelBgPadding: [8, 4] as [number, number],
         labelBgBorderRadius: 6,
       },
@@ -299,22 +272,9 @@ export function ArchitectureFlow() {
         target: "4",
         label: "chrome.runtime.sendMessage",
         animated: true,
-        style: {
-          stroke: isDark ? "#a855f7" : "#7c3aed",
-          strokeWidth: 2.5,
-        },
-        labelStyle: {
-          fill: isDark ? "#c084fc" : "#6d28d9",
-          fontFamily: "monospace",
-          fontSize: 11,
-          fontWeight: 700,
-        },
-        labelBgStyle: {
-          fill: isDark ? "#09090b" : "#ffffff",
-          fillOpacity: 0.98,
-          stroke: isDark ? "#581c87" : "#ddd6fe",
-          strokeWidth: 1.5,
-        },
+        style: { stroke: emeraldStroke, strokeWidth: 2 },
+        labelStyle: { fill: emeraldLabelColor, fontFamily: "monospace", fontSize: 11, fontWeight: 500 },
+        labelBgStyle: { fill: bgFill, fillOpacity: 0.98, stroke: borderEmerald, strokeWidth: 1 },
         labelBgPadding: [8, 4] as [number, number],
         labelBgBorderRadius: 6,
       },
@@ -324,22 +284,9 @@ export function ArchitectureFlow() {
         target: "5",
         label: "Authorized fetch (Bearer Attached)",
         animated: true,
-        style: {
-          stroke: isDark ? "#10b981" : "#059669",
-          strokeWidth: 2.5,
-        },
-        labelStyle: {
-          fill: isDark ? "#34d399" : "#047857",
-          fontFamily: "monospace",
-          fontSize: 11,
-          fontWeight: 700,
-        },
-        labelBgStyle: {
-          fill: isDark ? "#09090b" : "#ffffff",
-          fillOpacity: 0.98,
-          stroke: isDark ? "#064e3b" : "#a7f3d0",
-          strokeWidth: 1.5,
-        },
+        style: { stroke: emeraldStroke, strokeWidth: 2 },
+        labelStyle: { fill: emeraldLabelColor, fontFamily: "monospace", fontSize: 11, fontWeight: 500 },
+        labelBgStyle: { fill: bgFill, fillOpacity: 0.98, stroke: borderEmerald, strokeWidth: 1 },
         labelBgPadding: [8, 4] as [number, number],
         labelBgBorderRadius: 6,
       },
@@ -351,31 +298,25 @@ export function ArchitectureFlow() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-8 pb-2">
         <div className="space-y-1 max-w-xl">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
               Interactive Manifest V3 Topology Flow
             </h3>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold whitespace-nowrap shrink-0">
-              Pan & Zoom Enabled
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 font-medium whitespace-nowrap shrink-0">
+              Pan &amp; Zoom Enabled
             </span>
           </div>
           <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Click, drag, and inspect the 4-tier security isolation boundaries from untrusted Host DOM to enterprise API.
+            Inspect the 4-tier security isolation boundaries from untrusted Host DOM to enterprise API.
           </p>
         </div>
 
         {/* Legend */}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono text-zinc-600 dark:text-zinc-400 shrink-0 md:justify-end">
-          <span className="inline-flex items-center gap-1.5 font-medium whitespace-nowrap shrink-0">
-            <span className="h-2 w-2 rounded-full bg-red-500 shrink-0" /> Host
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            <span className="h-2 w-2 rounded-full bg-zinc-500 shrink-0" /> Host / API
           </span>
-          <span className="inline-flex items-center gap-1.5 font-medium whitespace-nowrap shrink-0">
-            <span className="h-2 w-2 rounded-full bg-amber-500 shrink-0" /> Scraper
-          </span>
-          <span className="inline-flex items-center gap-1.5 font-medium whitespace-nowrap shrink-0">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" /> iFrame
-          </span>
-          <span className="inline-flex items-center gap-1.5 font-medium whitespace-nowrap shrink-0">
-            <span className="h-2 w-2 rounded-full bg-purple-500 shrink-0" /> Worker
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" /> Security Boundary
           </span>
         </div>
       </div>
@@ -400,17 +341,17 @@ export function ArchitectureFlow() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 font-mono text-xs pt-1">
-        <div className="p-3.5 rounded-lg border border-red-500/30 bg-red-500/10 text-zinc-800 dark:text-zinc-300">
-          <div className="text-red-600 dark:text-red-400 font-bold mb-1">1. Untrusted Boundary</div>
-          <div className="text-[11px] leading-relaxed">The host webpage DOM is treated as potentially adversarial. Zero auth headers or internal states reside here.</div>
+        <div className="p-3.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 text-zinc-800 dark:text-zinc-300">
+          <div className="text-zinc-950 dark:text-zinc-100 font-medium mb-1">1. Untrusted Boundary</div>
+          <div className="text-[11px] font-sans text-zinc-600 dark:text-zinc-400 leading-relaxed">The host webpage DOM is treated as adversarial. Zero auth headers or internal state reside here.</div>
         </div>
-        <div className="p-3.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-zinc-800 dark:text-zinc-300">
-          <div className="text-emerald-600 dark:text-emerald-400 font-bold mb-1">2. Sandboxed iFrame</div>
-          <div className="text-[11px] leading-relaxed">React app executes in a sandboxed frame with its own CSS scope. Prevents host CSS bleeding and DOM inspection.</div>
+        <div className="p-3.5 rounded-lg border border-emerald-500/30 bg-emerald-500/5 text-zinc-800 dark:text-zinc-300">
+          <div className="text-emerald-700 dark:text-emerald-400 font-medium mb-1">2. Sandboxed iFrame</div>
+          <div className="text-[11px] font-sans text-zinc-600 dark:text-zinc-400 leading-relaxed">React app executes in a sandboxed frame with its own CSS scope, preventing CSS bleeding.</div>
         </div>
-        <div className="p-3.5 rounded-lg border border-purple-500/30 bg-purple-500/10 text-zinc-800 dark:text-zinc-300">
-          <div className="text-purple-600 dark:text-purple-400 font-bold mb-1">3. Background Firewall</div>
-          <div className="text-[11px] leading-relaxed">The MV3 Service Worker validates sender origin, inspects URL allowlists, and injects auth credentials securely.</div>
+        <div className="p-3.5 rounded-lg border border-emerald-500/30 bg-emerald-500/5 text-zinc-800 dark:text-zinc-300">
+          <div className="text-emerald-700 dark:text-emerald-400 font-medium mb-1">3. Background Firewall</div>
+          <div className="text-[11px] font-sans text-zinc-600 dark:text-zinc-400 leading-relaxed">The MV3 Service Worker validates sender origin, checks URL allowlists, and injects credentials.</div>
         </div>
       </div>
     </div>

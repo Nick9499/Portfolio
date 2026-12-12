@@ -11,50 +11,82 @@ interface ThemeContextType {
   toggleTheme: () => void
 }
 
+const STORAGE_KEY = "portfolio-theme"
+
 const ThemeContext = React.createContext<ThemeContextType | undefined>(undefined)
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = React.useState<Theme>("dark")
-  const [resolvedTheme, setResolvedTheme] = React.useState<"dark" | "light">("dark")
+function resolveSystemTheme(): "dark" | "light" {
+  if (typeof window === "undefined") return "dark"
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+}
 
+function applyThemeClass(resolved: "dark" | "light") {
+  const root = document.documentElement
+  if (resolved === "dark") {
+    root.classList.add("dark")
+    root.classList.remove("light")
+  } else {
+    root.classList.remove("dark")
+    root.classList.add("light")
+  }
+}
+
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const [theme, setThemeState] = React.useState<Theme>("system")
+  const [resolvedTheme, setResolvedTheme] = React.useState<"dark" | "light">("dark")
+  const [hydrated, setHydrated] = React.useState(false)
+
+  // Step 1: Read stored user choice once on mount (never overwrite before reading)
   React.useEffect(() => {
-    const stored = localStorage.getItem("portfolio-theme") as Theme | null
-    if (stored) {
-      setThemeState(stored)
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY)
+      if (stored === "dark" || stored === "light" || stored === "system") {
+        setThemeState(stored)
+      } else {
+        setThemeState("system")
+      }
+    } catch {
+      setThemeState("system")
     }
+    setHydrated(true)
   }, [])
 
+  // Step 2: Apply DOM class & listen for system changes when theme === "system"
   React.useEffect(() => {
-    const root = document.documentElement
-    let resolved: "dark" | "light" = "dark"
+    if (!hydrated) return
+
+    const update = () => {
+      const resolved = theme === "system" ? resolveSystemTheme() : theme
+      setResolvedTheme(resolved)
+      applyThemeClass(resolved)
+    }
+
+    update()
 
     if (theme === "system") {
-      const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches
-      resolved = systemDark ? "dark" : "light"
-    } else {
-      resolved = theme
+      const media = window.matchMedia("(prefers-color-scheme: dark)")
+      media.addEventListener("change", update)
+      return () => media.removeEventListener("change", update)
     }
-
-    setResolvedTheme(resolved)
-
-    if (resolved === "dark") {
-      root.classList.add("dark")
-      root.classList.remove("light")
-    } else {
-      root.classList.remove("dark")
-      root.classList.add("light")
-    }
-
-    localStorage.setItem("portfolio-theme", theme)
-  }, [theme])
+  }, [theme, hydrated])
 
   const setTheme = React.useCallback((newTheme: Theme) => {
     setThemeState(newTheme)
+    try {
+      if (newTheme === "system") {
+        localStorage.removeItem(STORAGE_KEY)
+      } else {
+        localStorage.setItem(STORAGE_KEY, newTheme)
+      }
+    } catch {
+      // Ignore storage write errors
+    }
   }, [])
 
   const toggleTheme = React.useCallback(() => {
-    setThemeState((prev) => (prev === "dark" ? "light" : "dark"))
-  }, [])
+    const next: "dark" | "light" = resolvedTheme === "dark" ? "light" : "dark"
+    setTheme(next)
+  }, [resolvedTheme, setTheme])
 
   return (
     <ThemeContext.Provider value={{ theme, resolvedTheme, setTheme, toggleTheme }}>

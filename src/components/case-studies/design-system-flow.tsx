@@ -36,7 +36,7 @@ const initialNodes: CustomNode[] = [
       subtitle:
         "Colors, spacing scale, typography, and border radii exported into Tailwind preset.",
       badge: "PHASE 1: FOUNDATION",
-      badgeVariant: "sky",
+      badgeVariant: "zinc",
     },
   },
   {
@@ -47,7 +47,7 @@ const initialNodes: CustomNode[] = [
       title: "Primitives & Composites (@internal/ui)",
       subtitle: "Figma specs converted into pure Tailwind + TS components. Zero runtime CSS.",
       badge: "PRIMITIVES & COMPOSITES",
-      badgeVariant: "sky",
+      badgeVariant: "emerald",
       metrics: "0kb Runtime",
     },
   },
@@ -60,7 +60,7 @@ const initialNodes: CustomNode[] = [
       subtitle:
         "Screen-by-screen refactor across sprints. Scoped JSS resets prevent CSS collisions.",
       badge: "PHASE 2: SPRINT ROLLOUT",
-      badgeVariant: "amber",
+      badgeVariant: "zinc",
     },
   },
   {
@@ -72,7 +72,7 @@ const initialNodes: CustomNode[] = [
       subtitle:
         "Replaced legacy Quill. Custom slash commands and in-house checkbox nodes.",
       badge: "RICH TEXT ENGINE",
-      badgeVariant: "violet",
+      badgeVariant: "zinc",
       metrics: "-85KB Gzip",
     },
   },
@@ -177,9 +177,7 @@ export function DesignSystemFlow() {
   const [nodes, , onNodesChange] = useNodesState(initialNodes)
 
   const edges = useMemo<Edge[]>(() => {
-    const skyStroke = isDark ? "#38bdf8" : "#0284c7"
-    const indigoStroke = isDark ? "#818cf8" : "#6366f1"
-    const amberStroke = isDark ? "#fbbf24" : "#d97706"
+    const zincStroke = isDark ? "#71717a" : "#52525b"
     const emeraldStroke = isDark ? "#34d399" : "#059669"
 
     return [
@@ -188,42 +186,42 @@ export function DesignSystemFlow() {
         source: "1",
         target: "2",
         animated: true,
-        style: { stroke: skyStroke, strokeWidth: 2.5 },
+        style: { stroke: zincStroke, strokeWidth: 2 },
       },
       {
         id: "e2-3",
         source: "2",
         target: "3",
         animated: true,
-        style: { stroke: skyStroke, strokeWidth: 2.5 },
+        style: { stroke: zincStroke, strokeWidth: 2 },
       },
       {
         id: "e2-4",
         source: "2",
         target: "4",
         animated: true,
-        style: { stroke: indigoStroke, strokeWidth: 2.5 },
+        style: { stroke: zincStroke, strokeWidth: 2 },
       },
       {
         id: "e3-5",
         source: "3",
         target: "5",
         animated: true,
-        style: { stroke: amberStroke, strokeWidth: 2.5 },
+        style: { stroke: emeraldStroke, strokeWidth: 2 },
       },
       {
         id: "e4-5",
         source: "4",
         target: "5",
         animated: true,
-        style: { stroke: indigoStroke, strokeWidth: 2.5 },
+        style: { stroke: emeraldStroke, strokeWidth: 2 },
       },
       {
         id: "e5-6",
         source: "5",
         target: "6",
         animated: true,
-        style: { stroke: emeraldStroke, strokeWidth: 2.5 },
+        style: { stroke: emeraldStroke, strokeWidth: 2 },
       },
     ]
   }, [isDark])
@@ -235,10 +233,10 @@ export function DesignSystemFlow() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-8 pb-2">
         <div className="space-y-1 max-w-xl">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
               Design System Migration Pipeline
             </h3>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold whitespace-nowrap shrink-0">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 font-medium whitespace-nowrap shrink-0">
               Interactive Graph
             </span>
           </div>
@@ -249,16 +247,10 @@ export function DesignSystemFlow() {
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono text-zinc-500 dark:text-zinc-400 shrink-0 md:justify-end">
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
-            <span className="h-2 w-2 rounded-full bg-sky-500 shrink-0" /> Foundation
+            <span className="h-2 w-2 rounded-full bg-zinc-500 shrink-0" /> Migration Stages
           </span>
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
-            <span className="h-2 w-2 rounded-full bg-amber-500 shrink-0" /> Rollout
-          </span>
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
-            <span className="h-2 w-2 rounded-full bg-purple-500 shrink-0" /> Rich Text
-          </span>
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" /> Audit & Win
+            <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" /> Verified Outcome
           </span>
         </div>
       </div>

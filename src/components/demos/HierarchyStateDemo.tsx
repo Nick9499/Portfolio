@@ -167,7 +167,7 @@ export function HierarchyStateDemo() {
             {/* Title */}
             <span
               onClick={() => toggleStatus(id)}
-              className={`text-xs cursor-pointer select-none truncate max-w-[130px] xs:max-w-[200px] sm:max-w-none ${
+              className={`text-xs cursor-pointer select-none truncate max-w-[160px] sm:max-w-none ${
                 node.status === "done" ? "line-through text-zinc-400 dark:text-zinc-500" : "text-zinc-800 dark:text-zinc-200"
               }`}
             >
@@ -181,12 +181,12 @@ export function HierarchyStateDemo() {
             </span>
             <button
               onClick={() => toggleStatus(id)}
-              className={`rounded px-1.5 py-0.5 text-[9px] sm:text-[10px] font-mono uppercase font-semibold transition-all cursor-pointer ${
+              className={`rounded px-1.5 py-0.5 text-[10px] font-mono uppercase font-medium transition-colors cursor-pointer ${
                 node.status === "done"
-                  ? "bg-emerald-50 text-emerald-700 border border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/30"
+                  ? "bg-emerald-500/10 text-emerald-700 border border-emerald-500/30 dark:text-emerald-300"
                   : node.status === "in_progress"
-                  ? "bg-cyan-50 text-cyan-700 border border-cyan-300 dark:bg-cyan-500/20 dark:text-cyan-300 dark:border-cyan-500/30"
-                  : "bg-zinc-100 text-zinc-700 border border-zinc-300 dark:bg-zinc-800 dark:text-zinc-400 dark:border-zinc-700"
+                  ? "bg-zinc-900 text-white border border-zinc-900 dark:bg-zinc-100 dark:text-zinc-950 dark:border-zinc-100"
+                  : "bg-zinc-100 text-zinc-700 border border-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:border-zinc-800"
               }`}
             >
               {node.status}
@@ -277,7 +277,7 @@ export function HierarchyStateDemo() {
               </div>
               <div>
                 <span className="text-zinc-400 dark:text-zinc-600">// Last Mutation Target</span>
-                <div className="text-cyan-700 dark:text-cyan-400 font-medium">
+                <div className="text-zinc-900 dark:text-zinc-100 font-medium">
                   {lastMutatedId ? `entities.byId["${lastMutatedId}"]` : "None yet"}
                 </div>
               </div>
