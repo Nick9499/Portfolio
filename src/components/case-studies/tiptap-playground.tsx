@@ -58,35 +58,35 @@ const SLASH_COMMANDS: SlashCommand[] = [
     label: "/bullet",
     sublabel: "Unordered bullet list",
     icon: List,
-    iconColor: "text-sky-500",
+    iconColor: "text-zinc-600 dark:text-zinc-400",
   },
   {
     type: "number",
     label: "/number",
     sublabel: "Numbered sequence",
     icon: ListOrdered,
-    iconColor: "text-amber-500",
+    iconColor: "text-zinc-600 dark:text-zinc-400",
   },
   {
     type: "code",
     label: "/code",
     sublabel: "Syntax highlighted block",
     icon: FileCode,
-    iconColor: "text-purple-500",
+    iconColor: "text-zinc-600 dark:text-zinc-400",
   },
   {
     type: "callout",
     label: "/callout",
     sublabel: "Architecture notice box",
     icon: AlertCircle,
-    iconColor: "text-purple-500",
+    iconColor: "text-emerald-600 dark:text-emerald-400",
   },
   {
     type: "mention",
     label: "@mention",
     sublabel: "Tag a team member",
     icon: AtSign,
-    iconColor: "text-sky-500",
+    iconColor: "text-emerald-600 dark:text-emerald-400",
   },
 ]
 
@@ -974,14 +974,14 @@ export function TipTapPlayground() {
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50">
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
+              <span className="font-mono text-xs font-medium text-emerald-700 dark:text-emerald-400">
                 Rich Text Engine Architecture
               </span>
-              <Badge variant="outline" className="text-[10px] border-zinc-300 dark:border-zinc-700">
-                Interactive TipTap Canvas
+              <Badge variant="outline" className="text-[11px] border-zinc-200 dark:border-zinc-800 font-mono">
+                TipTap Canvas
               </Badge>
             </div>
-            <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100 mt-1">
+            <h3 className="text-base font-semibold text-zinc-950 dark:text-zinc-100 mt-1">
               Headless TipTap (ProseMirror) vs Legacy Quill
             </h3>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
@@ -991,20 +991,22 @@ export function TipTapPlayground() {
 
           <div className="inline-flex rounded-lg border border-zinc-200 bg-zinc-200/60 p-1 dark:border-zinc-800 dark:bg-zinc-900 self-start sm:self-auto shrink-0">
             <button
+              type="button"
               onClick={() => setActiveEngine("tiptap")}
-              className={`rounded-md px-3 py-1 text-xs font-medium transition-all ${
+              className={`rounded-md px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
                 activeEngine === "tiptap"
-                  ? "bg-white text-emerald-700 border border-emerald-500/30 shadow-sm dark:bg-emerald-500/20 dark:text-emerald-300 font-bold"
+                  ? "bg-white text-emerald-700 border border-emerald-500/30 dark:bg-emerald-500/20 dark:text-emerald-300"
                   : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-200"
               }`}
             >
               TipTap (Modern)
             </button>
             <button
+              type="button"
               onClick={() => setActiveEngine("quill")}
-              className={`rounded-md px-3 py-1 text-xs font-medium transition-all ${
+              className={`rounded-md px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
                 activeEngine === "quill"
-                  ? "bg-white text-amber-700 border border-amber-500/30 shadow-sm dark:bg-amber-500/20 dark:text-amber-300 font-bold"
+                  ? "bg-white text-zinc-950 border border-zinc-300 dark:bg-zinc-800 dark:text-zinc-100 dark:border-zinc-700"
                   : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-200"
               }`}
             >
@@ -1195,14 +1197,14 @@ export function TipTapPlayground() {
                     setShowSlashPopover(false)
                     setMentionSearch("")
                   }}
-                  className={`flex items-center gap-1 px-2 py-1 rounded text-xs transition-colors ${
+                  className={`flex items-center gap-1 px-2 py-1 rounded text-xs transition-colors cursor-pointer ${
                     showMentionPopover
-                      ? "bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border border-sky-300 dark:border-sky-800 font-bold"
+                      ? "bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 font-medium"
                       : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800"
                   }`}
                   aria-label="Mention Member"
                 >
-                  <AtSign className="w-3.5 h-3.5 text-sky-500" />
+                  <AtSign className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                   <span className="font-mono text-[11px]">@mention</span>
                 </button>
               </TooltipTrigger>
@@ -1222,14 +1224,14 @@ export function TipTapPlayground() {
                     setSelectedSlashIndex(0)
                     setShowMentionPopover(false)
                   }}
-                  className={`flex items-center gap-1 px-2 py-1 rounded text-xs transition-colors ${
+                  className={`flex items-center gap-1 px-2 py-1 rounded text-xs transition-colors cursor-pointer ${
                     showSlashPopover
-                      ? "bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border border-purple-300 dark:border-purple-800 font-bold"
+                      ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 font-medium"
                       : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800"
                   }`}
                   aria-label="Block Commands"
                 >
-                  <Command className="w-3.5 h-3.5 text-purple-500" />
+                  <Command className="w-3.5 h-3.5 text-zinc-600 dark:text-zinc-400" />
                   <span className="font-mono text-[11px]">/ commands</span>
                 </button>
               </TooltipTrigger>
@@ -1334,7 +1336,7 @@ export function TipTapPlayground() {
                           onClick={() => selectMention(member)}
                           className={`w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-lg text-left transition-colors group cursor-pointer ${
                             isSelected
-                              ? "bg-sky-100 text-sky-950 dark:bg-sky-950/60 dark:text-sky-100 ring-1 ring-sky-400/60 shadow-xs"
+                              ? "bg-emerald-500/10 text-zinc-950 dark:text-zinc-100 ring-1 ring-emerald-500/40"
                               : "hover:bg-zinc-100 dark:hover:bg-zinc-800"
                           }`}
                         >
@@ -1361,7 +1363,7 @@ export function TipTapPlayground() {
                           </div>
 
                           {isSelected && (
-                            <span className="font-mono text-[10px] text-sky-600 dark:text-sky-400 bg-sky-200/60 dark:bg-sky-900/60 px-1.5 py-0.5 rounded shrink-0 ml-1.5">
+                            <span className="font-mono text-[10px] text-emerald-700 dark:text-emerald-400 bg-emerald-500/15 px-1.5 py-0.5 rounded shrink-0 ml-1.5">
                               ↵
                             </span>
                           )}
@@ -1390,8 +1392,8 @@ export function TipTapPlayground() {
                 transition={{ duration: 0.15 }}
                 className="absolute top-12 left-12 sm:left-32 z-30 w-80 sm:w-[340px] max-w-[calc(100%-2rem)] rounded-xl border border-zinc-200 bg-white p-2.5 shadow-xl dark:border-zinc-800 dark:bg-zinc-900"
               >
-                <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 px-1.5 py-1 mb-1">
-                  Insert Block Element:
+                <div className="text-[11px] font-mono font-medium text-emerald-700 dark:text-emerald-400 px-1.5 py-1 mb-1">
+                  Insert Block Element
                 </div>
 
                 <div className="space-y-1 max-h-72 overflow-y-auto hover-scrollbar px-1.5 py-0.5">
@@ -1410,20 +1412,20 @@ export function TipTapPlayground() {
                         onClick={() => handleSelectSlashCommand(cmd.type)}
                         className={`w-full flex items-center justify-between gap-2.5 px-2.5 py-1.5 rounded-lg text-left transition-colors text-xs cursor-pointer ${
                           isSelected
-                            ? "bg-purple-100 text-purple-950 dark:bg-purple-950/60 dark:text-purple-100 ring-1 ring-purple-400/50 font-medium"
+                            ? "bg-emerald-500/10 text-zinc-950 dark:text-zinc-100 ring-1 ring-emerald-500/40 font-medium"
                             : "hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200"
                         }`}
                       >
                         <div className="flex items-center gap-2.5">
                           <IconComponent className={`w-4 h-4 ${cmd.iconColor}`} />
                           <div>
-                            <div className="font-bold">{cmd.label}</div>
+                            <div className="font-medium">{cmd.label}</div>
                             <div className="text-[10px] text-zinc-500">{cmd.sublabel}</div>
                           </div>
                         </div>
 
                         {isSelected && (
-                          <span className="font-mono text-[10px] text-purple-600 dark:text-purple-400 bg-purple-200/50 dark:bg-purple-900/50 px-1.5 py-0.5 rounded shrink-0">
+                          <span className="font-mono text-[10px] text-emerald-700 dark:text-emerald-400 bg-emerald-500/15 px-1.5 py-0.5 rounded shrink-0">
                             ↵
                           </span>
                         )}
@@ -1447,11 +1449,11 @@ export function TipTapPlayground() {
                 {/* Primary inline line (aligned with initial cursor) */}
                 <div className="flex items-center gap-1.5 text-sm text-zinc-400 dark:text-zinc-500">
                   <span>Type</span>
-                  <kbd className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700/60 font-mono text-xs text-purple-600 dark:text-purple-400 font-bold">
+                  <kbd className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700/60 font-mono text-xs text-zinc-900 dark:text-zinc-100 font-medium">
                     /
                   </kbd>
                   <span>for block commands,</span>
-                  <kbd className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700/60 font-mono text-xs text-sky-600 dark:text-sky-400 font-bold">
+                  <kbd className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700/60 font-mono text-xs text-emerald-700 dark:text-emerald-400 font-medium">
                     @
                   </kbd>
                   <span>to mention teammates, or start writing...</span>
@@ -1459,40 +1461,40 @@ export function TipTapPlayground() {
 
                 {/* Feature overview guide cards */}
                 <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800/60 space-y-2">
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500 font-bold">
-                    TipTap Interactive Engine Features:
+                  <div className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500 font-medium">
+                    TipTap Engine Features
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono text-zinc-500 dark:text-zinc-400">
                     <div className="flex items-center gap-2 p-2 rounded-lg bg-zinc-50/80 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/60">
-                      <CheckSquare className="w-4 h-4 text-emerald-500 shrink-0" />
+                      <CheckSquare className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                       <div>
-                        <div className="font-bold text-zinc-700 dark:text-zinc-300">/task</div>
-                        <div className="text-[10px] text-zinc-400">Task checkboxes with toggleable strikethrough</div>
+                        <div className="font-medium text-zinc-800 dark:text-zinc-200">/task</div>
+                        <div className="text-[10px] text-zinc-500">Task checkboxes with toggleable strikethrough</div>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-2 p-2 rounded-lg bg-zinc-50/80 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/60">
-                      <AtSign className="w-4 h-4 text-sky-500 shrink-0" />
+                      <AtSign className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                       <div>
-                        <div className="font-bold text-zinc-700 dark:text-zinc-300">@mention</div>
-                        <div className="text-[10px] text-zinc-400">12 team members with ↑↓ keyboard nav & search</div>
+                        <div className="font-medium text-zinc-800 dark:text-zinc-200">@mention</div>
+                        <div className="text-[10px] text-zinc-500">12 team members with ↑↓ keyboard nav &amp; search</div>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-2 p-2 rounded-lg bg-zinc-50/80 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/60">
-                      <List className="w-4 h-4 text-amber-500 shrink-0" />
+                      <List className="w-4 h-4 text-zinc-600 dark:text-zinc-400 shrink-0" />
                       <div>
-                        <div className="font-bold text-zinc-700 dark:text-zinc-300">/bullet & /number</div>
-                        <div className="text-[10px] text-zinc-400">Enter creates next, Double Enter exits to new line</div>
+                        <div className="font-medium text-zinc-800 dark:text-zinc-200">/bullet &amp; /number</div>
+                        <div className="text-[10px] text-zinc-500">Enter creates next, Double Enter exits to new line</div>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-2 p-2 rounded-lg bg-zinc-50/80 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/60">
-                      <FileCode className="w-4 h-4 text-purple-500 shrink-0" />
+                      <FileCode className="w-4 h-4 text-zinc-600 dark:text-zinc-400 shrink-0" />
                       <div>
-                        <div className="font-bold text-zinc-700 dark:text-zinc-300">/code & /callout</div>
-                        <div className="text-[10px] text-zinc-400">Syntax highlighted blocks & notice boxes</div>
+                        <div className="font-medium text-zinc-800 dark:text-zinc-200">/code &amp; /callout</div>
+                        <div className="text-[10px] text-zinc-500">Syntax highlighted blocks &amp; notice boxes</div>
                       </div>
                     </div>
                   </div>
@@ -1527,8 +1529,8 @@ export function TipTapPlayground() {
           {/* Bottom Live Telemetry Status Bar */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-950/70 px-4 py-2.5 text-xs text-zinc-500 gap-2">
             <div className="flex items-center gap-3">
-              <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
                 TipTap Headless Core Active
               </span>
               <span className="hidden sm:inline text-zinc-400 dark:text-zinc-600">•</span>

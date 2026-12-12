@@ -31,6 +31,8 @@ export const metadata: Metadata = {
   },
 }
 
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('portfolio-theme');var r=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var d=document.documentElement;d.classList.remove('light','dark');d.classList.add(r);}catch(e){}})();`
+
 export default function RootLayout({
   children,
 }: {
@@ -39,9 +41,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className="dark scroll-smooth antialiased"
+      suppressHydrationWarning
+      className="scroll-smooth antialiased"
     >
-      <body className="min-h-screen bg-zinc-950 text-zinc-100 selection:bg-emerald-500/25 selection:text-emerald-300 font-sans">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 selection:bg-emerald-500/25 selection:text-emerald-700 dark:selection:text-emerald-300 font-sans">
         <AppShell>{children}</AppShell>
       </body>
     </html>

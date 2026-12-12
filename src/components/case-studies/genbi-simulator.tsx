@@ -304,7 +304,7 @@ export function GenBISimulator() {
   const axisStroke = isDark ? "#71717a" : "#a1a1aa"
 
   return (
-    <div className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 overflow-hidden shadow-md dark:shadow-2xl transition-colors">
+    <div className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 overflow-hidden transition-colors">
       {/* Mode Switcher Header - Animated Sliding Underline Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 px-4 pt-1">
         <div className="flex items-center gap-6 overflow-x-auto no-scrollbar relative">
@@ -357,11 +357,11 @@ export function GenBISimulator() {
               <div className="flex items-center gap-2">
                 <Badge
                   variant="outline"
-                  className="text-[10px] font-mono border-sky-500/30 text-sky-700 dark:text-sky-400 bg-sky-500/10"
+                  className="text-[10px] font-mono border-zinc-300 text-zinc-700 bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:bg-zinc-900"
                 >
                   HTTP/SSE STREAM (CHUNKS)
                 </Badge>
-                <span className="text-[11px] font-mono text-zinc-500">
+                <span className="text-[11px] font-mono text-zinc-500 tabular-nums">
                   {tokenCount} tokens • TTFT: &lt;180ms
                 </span>
               </div>
@@ -369,22 +369,22 @@ export function GenBISimulator() {
                 type="button"
                 onClick={runChatStream}
                 disabled={isStreaming}
-                className="flex items-center gap-1 text-xs font-mono font-medium px-2.5 py-1 rounded-md bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 transition-colors disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+                className="flex items-center gap-1.5 text-xs font-mono font-medium px-2.5 py-1 rounded-md bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 transition-colors disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <Play className="w-3 h-3 text-sky-500" />
+                <Play className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                 {isStreaming ? "Streaming..." : "Replay SSE Stream"}
               </button>
             </div>
 
             <div className="rounded-xl border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/60 p-4 space-y-3">
               <div className="flex items-center gap-2 text-xs font-mono text-zinc-500">
-                <Bot className="w-4 h-4 text-sky-600 dark:text-sky-400" />
+                <Bot className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 <span>GenBI Assistant [Conversational Branch]</span>
               </div>
               <p className="text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 leading-relaxed font-sans">
                 {streamedText}
                 {isStreaming && (
-                  <span className="inline-block w-1.5 h-4 ml-1 bg-sky-500 animate-pulse align-middle" />
+                  <span className="inline-block w-1.5 h-4 ml-1 bg-emerald-500 animate-pulse align-middle" />
                 )}
               </p>
             </div>
@@ -429,8 +429,8 @@ export function GenBISimulator() {
                         onClick={() => handleChartChange(tab.id)}
                         className={`relative pb-1.5 px-0.5 transition-colors uppercase text-[11px] whitespace-nowrap shrink-0 cursor-pointer ${
                           isActive
-                            ? "text-zinc-950 dark:text-zinc-100 font-extrabold"
-                            : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 font-semibold"
+                            ? "text-zinc-950 dark:text-zinc-100 font-semibold"
+                            : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 font-medium"
                         }`}
                       >
                         <span>{tab.label}</span>
@@ -451,13 +451,13 @@ export function GenBISimulator() {
                 <button
                   type="button"
                   onClick={replayChartAnimation}
-                  className="flex items-center gap-1 text-[11px] font-mono font-medium px-2.5 py-1 rounded-md bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 transition-colors cursor-pointer shadow-xs whitespace-nowrap"
+                  className="flex items-center gap-1.5 text-[11px] font-mono font-medium px-2.5 py-1 rounded-md bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 transition-colors cursor-pointer whitespace-nowrap"
                   title="Replay chart entrance animation"
                 >
-                  <RefreshCw className="w-3 h-3 text-violet-500" />
+                  <RefreshCw className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                   <span>Replay Animation</span>
                 </button>
-                <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 whitespace-nowrap shrink-0">
+                <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 whitespace-nowrap shrink-0">
                   100% Math Verification Guarantee
                 </span>
               </div>
@@ -468,21 +468,21 @@ export function GenBISimulator() {
               {/* Left: Cube Query JSON */}
               <div className="rounded-xl border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/70 p-4 font-mono text-xs text-zinc-800 dark:text-zinc-300 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between pb-2 mb-2 border-b border-zinc-200 dark:border-zinc-800 text-[10px] text-violet-600 dark:text-violet-400 font-bold uppercase tracking-wider">
+                  <div className="flex items-center justify-between pb-2 mb-2 border-b border-zinc-200 dark:border-zinc-800 text-[11px] text-zinc-700 dark:text-zinc-300 font-medium">
                     <span>LLM Semantic Query Schema</span>
-                    <span>Cube.js Payload</span>
+                    <span className="text-zinc-500">Cube.js Payload</span>
                   </div>
                   <pre className="overflow-x-auto text-[11px] leading-relaxed text-zinc-700 dark:text-zinc-300 max-h-[220px]">
                     {JSON.stringify(chartConfigs[selectedChart].query, null, 2)}
                   </pre>
                 </div>
-                <div className="text-[10px] text-zinc-500 mt-3 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+                <div className="text-[11px] text-zinc-500 mt-3 pt-2 border-t border-zinc-200 dark:border-zinc-800">
                   {chartConfigs[selectedChart].annotation}
                 </div>
               </div>
 
               {/* Right: Rendered Recharts Component with Entrance Animation */}
-              <div className="rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/40 p-4 flex flex-col justify-between shadow-xs">
+              <div className="rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/40 p-4 flex flex-col justify-between">
                 <div className="flex justify-between items-center text-xs pb-2 border-b border-zinc-100 dark:border-zinc-800/80 mb-2">
                   <div className="space-y-0.5">
                     <span className="font-semibold text-zinc-900 dark:text-zinc-100 font-mono text-xs sm:text-sm block">
@@ -494,7 +494,7 @@ export function GenBISimulator() {
                   </div>
                   <Badge
                     variant="outline"
-                    className="text-[10px] font-mono border-violet-500/30 text-violet-700 dark:text-violet-400 bg-violet-500/10 whitespace-nowrap shrink-0"
+                    className="text-[10px] font-mono border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-900 whitespace-nowrap shrink-0"
                   >
                     {chartConfigs[selectedChart].badge}
                   </Badge>
@@ -717,17 +717,17 @@ export function GenBISimulator() {
         {activeMode === "iframe" && (
           <div className="space-y-4">
             {/* Simulated iFrame sandbox container */}
-            <div className="rounded-xl border-2 border-dashed border-amber-500/40 bg-amber-500/5 p-4 sm:p-5 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-amber-500/20">
+            <div className="rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-900/30 p-4 sm:p-5 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-200 dark:border-zinc-800">
                 <div className="max-w-xl">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Lock className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-                    <span className="text-xs font-mono font-bold text-amber-700 dark:text-amber-400 whitespace-nowrap">
+                    <Lock className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <span className="text-xs font-mono font-medium text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
                       &lt;iframe sandbox=&quot;allow-scripts&quot;&gt;
                     </span>
                     <Badge
                       variant="outline"
-                      className="text-[10px] font-mono border-amber-500/40 text-amber-700 dark:text-amber-400 bg-amber-500/10 whitespace-nowrap shrink-0"
+                      className="text-[10px] font-mono border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 bg-white dark:bg-zinc-950 whitespace-nowrap shrink-0"
                     >
                       Opaque Origin (null)
                     </Badge>

@@ -91,7 +91,7 @@ export function CommandMenu({ open, setOpen }: CommandMenuProps) {
         onClick={() => setOpen(false)}
       />
 
-      <div className="relative z-50 w-full max-w-xl rounded-xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 shadow-black/20 dark:shadow-black/60 overflow-hidden ring-1 ring-zinc-200 dark:ring-zinc-800">
+      <div className="relative z-50 w-full max-w-xl rounded-xl border border-zinc-200 bg-white shadow-xl dark:border-zinc-800 dark:bg-zinc-950 overflow-hidden">
         <Command>
           <CommandInput placeholder="Type a command or search..." autoFocus />
           <CommandList>
@@ -122,7 +122,7 @@ export function CommandMenu({ open, setOpen }: CommandMenuProps) {
                   router.push("/work/multi-app-design-system-migration")
                 }}
               >
-                <Code2 className="mr-2 h-4 w-4 text-amber-400" />
+                <Code2 className="mr-2 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                 <span>CS-01: Design System & Tailwind Migration</span>
               </CommandItem>
               <CommandItem
@@ -131,7 +131,7 @@ export function CommandMenu({ open, setOpen }: CommandMenuProps) {
                   router.push("/work/genai-document-visualization-workspace")
                 }}
               >
-                <Code2 className="mr-2 h-4 w-4 text-cyan-400" />
+                <Code2 className="mr-2 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                 <span>CS-02: GenAI Document Streaming & Viz Engine</span>
               </CommandItem>
               <CommandItem
@@ -140,7 +140,7 @@ export function CommandMenu({ open, setOpen }: CommandMenuProps) {
                   router.push("/work/enterprise-hierarchical-state-engine")
                 }}
               >
-                <Code2 className="mr-2 h-4 w-4 text-purple-400" />
+                <Code2 className="mr-2 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                 <span>CS-03: Normalized Hierarchical State Engine</span>
               </CommandItem>
               <CommandItem

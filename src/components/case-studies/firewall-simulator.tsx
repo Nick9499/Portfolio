@@ -181,15 +181,15 @@ export function FirewallSimulator() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50">
         <div>
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
+            <span className="font-mono text-xs font-medium text-emerald-700 dark:text-emerald-400">
               Manifest V3 Security Harness
             </span>
-            <Badge variant="outline" className="text-[10px] border-zinc-300 dark:border-zinc-700">
-              Live Interactive IPC Tester
+            <Badge variant="outline" className="text-[11px] border-zinc-200 dark:border-zinc-800 font-mono">
+              IPC Tester
             </Badge>
           </div>
-          <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100 mt-1">
-            Sandboxed IPC & In-Browser API Firewall Simulator
+          <h3 className="text-base font-semibold text-zinc-950 dark:text-zinc-100 mt-1">
+            Sandboxed IPC &amp; In-Browser API Firewall Simulator
           </h3>
           <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
             Test how multi-hop message passing protects enterprise tokens and blocks unauthorized exfiltration.
@@ -201,9 +201,9 @@ export function FirewallSimulator() {
             size="sm"
             onClick={runSimulation}
             disabled={isRunning}
-            className="h-9 px-4 text-xs font-semibold gap-2 whitespace-nowrap shrink-0 bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-emerald-600 dark:text-white dark:hover:bg-emerald-500 shadow-sm transition-all"
+            className="h-9 px-4 text-xs font-medium gap-2 whitespace-nowrap shrink-0 bg-zinc-950 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors"
           >
-            <Play className={`h-3.5 w-3.5 shrink-0 ${isRunning ? "animate-spin" : ""}`} />
+            <Play className={`h-3.5 w-3.5 text-emerald-400 dark:text-emerald-600 shrink-0 ${isRunning ? "animate-spin" : ""}`} />
             <span className="whitespace-nowrap">{isRunning ? "Simulating IPC..." : "Trigger IPC Pipeline"}</span>
           </Button>
 
@@ -224,49 +224,49 @@ export function FirewallSimulator() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <button
           onClick={() => { setSelectedScenario("valid"); resetSimulation(); }}
-          className={`p-3 rounded-xl border text-left transition-all ${
+          className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
             selectedScenario === "valid"
-              ? "border-emerald-500 bg-emerald-50/40 dark:border-emerald-500/80 dark:bg-emerald-950/20 shadow-xs"
-              : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/30 hover:border-zinc-300"
+              ? "border-emerald-600 bg-emerald-500/5 dark:border-emerald-400 dark:bg-emerald-500/10"
+              : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/30 hover:border-zinc-300 dark:hover:border-zinc-700"
           }`}
         >
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">Scenario A</span>
-            <ShieldCheck className="h-4 w-4 text-emerald-500" />
+            <span className="text-xs font-mono font-medium text-emerald-700 dark:text-emerald-400">Scenario A</span>
+            <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
           </div>
-          <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Authorized Profile Sync</div>
+          <div className="text-sm font-medium text-zinc-950 dark:text-zinc-100">Authorized Profile Sync</div>
           <div className="text-[11px] text-zinc-500 mt-0.5">Normal sync to api.taghash.io. Passes allowlist check.</div>
         </button>
 
         <button
           onClick={() => { setSelectedScenario("malicious"); resetSimulation(); }}
-          className={`p-3 rounded-xl border text-left transition-all ${
+          className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
             selectedScenario === "malicious"
-              ? "border-red-500 bg-red-50/40 dark:border-red-500/80 dark:bg-red-950/20 shadow-xs"
-              : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/30 hover:border-zinc-300"
+              ? "border-red-500 bg-red-500/5 dark:border-red-500/80 dark:bg-red-950/20"
+              : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/30 hover:border-zinc-300 dark:hover:border-zinc-700"
           }`}
         >
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs font-mono font-bold text-red-600 dark:text-red-400">Scenario B</span>
+            <span className="text-xs font-mono font-medium text-red-600 dark:text-red-400">Scenario B</span>
             <ShieldAlert className="h-4 w-4 text-red-500" />
           </div>
-          <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Malicious Exfiltration Attempt</div>
+          <div className="text-sm font-medium text-zinc-950 dark:text-zinc-100">Malicious Exfiltration Attempt</div>
           <div className="text-[11px] text-zinc-500 mt-0.5">Untrusted script calls evil-analytics.xyz. Blocked by firewall.</div>
         </button>
 
         <button
           onClick={() => { setSelectedScenario("token_inspect"); resetSimulation(); }}
-          className={`p-3 rounded-xl border text-left transition-all ${
+          className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
             selectedScenario === "token_inspect"
-              ? "border-purple-500 bg-purple-50/40 dark:border-purple-500/80 dark:bg-purple-950/20 shadow-xs"
-              : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/30 hover:border-zinc-300"
+              ? "border-zinc-900 bg-zinc-100/70 dark:border-zinc-100 dark:bg-zinc-800/60"
+              : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/30 hover:border-zinc-300 dark:hover:border-zinc-700"
           }`}
         >
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs font-mono font-bold text-purple-600 dark:text-purple-400">Scenario C</span>
-            <Lock className="h-4 w-4 text-purple-500" />
+            <span className="text-xs font-mono font-medium text-zinc-700 dark:text-zinc-300">Scenario C</span>
+            <Lock className="h-4 w-4 text-zinc-600 dark:text-zinc-400" />
           </div>
-          <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Zero-Trust Token Insulation</div>
+          <div className="text-sm font-medium text-zinc-950 dark:text-zinc-100">Zero-Trust Token Insulation</div>
           <div className="text-[11px] text-zinc-500 mt-0.5">Token injected only in SW memory, never exposed to DOM.</div>
         </button>
       </div>
@@ -274,77 +274,77 @@ export function FirewallSimulator() {
       {/* Visual Pipeline Transit Flow */}
       <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950">
         <div className="flex items-center justify-between mb-4">
-          <span className="text-xs font-mono font-bold text-zinc-500 uppercase">
+          <span className="text-xs font-mono font-medium text-zinc-500">
             Real-Time Isolation Boundary Pipeline
           </span>
-          <span className="text-xs font-mono text-zinc-400">
+          <span className="text-xs font-mono text-zinc-400 tabular-nums">
             {activeStep === 0 ? "Ready to run" : `Hop ${activeStep} of 5`}
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-5 gap-2 relative">
           {/* Node 1 */}
-          <div className={`p-3 rounded-lg border text-center transition-all ${
+          <div className={`p-3 rounded-lg border text-center transition-colors ${
             activeStep === 1
-              ? "border-amber-500 bg-amber-500/20 ring-2 ring-amber-500/30"
+              ? "border-zinc-900 dark:border-zinc-100 bg-zinc-100 dark:bg-zinc-800"
               : activeStep > 1
-              ? "border-emerald-500/50 bg-emerald-500/10 text-zinc-400"
+              ? "border-emerald-500/40 bg-emerald-500/10 text-zinc-500"
               : "border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/40 text-zinc-400"
           }`}>
-            <div className="text-[10px] font-mono uppercase text-zinc-500">Tier 1</div>
-            <div className="text-xs font-bold text-zinc-900 dark:text-zinc-200 mt-0.5">Host DOM</div>
+            <div className="text-[10px] font-mono text-zinc-500">Tier 1</div>
+            <div className="text-xs font-medium text-zinc-900 dark:text-zinc-200 mt-0.5">Host DOM</div>
             <div className="text-[10px] text-zinc-500 font-mono">LinkedIn</div>
           </div>
 
           {/* Node 2 */}
-          <div className={`p-3 rounded-lg border text-center transition-all ${
+          <div className={`p-3 rounded-lg border text-center transition-colors ${
             activeStep === 2
-              ? "border-amber-500 bg-amber-500/20 ring-2 ring-amber-500/30"
+              ? "border-zinc-900 dark:border-zinc-100 bg-zinc-100 dark:bg-zinc-800"
               : activeStep > 2
-              ? "border-emerald-500/50 bg-emerald-500/10 text-zinc-400"
+              ? "border-emerald-500/40 bg-emerald-500/10 text-zinc-500"
               : "border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/40 text-zinc-400"
           }`}>
-            <div className="text-[10px] font-mono uppercase text-zinc-500">Tier 2</div>
-            <div className="text-xs font-bold text-zinc-900 dark:text-zinc-200 mt-0.5">Content Script</div>
+            <div className="text-[10px] font-mono text-zinc-500">Tier 2</div>
+            <div className="text-xs font-medium text-zinc-900 dark:text-zinc-200 mt-0.5">Content Script</div>
             <div className="text-[10px] text-zinc-500 font-mono">Observer</div>
           </div>
 
           {/* Node 3 */}
-          <div className={`p-3 rounded-lg border text-center transition-all ${
+          <div className={`p-3 rounded-lg border text-center transition-colors ${
             activeStep === 3
-              ? "border-amber-500 bg-amber-500/20 ring-2 ring-amber-500/30"
+              ? "border-zinc-900 dark:border-zinc-100 bg-zinc-100 dark:bg-zinc-800"
               : activeStep > 3
-              ? "border-emerald-500/50 bg-emerald-500/10 text-zinc-400"
+              ? "border-emerald-500/40 bg-emerald-500/10 text-zinc-500"
               : "border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/40 text-zinc-400"
           }`}>
-            <div className="text-[10px] font-mono uppercase text-zinc-500">Tier 3</div>
-            <div className="text-xs font-bold text-zinc-900 dark:text-zinc-200 mt-0.5">Sandboxed iFrame</div>
+            <div className="text-[10px] font-mono text-zinc-500">Tier 3</div>
+            <div className="text-xs font-medium text-zinc-900 dark:text-zinc-200 mt-0.5">Sandboxed iFrame</div>
             <div className="text-[10px] text-zinc-500 font-mono">React UI</div>
           </div>
 
           {/* Node 4 */}
-          <div className={`p-3 rounded-lg border text-center transition-all ${
+          <div className={`p-3 rounded-lg border text-center transition-colors ${
             activeStep === 4
               ? selectedScenario === "malicious"
-                ? "border-red-500 bg-red-500/20 ring-2 ring-red-500/40"
-                : "border-amber-500 bg-amber-500/20 ring-2 ring-amber-500/30"
+                ? "border-red-500 bg-red-500/15"
+                : "border-zinc-900 dark:border-zinc-100 bg-zinc-100 dark:bg-zinc-800"
               : activeStep > 4
-              ? "border-emerald-500/50 bg-emerald-500/10 text-zinc-400"
+              ? "border-emerald-500/40 bg-emerald-500/10 text-zinc-500"
               : "border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/40 text-zinc-400"
           }`}>
-            <div className="text-[10px] font-mono uppercase text-zinc-500">Tier 4</div>
-            <div className="text-xs font-bold text-zinc-900 dark:text-zinc-200 mt-0.5">API Firewall</div>
+            <div className="text-[10px] font-mono text-zinc-500">Tier 4</div>
+            <div className="text-xs font-medium text-zinc-900 dark:text-zinc-200 mt-0.5">API Firewall</div>
             <div className="text-[10px] text-zinc-500 font-mono">MV3 Worker</div>
           </div>
 
           {/* Node 5 */}
-          <div className={`p-3 rounded-lg border text-center transition-all ${
+          <div className={`p-3 rounded-lg border text-center transition-colors ${
             activeStep === 5
-              ? "border-emerald-500 bg-emerald-500/20 ring-2 ring-emerald-500/40"
+              ? "border-emerald-600 dark:border-emerald-400 bg-emerald-500/15"
               : "border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/40 text-zinc-400"
           }`}>
-            <div className="text-[10px] font-mono uppercase text-zinc-500">Target</div>
-            <div className="text-xs font-bold text-zinc-900 dark:text-zinc-200 mt-0.5">Backend API</div>
+            <div className="text-[10px] font-mono text-zinc-500">Target</div>
+            <div className="text-xs font-medium text-zinc-900 dark:text-zinc-200 mt-0.5">Backend API</div>
             <div className="text-[10px] text-zinc-500 font-mono">api.taghash.io</div>
           </div>
         </div>
@@ -355,10 +355,10 @@ export function FirewallSimulator() {
         {/* Telemetry Stats */}
         <div className="space-y-3">
           <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-4">
-            <h4 className="text-xs font-mono font-bold text-zinc-500 uppercase tracking-wider mb-3">
+            <h4 className="text-xs font-mono font-medium text-zinc-500 mb-3">
               Firewall Health Metrics
             </h4>
-            <div className="space-y-3 font-mono text-xs">
+            <div className="space-y-3 font-mono text-xs tabular-nums">
               <div className="flex justify-between items-center pb-2 border-b border-zinc-100 dark:border-zinc-800/60">
                 <span className="text-zinc-500">Inspected IPC Messages</span>
                 <span className="font-bold text-zinc-900 dark:text-zinc-100">{firewallStats.inspected.toLocaleString()}</span>
@@ -429,8 +429,8 @@ export function FirewallSimulator() {
                           [{log.stage}]
                         </span>
                       </div>
-                      <span className={`font-bold uppercase ${
-                        log.status === "blocked" ? "text-red-600 dark:text-red-400" : log.status === "success" ? "text-emerald-600 dark:text-emerald-400" : "text-sky-600 dark:text-sky-400"
+                      <span className={`font-medium uppercase ${
+                        log.status === "blocked" ? "text-red-600 dark:text-red-400" : log.status === "success" ? "text-emerald-700 dark:text-emerald-400" : "text-zinc-600 dark:text-zinc-400"
                       }`}>
                         {log.status}
                       </span>

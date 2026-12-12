@@ -19,7 +19,6 @@ import {
   Layers,
   Server,
   ShieldCheck,
-  Sparkles,
   Workflow,
 } from "lucide-react"
 
@@ -114,15 +113,14 @@ async function ProjectContent({
       {/* Header */}
       <div className="border-b border-zinc-200 dark:border-zinc-800 pb-5 space-y-3 shrink-0">
         <div className="flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-xs text-zinc-500 dark:text-zinc-400">
-          <span className="font-semibold text-emerald-600 dark:text-emerald-400">{project.id}</span>
+          <span className="font-medium text-emerald-700 dark:text-emerald-400">{project.id}</span>
           <span>•</span>
-          <span className="inline-flex items-center gap-1.5 text-zinc-800 dark:text-zinc-200">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>{project.status}</span>
+          <span className="text-zinc-700 dark:text-zinc-300">
+            {project.status}
           </span>
           <Badge
             variant="outline"
-            className="border-emerald-500/40 text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 text-[11px] ml-auto sm:ml-0 whitespace-nowrap shrink-0"
+            className="border-emerald-500/30 text-emerald-700 dark:text-emerald-300 bg-emerald-500/5 text-[11px] ml-auto sm:ml-0 whitespace-nowrap shrink-0"
           >
             Full-Stack Personal Build
           </Badge>
@@ -130,7 +128,7 @@ async function ProjectContent({
 
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
           <div className="space-y-1.5 max-w-3xl">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 leading-tight">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 leading-tight">
               {project.name} — {project.tagline}
             </h1>
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -206,26 +204,25 @@ async function ProjectContent({
           {/* SECTION 1: Overview & Full-Stack Capabilities */}
           <section id="overview" className="scroll-mt-24 space-y-6">
             {/* Problem & Product Statement Card */}
-            <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-5 sm:p-6 shadow-xs space-y-3">
+            <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-5 sm:p-6 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Full-Stack Product Scope</span>
+                <span className="text-xs font-mono font-medium text-emerald-700 dark:text-emerald-400">
+                  Full-Stack Product Scope
                 </span>
                 <Badge
                   variant="outline"
-                  className="border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 text-[10px] font-mono"
+                  className="border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 text-[11px] font-mono"
                 >
                   Open-Source Architecture
                 </Badge>
               </div>
 
-              <h2 className="text-base sm:text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100 leading-snug">
-                Building a production multi-tenant AI workspace &amp; cloud drive on a single AWS EC2 t3.micro + Vercel Edge setup without managed PaaS overhead.
+              <h2 className="text-base sm:text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-100 leading-snug">
+                Building a multi-tenant AI workspace and cloud drive on a single AWS EC2 t3.micro + Vercel Edge setup without managed PaaS overhead.
               </h2>
 
               <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                Searchy pairs a <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">React 19 + TanStack Router SPA</strong> on Vercel with a <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">Node 24 + Express 5 + Drizzle + BullMQ backend</strong> on AWS EC2. Files live in <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">AWS S3</strong>, TLS terminates at <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">Caddy 2</strong>, and OAuth/runtime secrets are protected by <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">OpenBao Transit &amp; KV v2</strong>.
+                Searchy pairs a <span className="text-zinc-900 dark:text-zinc-100 font-medium">React 19 + TanStack Router SPA</span> on Vercel with a <span className="text-zinc-900 dark:text-zinc-100 font-medium">Node 24 + Express 5 + Drizzle + BullMQ backend</span> on AWS EC2. Files live in <span className="text-zinc-900 dark:text-zinc-100 font-medium">AWS S3</span>, TLS terminates at <span className="text-zinc-900 dark:text-zinc-100 font-medium">Caddy 2</span>, and OAuth/runtime secrets are protected by <span className="text-zinc-900 dark:text-zinc-100 font-medium">OpenBao Transit &amp; KV v2</span>.
               </p>
             </div>
 
@@ -234,15 +231,15 @@ async function ProjectContent({
               {project.metrics.map((m) => (
                 <div
                   key={m.label}
-                  className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 flex flex-col justify-between shadow-xs"
+                  className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 flex flex-col justify-between"
                 >
-                  <div className="text-[10px] font-mono uppercase font-bold tracking-wider text-zinc-500 mb-2">
+                  <div className="text-[11px] font-mono text-zinc-500 mb-2">
                     {m.label}
                   </div>
-                  <div className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 font-mono">
+                  <div className="text-xl sm:text-2xl font-semibold tracking-tight tabular-nums text-zinc-950 dark:text-zinc-100 font-mono">
                     {m.value}
                   </div>
-                  <div className="text-xs text-emerald-600 dark:text-emerald-400 mt-1 font-medium">
+                  <div className="text-xs text-emerald-700 dark:text-emerald-400 mt-1">
                     {m.detail}
                   </div>
                 </div>

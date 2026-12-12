@@ -32,7 +32,7 @@ export const CustomArchitectureNode = memo(
     }[data.badgeVariant || "sky"]
 
     return (
-      <div className={`w-80 rounded-xl border border-zinc-200 bg-white p-4 shadow-md transition-all hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-950/95 dark:shadow-2xl backdrop-blur-md ${accentBorder}`}>
+      <div className={`w-80 rounded-xl border border-zinc-200 bg-white p-4 shadow-sm transition-colors dark:border-zinc-800 dark:bg-zinc-950/95 backdrop-blur-md ${accentBorder}`}>
         <Handle
           type="target"
           position={Position.Top}

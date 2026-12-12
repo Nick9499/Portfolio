@@ -36,7 +36,7 @@ const initialNodes: CustomNode[] = [
       subtitle:
         "Natural language BI query dispatched to Backend LLM Orchestrator with tenant schema.",
       badge: "INPUT LAYER",
-      badgeVariant: "sky",
+      badgeVariant: "zinc",
     },
   },
   // Tier 2: Three Rendering Branches
@@ -49,7 +49,7 @@ const initialNodes: CustomNode[] = [
       subtitle:
         "Chunked SSE/Fetch stream rendered progressively via Markdown. Low-latency explanations.",
       badge: "CONVERSATIONAL",
-      badgeVariant: "sky",
+      badgeVariant: "zinc",
       metrics: "<180ms TTFT",
     },
   },
@@ -62,7 +62,7 @@ const initialNodes: CustomNode[] = [
       subtitle:
         "LLM outputs semantic query (measures/dimensions). Frontend validates schema & renders native chart.",
       badge: "INLINE CHART",
-      badgeVariant: "violet",
+      badgeVariant: "emerald",
       metrics: "Zero Hallucination",
     },
   },
@@ -75,7 +75,7 @@ const initialNodes: CustomNode[] = [
       subtitle:
         'Backend generates HTML/JS bundle. Rendered in <iframe sandbox="allow-scripts"> (opaque origin).',
       badge: "ZERO-TRUST UI",
-      badgeVariant: "amber",
+      badgeVariant: "zinc",
       metrics: "No DOM Access",
     },
   },
@@ -89,7 +89,7 @@ const initialNodes: CustomNode[] = [
       subtitle:
         "iFrame has zero network auth. Emits postMessage; Host validates schema & attaches Bearer token.",
       badge: "POSTMESSAGE BRIDGE",
-      badgeVariant: "sky",
+      badgeVariant: "zinc",
     },
   },
   // Tier 4: Backend Allowlist Firewall
@@ -181,9 +181,7 @@ export function GenBIArchitectureFlow() {
   const [nodes, , onNodesChange] = useNodesState(initialNodes)
 
   const edges: Edge[] = useMemo(() => {
-    const skyStroke = isDark ? "#38bdf8" : "#0284c7"
-    const violetStroke = isDark ? "#818cf8" : "#6366f1"
-    const amberStroke = isDark ? "#fbbf24" : "#d97706"
+    const zincStroke = isDark ? "#71717a" : "#52525b"
     const emeraldStroke = isDark ? "#34d399" : "#059669"
 
     return [
@@ -192,35 +190,35 @@ export function GenBIArchitectureFlow() {
         source: "prompt",
         target: "path-chat",
         animated: true,
-        style: { stroke: skyStroke, strokeWidth: 2 },
+        style: { stroke: zincStroke, strokeWidth: 2 },
       },
       {
         id: "e-cube",
         source: "prompt",
         target: "path-cube",
         animated: true,
-        style: { stroke: violetStroke, strokeWidth: 2 },
+        style: { stroke: emeraldStroke, strokeWidth: 2 },
       },
       {
         id: "e-iframe",
         source: "prompt",
         target: "path-iframe",
         animated: true,
-        style: { stroke: amberStroke, strokeWidth: 2 },
+        style: { stroke: zincStroke, strokeWidth: 2 },
       },
       {
         id: "e-cube-be",
         source: "path-cube",
         target: "backend-allowlist",
         animated: true,
-        style: { stroke: violetStroke, strokeWidth: 2 },
+        style: { stroke: emeraldStroke, strokeWidth: 2 },
       },
       {
         id: "e-iframe-ipc",
         source: "path-iframe",
         target: "ipc-proxy",
         animated: true,
-        style: { stroke: amberStroke, strokeWidth: 2 },
+        style: { stroke: zincStroke, strokeWidth: 2 },
       },
       {
         id: "e-ipc-be",
@@ -239,10 +237,10 @@ export function GenBIArchitectureFlow() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-8 pb-2">
         <div className="space-y-1 max-w-xl">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-              Multi-Modal GenBI & Zero-Trust Sandbox Flow
+            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              Multi-Modal GenBI &amp; Zero-Trust Sandbox Flow
             </h3>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold whitespace-nowrap shrink-0">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 font-medium whitespace-nowrap shrink-0">
               Interactive Graph
             </span>
           </div>
@@ -253,16 +251,10 @@ export function GenBIArchitectureFlow() {
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono text-zinc-500 dark:text-zinc-400 shrink-0 md:justify-end">
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
-            <span className="h-2 w-2 rounded-full bg-sky-500 shrink-0" /> SSE Stream
+            <span className="h-2 w-2 rounded-full bg-zinc-500 shrink-0" /> Stream / Sandbox IPC
           </span>
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
-            <span className="h-2 w-2 rounded-full bg-indigo-500 shrink-0" /> Cube.js Query
-          </span>
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
-            <span className="h-2 w-2 rounded-full bg-amber-500 shrink-0" /> Sandboxed iFrame
-          </span>
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" /> Allowlist Firewall
+            <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" /> Semantic &amp; Allowlist API
           </span>
         </div>
       </div>

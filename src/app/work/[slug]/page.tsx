@@ -113,17 +113,17 @@ async function CaseStudyContent({
             <BriefcaseBusiness className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500 shrink-0" />
             <span>{study.role}</span>
           </span>
-          <span className="hidden xs:inline">•</span>
-          <span className="hidden xs:flex items-center gap-1 text-zinc-600 dark:text-zinc-400">
+          <span className="hidden sm:inline">•</span>
+          <span className="hidden sm:flex items-center gap-1 text-zinc-600 dark:text-zinc-400">
             <Clock className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500 shrink-0" />
             <span>{study.timeline}</span>
           </span>
-          <Badge variant="outline" className="border-emerald-500/40 text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 text-[11px] ml-auto xs:ml-0 whitespace-nowrap shrink-0">
+          <Badge variant="outline" className="border-emerald-500/40 text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 text-[11px] ml-auto sm:ml-0 whitespace-nowrap shrink-0">
             Architecture Case Study
           </Badge>
         </div>
 
-        <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 leading-tight">
+        <h1 className="text-xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 leading-tight">
           {study.title}
         </h1>
 
@@ -131,12 +131,12 @@ async function CaseStudyContent({
           {study.subtitle}
         </p>
 
-        <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-0.5">
+        <div className="flex flex-wrap gap-1.5 pt-0.5">
           {study.tags.map((tag) => (
             <Badge
               key={tag}
               variant="secondary"
-              className="bg-zinc-100 border border-zinc-200 text-zinc-800 transition-all duration-200 cursor-default select-none hover:bg-black hover:text-white hover:border-black dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-black dark:hover:text-white dark:hover:border-zinc-700 font-mono text-xs"
+              className="bg-zinc-100 border border-zinc-200 text-zinc-700 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300 font-mono text-xs"
             >
               {tag}
             </Badge>
@@ -164,16 +164,16 @@ async function CaseStudyContent({
 
           {/* SECTION 2: HLD / LLD Architecture */}
           <section id="architecture" className="scroll-mt-24 space-y-6">
-            <Card className="bg-white border-zinc-200 shadow-sm dark:bg-zinc-900/40 dark:border-zinc-800/80 dark:shadow-none">
+            <Card className="bg-white border-zinc-200 dark:bg-zinc-900/40 dark:border-zinc-800 shadow-none">
               <CardHeader>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-4">
                   <div>
-                    <CardTitle className="text-lg">System Design Specifications (HLD / LLD)</CardTitle>
+                    <CardTitle className="text-lg font-semibold">System Design Specifications (HLD / LLD)</CardTitle>
                     <CardDescription className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
                       Structural topology, isolation boundaries, and runtime state flow
                     </CardDescription>
                   </div>
-                  <Badge variant="outline" className="border-cyan-500/40 text-cyan-600 dark:text-cyan-300 font-mono text-[10px]">
+                  <Badge variant="outline" className="border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 font-mono text-[11px] shrink-0">
                     System Architecture
                   </Badge>
                 </div>
@@ -195,12 +195,12 @@ async function CaseStudyContent({
                       <DesignSystemFlow />
 
                       {/* Multi-Sprint Coexistence Strategy Table */}
-                      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 shadow-xs space-y-3 font-sans">
+                      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 space-y-3 font-sans">
                         <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
-                          <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-800 dark:text-zinc-200">
+                          <h4 className="text-xs font-mono font-medium text-zinc-900 dark:text-zinc-100">
                             Multi-Sprint Coexistence Strategy (Material-UI v4 to Tailwind)
                           </h4>
-                          <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 font-bold">
+                          <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
                             Zero-Downtime Rollout
                           </span>
                         </div>
@@ -208,31 +208,31 @@ async function CaseStudyContent({
                         <div className="overflow-x-auto">
                           <table className="w-full text-left text-xs">
                             <thead>
-                              <tr className="border-b border-zinc-200 dark:border-zinc-800 text-[11px] font-mono text-zinc-500 uppercase">
-                                <th className="pb-2 font-semibold">Sprint</th>
-                                <th className="pb-2 font-semibold">Scope</th>
-                                <th className="pb-2 font-semibold">Isolation Strategy</th>
+                              <tr className="border-b border-zinc-200 dark:border-zinc-800 text-[11px] font-mono text-zinc-500">
+                                <th className="pb-2 font-medium">Sprint</th>
+                                <th className="pb-2 font-medium">Scope</th>
+                                <th className="pb-2 font-medium">Isolation Strategy</th>
                               </tr>
                             </thead>
                             <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/60 font-mono text-[11px]">
                               <tr>
-                                <td className="py-2.5 font-bold text-sky-600 dark:text-sky-400">Sprint 1</td>
+                                <td className="py-2.5 font-medium text-zinc-900 dark:text-zinc-100">Sprint 1</td>
                                 <td className="py-2.5 text-zinc-700 dark:text-zinc-300">Design token contract + Base Primitives (Button, Input, Dialog, Checkbox)</td>
                                 <td className="py-2.5 text-zinc-500">Published to in-house private registry. Tailwind Preflight wrapped in scoped root class.</td>
                               </tr>
                               <tr>
-                                <td className="py-2.5 font-bold text-amber-600 dark:text-amber-400">Sprint 2</td>
+                                <td className="py-2.5 font-medium text-zinc-900 dark:text-zinc-100">Sprint 2</td>
                                 <td className="py-2.5 text-zinc-700 dark:text-zinc-300">Secondary pages (Settings, User Profiles, Auth views)</td>
                                 <td className="py-2.5 text-zinc-500">Coexisted with MUI JSS via StylesProvider injectFirst to prevent CSS collisions.</td>
                               </tr>
                               <tr>
-                                <td className="py-2.5 font-bold text-purple-600 dark:text-purple-400">Sprint 3</td>
+                                <td className="py-2.5 font-medium text-zinc-900 dark:text-zinc-100">Sprint 3</td>
                                 <td className="py-2.5 text-zinc-700 dark:text-zinc-300">High-density core screens (Data tables, Task views, Rich Text inputs)</td>
                                 <td className="py-2.5 text-zinc-500">Migrated tables and inputs to in-house components; replaced Quill with TipTap.</td>
                               </tr>
                               <tr>
-                                <td className="py-2.5 font-bold text-emerald-600 dark:text-emerald-400">Sprint 4</td>
-                                <td className="py-2.5 text-zinc-700 dark:text-zinc-300">Complete MUI eradication & Engine Upgrade</td>
+                                <td className="py-2.5 font-medium text-emerald-700 dark:text-emerald-400">Sprint 4</td>
+                                <td className="py-2.5 text-zinc-700 dark:text-zinc-300">Complete MUI eradication &amp; Engine Upgrade</td>
                                 <td className="py-2.5 text-zinc-500">Removed @material-ui/core and JSS dependencies. Upgraded project to React 19.</td>
                               </tr>
                             </tbody>
@@ -241,56 +241,56 @@ async function CaseStudyContent({
                       </div>
 
                       {/* Quantifiable Engineering Wins & Benchmarks */}
-                      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 shadow-xs space-y-3 font-sans">
+                      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 space-y-3 font-sans">
                         <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
-                          <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-800 dark:text-zinc-200">
-                            Quantifiable Engineering Wins & Benchmarks
+                          <h4 className="text-xs font-mono font-medium text-zinc-900 dark:text-zinc-100">
+                            Production Telemetry Benchmarks
                           </h4>
-                          <span className="text-[10px] font-mono text-zinc-500">
-                            Verified Production Telemetry
+                          <span className="text-[11px] font-mono text-zinc-500">
+                            Verified via react-scan
                           </span>
                         </div>
 
                         <div className="overflow-x-auto">
                           <table className="w-full text-left text-xs">
                             <thead>
-                              <tr className="border-b border-zinc-200 dark:border-zinc-800 text-[11px] font-mono text-zinc-500 uppercase">
-                                <th className="pb-2 font-semibold">Metric</th>
-                                <th className="pb-2 font-semibold">Before (MUI v4 + Quill)</th>
-                                <th className="pb-2 font-semibold">After (Tailwind + TipTap + React 19)</th>
-                                <th className="pb-2 font-semibold">Improvement</th>
+                              <tr className="border-b border-zinc-200 dark:border-zinc-800 text-[11px] font-mono text-zinc-500">
+                                <th className="pb-2 font-medium">Metric</th>
+                                <th className="pb-2 font-medium">Before (MUI v4 + Quill)</th>
+                                <th className="pb-2 font-medium">After (Tailwind + TipTap + React 19)</th>
+                                <th className="pb-2 font-medium">Improvement</th>
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/60 font-mono text-[11px]">
+                            <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/60 font-mono text-[11px] tabular-nums">
                               <tr>
-                                <td className="py-2.5 font-bold text-zinc-800 dark:text-zinc-200">Vendor JS Bundle (Gzip)</td>
-                                <td className="py-2.5 text-red-500">~310 KB</td>
-                                <td className="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">~127 KB</td>
-                                <td className="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">-58.9% Reduction</td>
+                                <td className="py-2.5 font-medium text-zinc-900 dark:text-zinc-100">Vendor JS Bundle (Gzip)</td>
+                                <td className="py-2.5 text-zinc-500">~310 KB</td>
+                                <td className="py-2.5 text-zinc-900 dark:text-zinc-100 font-medium">~127 KB</td>
+                                <td className="py-2.5 text-emerald-700 dark:text-emerald-400 font-medium">-58.9%</td>
                               </tr>
                               <tr>
-                                <td className="py-2.5 font-bold text-zinc-800 dark:text-zinc-200">Runtime CSS Injection</td>
-                                <td className="py-2.5 text-red-500">45ms / page mount (JSS)</td>
-                                <td className="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">0ms (Static Utilities)</td>
-                                <td className="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">100% Eliminated</td>
+                                <td className="py-2.5 font-medium text-zinc-900 dark:text-zinc-100">Runtime CSS Injection</td>
+                                <td className="py-2.5 text-zinc-500">45ms / mount (JSS)</td>
+                                <td className="py-2.5 text-zinc-900 dark:text-zinc-100 font-medium">0ms (Static Utilities)</td>
+                                <td className="py-2.5 text-emerald-700 dark:text-emerald-400 font-medium">Eliminated</td>
                               </tr>
                               <tr>
-                                <td className="py-2.5 font-bold text-zinc-800 dark:text-zinc-200">Keystroke Latency (RTE)</td>
-                                <td className="py-2.5 text-red-500">38ms average</td>
-                                <td className="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">&lt;8ms average</td>
-                                <td className="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">4.7x Faster Input</td>
+                                <td className="py-2.5 font-medium text-zinc-900 dark:text-zinc-100">Keystroke Latency (RTE)</td>
+                                <td className="py-2.5 text-zinc-500">38ms average</td>
+                                <td className="py-2.5 text-zinc-900 dark:text-zinc-100 font-medium">&lt;8ms average</td>
+                                <td className="py-2.5 text-emerald-700 dark:text-emerald-400 font-medium">4.7x faster</td>
                               </tr>
                               <tr>
-                                <td className="py-2.5 font-bold text-zinc-800 dark:text-zinc-200">Dashboard Re-renders</td>
-                                <td className="py-2.5 text-red-500">14 renders on task toggle</td>
-                                <td className="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">2 renders (isolated subtree)</td>
-                                <td className="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">-85.7% Redundancy</td>
+                                <td className="py-2.5 font-medium text-zinc-900 dark:text-zinc-100">Dashboard Re-renders</td>
+                                <td className="py-2.5 text-zinc-500">14 renders / toggle</td>
+                                <td className="py-2.5 text-zinc-900 dark:text-zinc-100 font-medium">2 renders (isolated)</td>
+                                <td className="py-2.5 text-emerald-700 dark:text-emerald-400 font-medium">-85.7%</td>
                               </tr>
                               <tr>
-                                <td className="py-2.5 font-bold text-zinc-800 dark:text-zinc-200">React Core Version</td>
-                                <td className="py-2.5 text-amber-500">React 17 (Pinned by MUI)</td>
-                                <td className="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">React 19</td>
-                                <td className="py-2.5 text-emerald-600 dark:text-emerald-400 font-bold">Modernized Runtime</td>
+                                <td className="py-2.5 font-medium text-zinc-900 dark:text-zinc-100">React Core Version</td>
+                                <td className="py-2.5 text-zinc-500">React 17 (MUI-pinned)</td>
+                                <td className="py-2.5 text-zinc-900 dark:text-zinc-100 font-medium">React 19</td>
+                                <td className="py-2.5 text-emerald-700 dark:text-emerald-400 font-medium">Upgraded</td>
                               </tr>
                             </tbody>
                           </table>
@@ -304,39 +304,39 @@ async function CaseStudyContent({
                       <GenBIArchitectureFlow />
 
                       {/* 3-Tier Execution Architecture */}
-                      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 shadow-xs space-y-4 font-sans">
+                      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 space-y-4 font-sans">
                         <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
-                          <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-800 dark:text-zinc-200">
+                          <h4 className="text-xs font-mono font-medium text-zinc-900 dark:text-zinc-100">
                             Three-Tier Multi-Modal Routing Pipeline
                           </h4>
-                          <span className="text-[10px] font-mono text-zinc-500">
-                            Zero-Trust Execution Strategy
+                          <span className="text-[11px] font-mono text-zinc-500">
+                            Zero-Trust Execution
                           </span>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 font-mono text-xs">
-                          <div className="p-3.5 rounded-lg border border-sky-500/30 bg-sky-500/10 text-zinc-800 dark:text-zinc-300">
-                            <div className="text-sky-600 dark:text-sky-400 font-bold mb-1">Path A: Conversational Stream</div>
-                            <div className="text-[11px] leading-relaxed">Chunked HTTP/SSE token streaming for instant narrative insights and follow-up prompts (&lt;180ms TTFT).</div>
+                          <div className="p-3.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 text-zinc-800 dark:text-zinc-300">
+                            <div className="text-zinc-950 dark:text-zinc-100 font-medium mb-1">Path A: Conversational Stream</div>
+                            <div className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed font-sans">Chunked HTTP/SSE token streaming for narrative insights and follow-up prompts (&lt;180ms TTFT).</div>
                           </div>
-                          <div className="p-3.5 rounded-lg border border-violet-500/30 bg-violet-500/10 text-zinc-800 dark:text-zinc-300">
-                            <div className="text-violet-600 dark:text-violet-400 font-bold mb-1">Path B: Semantic Inline Charts</div>
-                            <div className="text-[11px] leading-relaxed">Emits structured Cube.js JSON query schema. Validated on frontend, aggregated by Cube.js (Zero math hallucination).</div>
+                          <div className="p-3.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 text-zinc-800 dark:text-zinc-300">
+                            <div className="text-zinc-950 dark:text-zinc-100 font-medium mb-1">Path B: Semantic Inline Charts</div>
+                            <div className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed font-sans">Emits structured Cube.js JSON query schema. Validated on frontend, aggregated by Cube.js.</div>
                           </div>
-                          <div className="p-3.5 rounded-lg border border-amber-500/30 bg-amber-500/10 text-zinc-800 dark:text-zinc-300">
-                            <div className="text-amber-600 dark:text-amber-400 font-bold mb-1">Path C: Zero-Trust Sandbox</div>
-                            <div className="text-[11px] leading-relaxed">Dynamic HTML/JS dashboards run in opaque &lt;iframe sandbox=&quot;allow-scripts&quot;&gt; mediated by Host IPC proxy.</div>
+                          <div className="p-3.5 rounded-lg border border-emerald-500/30 bg-emerald-500/5 text-zinc-800 dark:text-zinc-300">
+                            <div className="text-emerald-700 dark:text-emerald-400 font-medium mb-1">Path C: Zero-Trust Sandbox</div>
+                            <div className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed font-sans">Dynamic HTML/JS dashboards run in opaque &lt;iframe sandbox=&quot;allow-scripts&quot;&gt; mediated by Host IPC proxy.</div>
                           </div>
                         </div>
                       </div>
 
                       {/* Key Architectural Decisions & Trade-offs Table */}
-                      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 shadow-xs space-y-3 font-sans">
+                      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 space-y-3 font-sans">
                         <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
-                          <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-800 dark:text-zinc-200">
-                            Key Architectural Decisions & Trade-offs
+                          <h4 className="text-xs font-mono font-medium text-zinc-900 dark:text-zinc-100">
+                            Key Architectural Decisions &amp; Trade-offs
                           </h4>
-                          <span className="text-[10px] font-mono text-zinc-500">
+                          <span className="text-[11px] font-mono text-zinc-500">
                             Engineering Rationale
                           </span>
                         </div>
@@ -344,15 +344,15 @@ async function CaseStudyContent({
                         <div className="overflow-x-auto">
                           <table className="w-full text-left text-xs">
                             <thead>
-                              <tr className="border-b border-zinc-200 dark:border-zinc-800 text-[11px] font-mono text-zinc-500 uppercase">
-                                <th className="pb-2 font-semibold">Architectural Decision</th>
-                                <th className="pb-2 font-semibold">Why We Chose It</th>
-                                <th className="pb-2 font-semibold">Trade-off Managed</th>
+                              <tr className="border-b border-zinc-200 dark:border-zinc-800 text-[11px] font-mono text-zinc-500">
+                                <th className="pb-2 font-medium">Architectural Decision</th>
+                                <th className="pb-2 font-medium">Why We Chose It</th>
+                                <th className="pb-2 font-medium">Trade-off Managed</th>
                               </tr>
                             </thead>
                             <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/60 font-mono text-[11px]">
                               <tr>
-                                <td className="py-2.5 font-bold text-violet-600 dark:text-violet-400">
+                                <td className="py-2.5 font-medium text-zinc-900 dark:text-zinc-100">
                                   Cube.js Query Emission vs. LLM Raw Numbers
                                 </td>
                                 <td className="py-2.5 text-zinc-700 dark:text-zinc-300">
@@ -363,7 +363,7 @@ async function CaseStudyContent({
                                 </td>
                               </tr>
                               <tr>
-                                <td className="py-2.5 font-bold text-amber-600 dark:text-amber-400">
+                                <td className="py-2.5 font-medium text-zinc-900 dark:text-zinc-100">
                                   sandbox=&quot;allow-scripts&quot; without allow-same-origin
                                 </td>
                                 <td className="py-2.5 text-zinc-700 dark:text-zinc-300">
@@ -374,7 +374,7 @@ async function CaseStudyContent({
                                 </td>
                               </tr>
                               <tr>
-                                <td className="py-2.5 font-bold text-emerald-600 dark:text-emerald-400">
+                                <td className="py-2.5 font-medium text-emerald-700 dark:text-emerald-400">
                                   Dual Allowlist (Host IPC + Backend Gateway)
                                 </td>
                                 <td className="py-2.5 text-zinc-700 dark:text-zinc-300">
@@ -390,17 +390,17 @@ async function CaseStudyContent({
                       </div>
 
                       {/* Production Security Pattern: Host IPC Proxy Contract */}
-                      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 shadow-xs space-y-3 font-sans">
+                      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 space-y-3 font-sans">
                         <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
-                          <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-800 dark:text-zinc-200">
-                            Production Security Pattern: Host IPC Proxy Contract
+                          <h4 className="text-xs font-mono font-medium text-zinc-900 dark:text-zinc-100">
+                            Host IPC Proxy Contract
                           </h4>
-                          <span className="text-[10px] font-mono text-zinc-500">
+                          <span className="text-[11px] font-mono text-zinc-500">
                             src/lib/genbi-ipc-bridge.ts
                           </span>
                         </div>
                         <p className="text-xs text-zinc-600 dark:text-zinc-400">
-                          When rendering LLM-generated dashboard HTML inside an isolated <code className="text-amber-600 dark:text-amber-400 font-mono">&lt;iframe&gt;</code>, direct network calls are blocked by opaque origin rules. The parent React application validates every incoming IPC message before proxying with credentials:
+                          When rendering LLM-generated dashboard HTML inside an isolated <code className="text-emerald-700 dark:text-emerald-400 font-mono">&lt;iframe&gt;</code>, direct network calls are blocked by opaque origin rules. The parent React application validates every incoming IPC message before proxying with credentials:
                         </p>
                         <div className="rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 p-3.5 font-mono text-[11px] text-zinc-800 dark:text-zinc-300 overflow-x-auto">
                           <pre className="leading-relaxed">
@@ -434,17 +434,17 @@ const res = await fetch(data.endpoint, {
                   {slug === "enterprise-hierarchical-state-engine" && (
                     <div className="space-y-4 font-mono text-xs">
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                        <div className="p-3.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-zinc-800 dark:text-zinc-300">
-                          <div className="text-emerald-600 dark:text-emerald-400 font-bold mb-1">1. Normalized byId Store</div>
-                          <div>Flattened relational entity records accessed in O(1) time</div>
+                        <div className="p-3.5 rounded-lg border border-emerald-500/30 bg-emerald-500/5 text-zinc-800 dark:text-zinc-300">
+                          <div className="text-emerald-700 dark:text-emerald-400 font-medium mb-1">1. Normalized byId Store</div>
+                          <div className="text-[11px] font-sans text-zinc-600 dark:text-zinc-400">Flattened relational entity records accessed in O(1) time</div>
                         </div>
-                        <div className="p-3.5 rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-zinc-800 dark:text-zinc-300">
-                          <div className="text-cyan-600 dark:text-cyan-400 font-bold mb-1">2. Optimistic Mutation Queue</div>
-                          <div>Reversible client transactions with automatic rollback on network drop</div>
+                        <div className="p-3.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 text-zinc-800 dark:text-zinc-300">
+                          <div className="text-zinc-950 dark:text-zinc-100 font-medium mb-1">2. Optimistic Mutation Queue</div>
+                          <div className="text-[11px] font-sans text-zinc-600 dark:text-zinc-400">Reversible client transactions with automatic rollback on network drop</div>
                         </div>
-                        <div className="p-3.5 rounded-lg border border-amber-500/30 bg-amber-500/10 text-zinc-800 dark:text-zinc-300">
-                          <div className="text-amber-600 dark:text-amber-400 font-bold mb-1">3. Cross-Platform Parity</div>
-                          <div>Shared serialization schemas between React web & Flutter mobile</div>
+                        <div className="p-3.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 text-zinc-800 dark:text-zinc-300">
+                          <div className="text-zinc-950 dark:text-zinc-100 font-medium mb-1">3. Cross-Platform Parity</div>
+                          <div className="text-[11px] font-sans text-zinc-600 dark:text-zinc-400">Shared serialization schemas between React web &amp; Flutter mobile</div>
                         </div>
                       </div>
 
@@ -460,15 +460,15 @@ const res = await fetch(data.endpoint, {
                 </div>
 
                 {/* Highlights List */}
-                <div className="space-y-2">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-zinc-500 font-semibold">
-                    Architectural Invariants & Design Principles
+                <div className="space-y-2.5">
+                  <h4 className="text-xs font-mono text-zinc-500 font-medium">
+                    Architectural Invariants &amp; Design Principles
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {study.architectureHighlights.map((highlight, index) => (
                       <div
                         key={index}
-                        className="rounded-lg border border-zinc-200 bg-zinc-50/80 p-3 text-xs text-zinc-700 dark:border-zinc-800/60 dark:bg-zinc-900/30 dark:text-zinc-300 flex items-start gap-2.5"
+                        className="rounded-lg border border-zinc-200 bg-zinc-50/70 p-3 text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/30 dark:text-zinc-300 flex items-start gap-2.5"
                       >
                         <Boxes className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                         <span>{highlight}</span>
@@ -482,16 +482,16 @@ const res = await fetch(data.endpoint, {
 
           {/* SECTION 3: Interactive PoC Sandbox */}
           <section id="demo" className="scroll-mt-24 space-y-6">
-            <Card className="bg-white border-zinc-200 shadow-sm dark:bg-zinc-900/40 dark:border-zinc-800/80 dark:shadow-none">
+            <Card className="bg-white border-zinc-200 dark:bg-zinc-900/40 dark:border-zinc-800 shadow-none">
               <CardHeader>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-4">
                   <div>
-                    <CardTitle className="text-lg">Interactive Case Study Sandbox</CardTitle>
+                    <CardTitle className="text-lg font-semibold">Interactive Case Study Sandbox</CardTitle>
                     <CardDescription className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
-                      Live client-side proof-of-concept simulating real production mechanics
+                      Live client-side proof-of-concept simulating production mechanics
                     </CardDescription>
                   </div>
-                  <Badge variant="outline" className="border-emerald-500/40 text-emerald-700 dark:text-emerald-300 font-mono text-[10px]">
+                  <Badge variant="outline" className="border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-mono text-[11px] shrink-0">
                     Interactive PoC
                   </Badge>
                 </div>
@@ -502,8 +502,8 @@ const res = await fetch(data.endpoint, {
                     <TipTapPlayground />
                     <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800">
                       <div className="mb-3">
-                        <span className="text-xs font-mono font-bold text-zinc-500 uppercase tracking-wider">
-                          Companion Simulator: Token & Bundle Benchmark Engine
+                        <span className="text-xs font-mono font-medium text-zinc-500">
+                          Companion Simulator: Token &amp; Bundle Benchmark Engine
                         </span>
                       </div>
                       <DesignSystemDemo />
@@ -515,8 +515,8 @@ const res = await fetch(data.endpoint, {
                     <GenBISimulator />
                     <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800">
                       <div className="mb-3">
-                        <span className="text-xs font-mono font-bold text-zinc-500 uppercase tracking-wider">
-                          Companion Simulator: Token Stream & Query Cache Engine
+                        <span className="text-xs font-mono font-medium text-zinc-500">
+                          Companion Simulator: Token Stream &amp; Query Cache Engine
                         </span>
                       </div>
                       <GenAiStreamDemo />
