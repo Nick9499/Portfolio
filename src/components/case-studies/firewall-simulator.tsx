@@ -15,8 +15,8 @@ import {
   AlertTriangle,
   Terminal,
 } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
+import { Badge as AstryxBadge } from "@astryxdesign/core/Badge"
+import { Button as AstryxButton } from "@astryxdesign/core/Button"
 
 interface LogEntry {
   timestamp: string
@@ -184,9 +184,7 @@ export function FirewallSimulator() {
             <span className="font-mono text-xs font-medium text-emerald-700 dark:text-emerald-400">
               Manifest V3 Security Harness
             </span>
-            <Badge variant="outline" className="text-[11px] border-zinc-200 dark:border-zinc-800 font-mono">
-              IPC Tester
-            </Badge>
+            <AstryxBadge variant="neutral" label="IPC Tester" />
           </div>
           <h3 className="text-base font-semibold text-zinc-950 dark:text-zinc-100 mt-1">
             Sandboxed IPC &amp; In-Browser API Firewall Simulator
@@ -197,26 +195,26 @@ export function FirewallSimulator() {
         </div>
 
         <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
-          <Button
+          <AstryxButton
             size="sm"
+            variant="primary"
             onClick={runSimulation}
-            disabled={isRunning}
-            className="h-9 px-4 text-xs font-medium gap-2 whitespace-nowrap shrink-0 bg-zinc-950 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors"
-          >
-            <Play className={`h-3.5 w-3.5 text-emerald-400 dark:text-emerald-600 shrink-0 ${isRunning ? "animate-spin" : ""}`} />
-            <span className="whitespace-nowrap">{isRunning ? "Simulating IPC..." : "Trigger IPC Pipeline"}</span>
-          </Button>
+            isDisabled={isRunning}
+            isLoading={isRunning}
+            label={isRunning ? "Simulating IPC..." : "Trigger IPC Pipeline"}
+            icon={<Play className="h-3.5 w-3.5" />}
+          />
 
-          <Button
-            variant="outline"
+          <AstryxButton
+            variant="secondary"
             size="sm"
+            isIconOnly
             onClick={resetSimulation}
-            disabled={isRunning || logs.length === 0}
-            className="h-9 w-9 p-0 shrink-0 border-zinc-300 dark:border-zinc-800"
-            title="Reset Simulation"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-          </Button>
+            isDisabled={isRunning || logs.length === 0}
+            label="Reset Simulation"
+            tooltip="Reset Simulation"
+            icon={<RotateCcw className="h-3.5 w-3.5" />}
+          />
         </div>
       </div>
 

@@ -2,8 +2,9 @@ import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import Link from "next/link"
 import { CASE_STUDIES_PLACEHOLDER } from "@/data/portfolio-data"
-import { Badge } from "@/components/ui/badge"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
+import { Badge as AstryxBadge } from "@astryxdesign/core/Badge"
+import { Card as AstryxCard } from "@astryxdesign/core/Card"
+import { Divider as AstryxDivider } from "@astryxdesign/core/Divider"
 import { CaseStudyNav } from "@/components/case-studies/case-study-nav"
 import { ProblemImpactSection } from "@/components/case-studies/problem-impact-section"
 import { DesignSystemDemo } from "@/components/demos/DesignSystemDemo"
@@ -119,9 +120,9 @@ async function CaseStudyContent({
             <Clock className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500 shrink-0" />
             <span>{study.timeline}</span>
           </span>
-          <Badge variant="outline" className="border-emerald-500/40 text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 text-[11px] ml-auto sm:ml-0 whitespace-nowrap shrink-0">
-            Architecture Case Study
-          </Badge>
+          <div className="ml-auto sm:ml-0">
+            <AstryxBadge variant="green" label="Architecture Case Study" />
+          </div>
         </div>
 
         <h1 className="text-xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 leading-tight">
@@ -134,13 +135,7 @@ async function CaseStudyContent({
 
         <div className="flex flex-wrap gap-1.5 pt-0.5">
           {study.tags.map((tag) => (
-            <Badge
-              key={tag}
-              variant="secondary"
-              className="bg-zinc-100 border border-zinc-200 text-zinc-700 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300 font-mono text-xs"
-            >
-              {tag}
-            </Badge>
+            <AstryxBadge key={tag} variant="neutral" label={tag} />
           ))}
         </div>
       </div>
@@ -165,21 +160,19 @@ async function CaseStudyContent({
 
           {/* SECTION 2: HLD / LLD Architecture */}
           <section id="architecture" className="scroll-mt-24 space-y-6">
-            <Card className="bg-white border-zinc-200 dark:bg-zinc-900/40 dark:border-zinc-800 shadow-none">
-              <CardHeader>
+            <AstryxCard variant="default" padding={6} width="100%">
+              <div className="space-y-6">
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <CardTitle className="text-lg font-semibold">System Design Specifications (HLD / LLD)</CardTitle>
-                    <CardDescription className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+                    <h2 className="text-lg font-semibold">System Design Specifications (HLD / LLD)</h2>
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
                       Structural topology, isolation boundaries, and runtime state flow
-                    </CardDescription>
+                    </p>
                   </div>
-                  <Badge variant="outline" className="border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 font-mono text-[11px] shrink-0">
-                    System Architecture
-                  </Badge>
+                  <AstryxBadge variant="neutral" label="System Architecture" />
                 </div>
-              </CardHeader>
-              <CardContent className="space-y-6">
+                <AstryxDivider variant="subtle" />
+                <div className="space-y-6">
                 {/* Visual Architecture Diagram Box */}
                 <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-6 space-y-4 dark:border-zinc-800 dark:bg-zinc-950">
                   <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3">
@@ -479,27 +472,26 @@ const res = await fetch(data.endpoint, {
                     ))}
                   </div>
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+              </div>
+            </AstryxCard>
           </section>
 
           {/* SECTION 3: Interactive PoC Sandbox */}
           <section id="demo" className="scroll-mt-24 space-y-6">
-            <Card className="bg-white border-zinc-200 dark:bg-zinc-900/40 dark:border-zinc-800 shadow-none">
-              <CardHeader>
+            <AstryxCard variant="default" padding={6} width="100%">
+              <div className="space-y-6">
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <CardTitle className="text-lg font-semibold">Interactive Case Study Sandbox</CardTitle>
-                    <CardDescription className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+                    <h2 className="text-lg font-semibold">Interactive Case Study Sandbox</h2>
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
                       Live client-side proof-of-concept simulating production mechanics
-                    </CardDescription>
+                    </p>
                   </div>
-                  <Badge variant="outline" className="border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-mono text-[11px] shrink-0">
-                    Interactive PoC
-                  </Badge>
+                  <AstryxBadge variant="green" label="Interactive PoC" />
                 </div>
-              </CardHeader>
-              <CardContent>
+                <AstryxDivider variant="subtle" />
+                <div>
                 {slug === "multi-app-design-system-migration" && (
                   <div className="space-y-8">
                     <TipTapPlayground />
@@ -528,8 +520,9 @@ const res = await fetch(data.endpoint, {
                 )}
                 {slug === "enterprise-hierarchical-state-engine" && <HierarchyStateDemo />}
                 {slug === "chrome-extension-architecture" && <FirewallSimulator />}
-              </CardContent>
-            </Card>
+                </div>
+              </div>
+            </AstryxCard>
           </section>
         </div>
       </div>

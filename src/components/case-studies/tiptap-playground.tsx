@@ -20,13 +20,8 @@ import {
   ExternalLink,
   X,
 } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
+import { Badge as AstryxBadge } from "@astryxdesign/core/Badge"
+import { Tooltip as AstryxTooltip } from "@astryxdesign/core/Tooltip"
 
 interface TeamMember {
   id: string
@@ -968,7 +963,6 @@ export function TipTapPlayground() {
   )
 
   return (
-    <TooltipProvider delayDuration={150}>
       <div className="space-y-6">
         {/* Top Comparison Toggle Bar */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50">
@@ -977,9 +971,7 @@ export function TipTapPlayground() {
               <span className="font-mono text-xs font-medium text-emerald-700 dark:text-emerald-400">
                 Rich Text Engine Architecture
               </span>
-              <Badge variant="outline" className="text-[11px] border-zinc-200 dark:border-zinc-800 font-mono">
-                TipTap Canvas
-              </Badge>
+              <AstryxBadge variant="neutral" label="TipTap Canvas" />
             </div>
             <h3 className="text-base font-semibold text-zinc-950 dark:text-zinc-100 mt-1">
               Headless TipTap (ProseMirror) vs Legacy Quill
@@ -1060,183 +1052,156 @@ export function TipTapPlayground() {
 
         {/* Unified Rich Text Editor Container */}
         <div className="relative rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 overflow-hidden shadow-md transition-colors">
-          {/* Toolbar with shadcn Tooltips */}
+          {/* Toolbar with Astryx Tooltips */}
           <div className="flex flex-wrap items-center gap-1 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/90 dark:bg-zinc-900/60 p-2 text-xs">
             {/* Bold */}
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => formatText("bold")}
-                  className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
-                  aria-label="Bold"
-                >
-                  <Bold className="w-4 h-4" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">Bold (Ctrl+B)</TooltipContent>
-            </Tooltip>
+            <AstryxTooltip content="Bold (Ctrl+B)" placement="below" delay={150}>
+              <button
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => formatText("bold")}
+                className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
+                aria-label="Bold"
+              >
+                <Bold className="w-4 h-4" />
+              </button>
+            </AstryxTooltip>
 
             {/* Italic */}
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => formatText("italic")}
-                  className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
-                  aria-label="Italic"
-                >
-                  <Italic className="w-4 h-4" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">Italic (Ctrl+I)</TooltipContent>
-            </Tooltip>
+            <AstryxTooltip content="Italic (Ctrl+I)" placement="below" delay={150}>
+              <button
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => formatText("italic")}
+                className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
+                aria-label="Italic"
+              >
+                <Italic className="w-4 h-4" />
+              </button>
+            </AstryxTooltip>
 
             {/* Strikethrough */}
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => formatText("strikeThrough")}
-                  className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
-                  aria-label="Strikethrough"
-                >
-                  <Strikethrough className="w-4 h-4" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">Strikethrough</TooltipContent>
-            </Tooltip>
+            <AstryxTooltip content="Strikethrough" placement="below" delay={150}>
+              <button
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => formatText("strikeThrough")}
+                className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
+                aria-label="Strikethrough"
+              >
+                <Strikethrough className="w-4 h-4" />
+              </button>
+            </AstryxTooltip>
 
             {/* Inline Code */}
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => {
-                    const sel = window.getSelection()?.toString() || "code"
-                    insertHtmlAtCursor(
-                      `<code style="background: rgba(14, 165, 233, 0.1); color: #0284c7; padding: 0.1rem 0.35rem; border-radius: 0.25rem; font-family: monospace; font-size: 0.8em;">${sel}</code>&nbsp;`
-                    )
-                  }}
-                  className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
-                  aria-label="Inline Code"
-                >
-                  <Code className="w-4 h-4" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">Inline Code (`code`)</TooltipContent>
-            </Tooltip>
+            <AstryxTooltip content="Inline Code (`code`)" placement="below" delay={150}>
+              <button
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => {
+                  const sel = window.getSelection()?.toString() || "code"
+                  insertHtmlAtCursor(
+                    `<code style="background: rgba(14, 165, 233, 0.1); color: #0284c7; padding: 0.1rem 0.35rem; border-radius: 0.25rem; font-family: monospace; font-size: 0.8em;">${sel}</code>&nbsp;`
+                  )
+                }}
+                className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
+                aria-label="Inline Code"
+              >
+                <Code className="w-4 h-4" />
+              </button>
+            </AstryxTooltip>
 
             <div className="h-4 w-px bg-zinc-300 dark:bg-zinc-800 mx-1.5" />
 
             {/* Bullet List */}
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={handleInsertBulletList}
-                  className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
-                  aria-label="Bullet List"
-                >
-                  <List className="w-4 h-4" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">Bullet List (•)</TooltipContent>
-            </Tooltip>
+            <AstryxTooltip content="Bullet List (•)" placement="below" delay={150}>
+              <button
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={handleInsertBulletList}
+                className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
+                aria-label="Bullet List"
+              >
+                <List className="w-4 h-4" />
+              </button>
+            </AstryxTooltip>
 
             {/* Ordered List */}
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={handleInsertNumberedList}
-                  className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
-                  aria-label="Numbered List"
-                >
-                  <ListOrdered className="w-4 h-4" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">Numbered List (1.)</TooltipContent>
-            </Tooltip>
+            <AstryxTooltip content="Numbered List (1.)" placement="below" delay={150}>
+              <button
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={handleInsertNumberedList}
+                className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
+                aria-label="Numbered List"
+              >
+                <ListOrdered className="w-4 h-4" />
+              </button>
+            </AstryxTooltip>
 
             {/* Checklist */}
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={handleInsertChecklist}
-                  className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
-                  aria-label="Task Checklist"
-                >
-                  <CheckSquare className="w-4 h-4" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">Task Checklist ([ ])</TooltipContent>
-            </Tooltip>
+            <AstryxTooltip content="Task Checklist ([ ])" placement="below" delay={150}>
+              <button
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={handleInsertChecklist}
+                className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors"
+                aria-label="Task Checklist"
+              >
+                <CheckSquare className="w-4 h-4" />
+              </button>
+            </AstryxTooltip>
 
             <div className="h-4 w-px bg-zinc-300 dark:bg-zinc-800 mx-1.5" />
 
             {/* Mention Member (@) Button */}
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  ref={mentionTriggerRef}
-                  type="button"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => {
-                    saveCurrentRange()
-                    setShowMentionPopover(!showMentionPopover)
-                    setSelectedMentionIndex(0)
-                    setShowSlashPopover(false)
-                    setMentionSearch("")
-                  }}
-                  className={`flex items-center gap-1 px-2 py-1 rounded text-xs transition-colors cursor-pointer ${
-                    showMentionPopover
-                      ? "bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 font-medium"
-                      : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800"
-                  }`}
-                  aria-label="Mention Member"
-                >
-                  <AtSign className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                  <span className="font-mono text-[11px]">@mention</span>
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">Mention Teammate (@)</TooltipContent>
-            </Tooltip>
+            <AstryxTooltip content="Mention Teammate (@)" placement="below" delay={150}>
+              <button
+                ref={mentionTriggerRef}
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => {
+                  saveCurrentRange()
+                  setShowMentionPopover(!showMentionPopover)
+                  setSelectedMentionIndex(0)
+                  setShowSlashPopover(false)
+                  setMentionSearch("")
+                }}
+                className={`flex items-center gap-1 px-2 py-1 rounded text-xs transition-colors cursor-pointer ${
+                  showMentionPopover
+                    ? "bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 font-medium"
+                    : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800"
+                }`}
+                aria-label="Mention Member"
+              >
+                <AtSign className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                <span className="font-mono text-[11px]">@mention</span>
+              </button>
+            </AstryxTooltip>
 
             {/* Slash Commands (/) Button */}
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  ref={slashTriggerRef}
-                  type="button"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => {
-                    saveCurrentRange()
-                    setShowSlashPopover(!showSlashPopover)
-                    setSelectedSlashIndex(0)
-                    setShowMentionPopover(false)
-                  }}
-                  className={`flex items-center gap-1 px-2 py-1 rounded text-xs transition-colors cursor-pointer ${
-                    showSlashPopover
-                      ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 font-medium"
-                      : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800"
-                  }`}
-                  aria-label="Block Commands"
-                >
-                  <Command className="w-3.5 h-3.5 text-zinc-600 dark:text-zinc-400" />
-                  <span className="font-mono text-[11px]">/ commands</span>
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">Block Commands (/)</TooltipContent>
-            </Tooltip>
+            <AstryxTooltip content="Block Commands (/)" placement="below" delay={150}>
+              <button
+                ref={slashTriggerRef}
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => {
+                  saveCurrentRange()
+                  setShowSlashPopover(!showSlashPopover)
+                  setSelectedSlashIndex(0)
+                  setShowMentionPopover(false)
+                }}
+                className={`flex items-center gap-1 px-2 py-1 rounded text-xs transition-colors cursor-pointer ${
+                  showSlashPopover
+                    ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 font-medium"
+                    : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800"
+                }`}
+                aria-label="Block Commands"
+              >
+                <Command className="w-3.5 h-3.5 text-zinc-600 dark:text-zinc-400" />
+                <span className="font-mono text-[11px]">/ commands</span>
+              </button>
+            </AstryxTooltip>
 
             <div className="ml-auto flex items-center gap-2">
               <span className="text-[11px] font-mono px-2 py-0.5 rounded border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400">
@@ -1549,6 +1514,5 @@ export function TipTapPlayground() {
           </div>
         </div>
       </div>
-    </TooltipProvider>
   )
 }

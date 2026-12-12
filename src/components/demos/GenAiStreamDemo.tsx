@@ -1,8 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
+import { Button as AstryxButton } from "@astryxdesign/core/Button"
+import { Badge as AstryxBadge } from "@astryxdesign/core/Badge"
 import { BarChart3, Bot, Play, RotateCcw } from "lucide-react"
 import { useTheme } from "@/components/theme/ThemeProvider"
 import {
@@ -147,18 +147,10 @@ export function GenAiStreamDemo() {
               <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
                 AI Document Stream Orchestrator
               </span>
-              <Badge
-                variant="outline"
-                className={`text-[10px] uppercase font-mono ${
-                  cacheStatus === "fetching"
-                    ? "border-zinc-300 text-zinc-700 bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:bg-zinc-800"
-                    : cacheStatus === "fresh"
-                    ? "border-emerald-500/40 text-emerald-700 bg-emerald-50 dark:text-emerald-300 dark:bg-emerald-500/10"
-                    : "border-zinc-300 text-zinc-600 dark:border-zinc-700 dark:text-zinc-400"
-                }`}
-              >
-                TanStack Query: {cacheStatus}
-              </Badge>
+              <AstryxBadge
+                variant={cacheStatus === "fresh" ? "green" : "neutral"}
+                label={`TanStack Query: ${cacheStatus}`}
+              />
             </div>
             <span className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-tight">
               Simulating Server-Sent Events (SSE) token pipeline with optimistic state caching
@@ -168,28 +160,26 @@ export function GenAiStreamDemo() {
 
         <div className="flex items-center gap-2 shrink-0">
           {/* Outline Button for Simulate Stream */}
-          <Button
+          <AstryxButton
             size="sm"
-            variant="outline"
+            variant="secondary"
             onClick={startStream}
-            disabled={isStreaming}
-            className="whitespace-nowrap shrink-0 justify-center border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 font-semibold text-xs h-8 px-3.5 gap-1.5 shadow-xs cursor-pointer disabled:opacity-50"
-          >
-            <Play className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 fill-current" />
-            <span className="whitespace-nowrap">{isStreaming ? "Streaming..." : "Simulate Stream"}</span>
-          </Button>
+            isDisabled={isStreaming}
+            isLoading={isStreaming}
+            label={isStreaming ? "Streaming..." : "Simulate Stream"}
+            icon={<Play className="h-3.5 w-3.5" />}
+          />
 
           {/* Ghost Icon Button for Retry / Reset */}
-          <Button
+          <AstryxButton
             size="sm"
             variant="ghost"
+            isIconOnly
             onClick={resetStream}
-            className="h-8 w-8 p-0 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 hover:bg-zinc-200/60 dark:hover:bg-zinc-800/70 shrink-0 cursor-pointer rounded-lg"
-            title="Reset Stream"
-            aria-label="Reset Stream"
-          >
-            <RotateCcw className="h-3.5 w-3.5 shrink-0" />
-          </Button>
+            tooltip="Reset Stream"
+            label="Reset Stream"
+            icon={<RotateCcw className="h-3.5 w-3.5" />}
+          />
         </div>
       </div>
 

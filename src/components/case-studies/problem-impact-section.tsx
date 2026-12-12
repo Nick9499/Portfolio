@@ -13,7 +13,8 @@ import {
   Clock,
   Laptop,
 } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
+import { Badge as AstryxBadge } from "@astryxdesign/core/Badge"
+import { Card as AstryxCard } from "@astryxdesign/core/Card"
 import { HairlineCaseStudyFigure } from "@/components/visuals/HairlineCaseStudyFigure"
 
 interface StatMetric {
@@ -281,46 +282,43 @@ export function ProblemImpactSection({ slug, title }: ProblemImpactProps) {
 
   if (!spec) {
     return (
-      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-5 sm:p-6 space-y-3">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-mono font-medium text-emerald-700 dark:text-emerald-400">
-            Architectural Outcome
-          </span>
-          <Badge variant="outline" className="border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 text-[11px] font-mono">
-            Production Architecture
-          </Badge>
+      <AstryxCard variant="default" padding={6} width="100%">
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-mono font-medium text-emerald-700 dark:text-emerald-400">
+              Architectural Outcome
+            </span>
+            <AstryxBadge variant="neutral" label="Production Architecture" />
+          </div>
+          <p className="text-sm sm:text-base text-zinc-900 dark:text-zinc-100 leading-relaxed font-medium">
+            {title}
+          </p>
         </div>
-        <p className="text-sm sm:text-base text-zinc-900 dark:text-zinc-100 leading-relaxed font-medium">
-          {title}
-        </p>
-      </div>
+      </AstryxCard>
     )
   }
 
   return (
     <div className="space-y-8 font-sans">
       {/* Problem Statement Card */}
-      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-5 sm:p-6 space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-mono font-medium text-emerald-700 dark:text-emerald-400">
-            Problem Statement &amp; Scope
-          </span>
-          <Badge
-            variant="outline"
-            className="border-emerald-500/30 text-emerald-700 dark:text-emerald-300 bg-emerald-500/5 text-[11px] font-mono shrink-0"
-          >
-            {spec.badge}
-          </Badge>
+      <AstryxCard variant="default" padding={6} width="100%">
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-mono font-medium text-emerald-700 dark:text-emerald-400">
+              Problem Statement &amp; Scope
+            </span>
+            <AstryxBadge variant="green" label={spec.badge} />
+          </div>
+
+          <h3 className="text-base sm:text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 leading-snug">
+            {spec.headline}
+          </h3>
+
+          <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            {spec.summary}
+          </p>
         </div>
-
-        <h3 className="text-base sm:text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 leading-snug">
-          {spec.headline}
-        </h3>
-
-        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-          {spec.summary}
-        </p>
-      </div>
+      </AstryxCard>
 
       {/* Metrics Grid */}
       <div>

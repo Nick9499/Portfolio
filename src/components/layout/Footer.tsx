@@ -66,6 +66,14 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link
+                  href="/astryx"
+                  className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
+                >
+                  Astryx UI Lab
+                </Link>
+              </li>
+              <li>
                 <a
                   href="/Subhajit_Sarkar_Resume.pdf"
                   target="_blank"
@@ -110,7 +118,7 @@ export function Footer() {
           <div className="flex items-center justify-center sm:justify-start gap-2">
             <Terminal className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <span>
-              Next.js App Router • Tailwind CSS • ReactFlow
+              Next.js App Router • Astryx UI (StyleX) • ReactFlow
             </span>
           </div>
           <div>

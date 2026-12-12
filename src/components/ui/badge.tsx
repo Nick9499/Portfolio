@@ -8,15 +8,19 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          "border-transparent bg-zinc-800 text-zinc-100 hover:bg-zinc-700",
+          "border-transparent bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-900",
         secondary:
-          "border-transparent bg-zinc-800/80 text-zinc-300 hover:bg-zinc-800",
+          "border-zinc-200 bg-zinc-100 text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300",
         destructive:
-          "border-transparent bg-red-900/60 text-red-200 hover:bg-red-900/80",
-        outline: "text-zinc-300 border-zinc-800 hover:bg-zinc-900",
-        accent: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
-        amber: "border-amber-500/30 bg-amber-500/10 text-amber-300",
-        cyan: "border-cyan-500/30 bg-cyan-500/10 text-cyan-300",
+          "border-transparent bg-red-100 text-red-800 dark:bg-red-900/60 dark:text-red-200",
+        outline:
+          "border-zinc-200 text-zinc-700 dark:border-zinc-800 dark:text-zinc-300",
+        accent:
+          "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+        amber:
+          "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300",
+        cyan:
+          "border-cyan-500/30 bg-cyan-500/10 text-cyan-800 dark:text-cyan-300",
       },
     },
     defaultVariants: {

@@ -1,8 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Badge as AstryxBadge } from "@astryxdesign/core/Badge"
+import { Button as AstryxButton } from "@astryxdesign/core/Button"
 import { Flame, Gauge, RefreshCw, Zap } from "lucide-react"
 
 export function DesignSystemDemo() {
@@ -91,16 +91,15 @@ export function DesignSystemDemo() {
             ))}
           </div>
 
-          <Button
+          <AstryxButton
             size="sm"
-            variant="outline"
+            variant="secondary"
             onClick={runBenchmark}
-            disabled={isSimulating}
-            className="border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 text-xs h-7 gap-1 cursor-pointer"
-          >
-            <RefreshCw className={`h-3 w-3 ${isSimulating ? "animate-spin" : ""}`} />
-            <span>Benchmark</span>
-          </Button>
+            isDisabled={isSimulating}
+            isLoading={isSimulating}
+            label="Benchmark"
+            icon={<RefreshCw className="h-3 w-3" />}
+          />
         </div>
       </div>
 
@@ -163,9 +162,10 @@ export function DesignSystemDemo() {
               Simulated under {activeSystem === "tailwind" ? "Tailwind CSS Token System" : "Legacy Material-UI v4 Theme"}
             </p>
           </div>
-          <Badge variant="outline" className={currentTheme.accent}>
-            Active Theme: {activeTheme}
-          </Badge>
+          <AstryxBadge
+            variant={activeTheme === "emerald" ? "green" : "neutral"}
+            label={`Active Theme: ${activeTheme}`}
+          />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

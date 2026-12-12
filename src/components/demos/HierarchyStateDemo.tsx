@@ -1,8 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Badge as AstryxBadge } from "@astryxdesign/core/Badge"
+import { Button as AstryxButton } from "@astryxdesign/core/Button"
 import { ChevronRight, ChevronDown, CheckSquare, Square, Layers, Zap } from "lucide-react"
 
 interface TaskNode {
@@ -217,9 +217,7 @@ export function HierarchyStateDemo() {
               <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-200">
                 Normalized State Store (Normalized by ID)
               </span>
-              <Badge variant="outline" className="border-emerald-500/40 text-emerald-700 bg-emerald-50 dark:text-emerald-300 dark:bg-emerald-500/10 text-[10px] font-mono">
-                O(1) Mutations
-              </Badge>
+              <AstryxBadge variant="green" label="O(1) Mutations" />
             </div>
             <span className="text-[11px] text-zinc-600 dark:text-zinc-400">
               Mutating child node updates only target ID slice — 0 cascading subtree re-renders
@@ -229,13 +227,12 @@ export function HierarchyStateDemo() {
 
         <div className="flex items-center gap-2">
           {selectedIds.length > 0 && (
-            <Button
+            <AstryxButton
               size="sm"
+              variant="primary"
               onClick={batchMarkDone}
-              className="bg-emerald-600 text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400 font-semibold text-xs h-8 shadow-sm"
-            >
-              Mark Selected Done ({selectedIds.length})
-            </Button>
+              label={`Mark Selected Done (${selectedIds.length})`}
+            />
           )}
           <div className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-xs font-mono text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 shadow-sm dark:shadow-none">
             Mutations: <span className="text-emerald-600 dark:text-emerald-400 font-bold">{mutationCount}</span>

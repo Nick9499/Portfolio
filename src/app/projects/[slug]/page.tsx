@@ -2,9 +2,10 @@ import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import Link from "next/link"
 import { PERSONAL_PROJECTS_DATA } from "@/data/portfolio-data"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge as AstryxBadge } from "@astryxdesign/core/Badge"
+import { Button as AstryxButton } from "@astryxdesign/core/Button"
+import { Card as AstryxCard } from "@astryxdesign/core/Card"
+import { Divider as AstryxDivider } from "@astryxdesign/core/Divider"
 import { CaseStudyNav, type SectionItem } from "@/components/case-studies/case-study-nav"
 import { SearchyArchitectureFlow } from "@/components/projects/searchy-architecture-flow"
 import { SearchySpecExplorer } from "@/components/projects/searchy-spec-explorer"
@@ -119,12 +120,9 @@ async function ProjectContent({
           <span className="text-zinc-700 dark:text-zinc-300">
             {project.status}
           </span>
-          <Badge
-            variant="outline"
-            className="border-emerald-500/30 text-emerald-700 dark:text-emerald-300 bg-emerald-500/5 text-[11px] ml-auto sm:ml-0 whitespace-nowrap shrink-0"
-          >
-            Full-Stack Personal Build
-          </Badge>
+          <div className="ml-auto sm:ml-0">
+            <AstryxBadge variant="green" label="Full-Stack Personal Build" />
+          </div>
         </div>
 
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
@@ -138,58 +136,38 @@ async function ProjectContent({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <Button
+            <AstryxButton
               size="sm"
-              asChild
-              className="h-8 px-3.5 bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 font-mono text-xs whitespace-nowrap shrink-0"
-            >
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5"
-              >
-                <Globe className="h-3.5 w-3.5 text-emerald-400 dark:text-emerald-600" />
-                <span>Live App</span>
-                <ExternalLink className="h-3 w-3 opacity-70" />
-              </a>
-            </Button>
+              variant="primary"
+              label="Live App"
+              icon={<Globe className="h-3.5 w-3.5" />}
+              endContent={<ExternalLink className="h-3 w-3 opacity-70" />}
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            />
 
-            <Button
+            <AstryxButton
               size="sm"
-              variant="outline"
-              asChild
-              className="h-8 px-3 border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900 font-mono text-xs whitespace-nowrap shrink-0"
-            >
-              <a
-                href={project.frontendRepo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1"
-              >
-                <FolderGit2 className="h-3.5 w-3.5" />
-                <span>Frontend</span>
-                <ArrowUpRight className="h-3 w-3 opacity-60" />
-              </a>
-            </Button>
+              variant="secondary"
+              label="Frontend"
+              icon={<FolderGit2 className="h-3.5 w-3.5" />}
+              endContent={<ArrowUpRight className="h-3 w-3 opacity-60" />}
+              href={project.frontendRepo}
+              target="_blank"
+              rel="noopener noreferrer"
+            />
 
-            <Button
+            <AstryxButton
               size="sm"
-              variant="outline"
-              asChild
-              className="h-8 px-3 border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900 font-mono text-xs whitespace-nowrap shrink-0"
-            >
-              <a
-                href={project.backendRepo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1"
-              >
-                <FolderGit2 className="h-3.5 w-3.5" />
-                <span>Backend</span>
-                <ArrowUpRight className="h-3 w-3 opacity-60" />
-              </a>
-            </Button>
+              variant="secondary"
+              label="Backend"
+              icon={<FolderGit2 className="h-3.5 w-3.5" />}
+              endContent={<ArrowUpRight className="h-3 w-3 opacity-60" />}
+              href={project.backendRepo}
+              target="_blank"
+              rel="noopener noreferrer"
+            />
           </div>
         </div>
       </div>
@@ -205,109 +183,87 @@ async function ProjectContent({
           {/* SECTION 1: Overview & Full-Stack Capabilities */}
           <section id="overview" className="scroll-mt-24 space-y-6">
             {/* Problem & Product Statement Card */}
-            <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-5 sm:p-6 space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-medium text-emerald-700 dark:text-emerald-400">
-                  Full-Stack Product Scope
-                </span>
-                <Badge
-                  variant="outline"
-                  className="border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 text-[11px] font-mono"
-                >
-                  Open-Source Architecture
-                </Badge>
+            <AstryxCard variant="default" padding={6} width="100%">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-mono font-medium text-emerald-700 dark:text-emerald-400">
+                    Full-Stack Product Scope
+                  </span>
+                  <AstryxBadge variant="neutral" label="Open-Source Architecture" />
+                </div>
+
+                <h2 className="text-base sm:text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-100 leading-snug">
+                  Building a multi-tenant AI workspace and cloud drive on a single AWS EC2 t3.micro + Vercel Edge setup without managed PaaS overhead.
+                </h2>
+
+                <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  Searchy pairs a <span className="text-zinc-900 dark:text-zinc-100 font-medium">React 19 + TanStack Router SPA</span> on Vercel with a <span className="text-zinc-900 dark:text-zinc-100 font-medium">Node 24 + Express 5 + Drizzle + BullMQ backend</span> on AWS EC2. Files live in <span className="text-zinc-900 dark:text-zinc-100 font-medium">AWS S3</span>, TLS terminates at <span className="text-zinc-900 dark:text-zinc-100 font-medium">Caddy 2</span>, and OAuth/runtime secrets are protected by <span className="text-zinc-900 dark:text-zinc-100 font-medium">OpenBao Transit &amp; KV v2</span>.
+                </p>
               </div>
-
-              <h2 className="text-base sm:text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-100 leading-snug">
-                Building a multi-tenant AI workspace and cloud drive on a single AWS EC2 t3.micro + Vercel Edge setup without managed PaaS overhead.
-              </h2>
-
-              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                Searchy pairs a <span className="text-zinc-900 dark:text-zinc-100 font-medium">React 19 + TanStack Router SPA</span> on Vercel with a <span className="text-zinc-900 dark:text-zinc-100 font-medium">Node 24 + Express 5 + Drizzle + BullMQ backend</span> on AWS EC2. Files live in <span className="text-zinc-900 dark:text-zinc-100 font-medium">AWS S3</span>, TLS terminates at <span className="text-zinc-900 dark:text-zinc-100 font-medium">Caddy 2</span>, and OAuth/runtime secrets are protected by <span className="text-zinc-900 dark:text-zinc-100 font-medium">OpenBao Transit &amp; KV v2</span>.
-              </p>
-            </div>
+            </AstryxCard>
 
             {/* Key Infrastructure Stats */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
               {project.metrics.map((m) => (
-                <div
-                  key={m.label}
-                  className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-4 sm:p-5 flex flex-col justify-between"
-                >
-                  <div className="text-[11px] font-mono text-zinc-500 mb-2">
-                    {m.label}
+                <AstryxCard key={m.label} variant="default" padding={5} width="100%">
+                  <div className="flex flex-col justify-between h-full">
+                    <div className="text-[11px] font-mono text-zinc-500 mb-2">
+                      {m.label}
+                    </div>
+                    <div className="text-xl sm:text-2xl font-semibold tracking-tight tabular-nums text-zinc-950 dark:text-zinc-100 font-mono">
+                      {m.value}
+                    </div>
+                    <div className="text-xs text-emerald-700 dark:text-emerald-400 mt-1">
+                      {m.detail}
+                    </div>
                   </div>
-                  <div className="text-xl sm:text-2xl font-semibold tracking-tight tabular-nums text-zinc-950 dark:text-zinc-100 font-mono">
-                    {m.value}
-                  </div>
-                  <div className="text-xs text-emerald-700 dark:text-emerald-400 mt-1">
-                    {m.detail}
-                  </div>
-                </div>
+                </AstryxCard>
               ))}
             </div>
 
             {/* Three-Column Stack Breakdown */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <Card className="bg-white border-zinc-200 dark:bg-zinc-900/40 dark:border-zinc-800/80 shadow-xs">
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-sm flex items-center gap-2 font-mono">
+              <AstryxCard variant="default" padding={5} width="100%">
+                <div className="space-y-3">
+                  <div className="text-sm flex items-center gap-2 font-mono font-semibold">
                     <Layers className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                     <span>Frontend (Vercel)</span>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex flex-wrap gap-1.5">
-                  {project.stack.frontend.map((tech) => (
-                    <Badge
-                      key={tech}
-                      variant="secondary"
-                      className="bg-zinc-100 border border-zinc-200 text-zinc-800 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300 font-mono text-[11px]"
-                    >
-                      {tech}
-                    </Badge>
-                  ))}
-                </CardContent>
-              </Card>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.stack.frontend.map((tech) => (
+                      <AstryxBadge key={tech} variant="neutral" label={tech} />
+                    ))}
+                  </div>
+                </div>
+              </AstryxCard>
 
-              <Card className="bg-white border-zinc-200 dark:bg-zinc-900/40 dark:border-zinc-800/80 shadow-xs">
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-sm flex items-center gap-2 font-mono">
+              <AstryxCard variant="default" padding={5} width="100%">
+                <div className="space-y-3">
+                  <div className="text-sm flex items-center gap-2 font-mono font-semibold">
                     <Server className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                     <span>Backend Engine</span>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex flex-wrap gap-1.5">
-                  {project.stack.backend.map((tech) => (
-                    <Badge
-                      key={tech}
-                      variant="secondary"
-                      className="bg-zinc-100 border border-zinc-200 text-zinc-800 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300 font-mono text-[11px]"
-                    >
-                      {tech}
-                    </Badge>
-                  ))}
-                </CardContent>
-              </Card>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.stack.backend.map((tech) => (
+                      <AstryxBadge key={tech} variant="neutral" label={tech} />
+                    ))}
+                  </div>
+                </div>
+              </AstryxCard>
 
-              <Card className="bg-white border-zinc-200 dark:bg-zinc-900/40 dark:border-zinc-800/80 shadow-xs">
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-sm flex items-center gap-2 font-mono">
+              <AstryxCard variant="default" padding={5} width="100%">
+                <div className="space-y-3">
+                  <div className="text-sm flex items-center gap-2 font-mono font-semibold">
                     <Cloud className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                     <span>AWS &amp; DevOps</span>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex flex-wrap gap-1.5">
-                  {project.stack.infra.map((tech) => (
-                    <Badge
-                      key={tech}
-                      variant="secondary"
-                      className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-mono text-[11px]"
-                    >
-                      {tech}
-                    </Badge>
-                  ))}
-                </CardContent>
-              </Card>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.stack.infra.map((tech) => (
+                      <AstryxBadge key={tech} variant="green" label={tech} />
+                    ))}
+                  </div>
+                </div>
+              </AstryxCard>
             </div>
 
             {/* Interactive Hairline 4-Tier AWS + Vercel Layer Stack */}
@@ -316,79 +272,75 @@ async function ProjectContent({
 
           {/* SECTION 2: AWS & Full-Stack HLD */}
           <section id="architecture" className="scroll-mt-24 space-y-6">
-            <Card className="bg-white border-zinc-200 shadow-sm dark:bg-zinc-900/40 dark:border-zinc-800/80 dark:shadow-none">
-              <CardHeader>
+            <AstryxCard variant="default" elevation="low" padding={6} width="100%">
+              <div className="space-y-6">
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <CardTitle className="text-lg">Full-Stack &amp; AWS Cloud Architecture (HLD)</CardTitle>
-                    <CardDescription className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+                    <h2 className="text-lg font-semibold">Full-Stack &amp; AWS Cloud Architecture (HLD)</h2>
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
                       Edge rewrites on Vercel, Caddy TLS proxy on AWS EC2 t3.micro, OpenBao Vault, S3 object storage, and BullMQ background queues
-                    </CardDescription>
-                  </div>
-                  <Badge variant="outline" className="border-emerald-500/40 text-emerald-700 dark:text-emerald-300 font-mono text-[10px] shrink-0">
-                    AWS + Vercel
-                  </Badge>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-5 sm:p-6 space-y-4 dark:border-zinc-800 dark:bg-zinc-950">
-                  <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3">
-                    <div className="flex items-center gap-2 text-xs font-mono text-zinc-800 dark:text-zinc-300 font-semibold">
-                      <Workflow className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                      <span>Production Request &amp; Infra Graph</span>
-                    </div>
-                    <span className="text-[11px] font-mono text-zinc-500">Live Architecture</span>
-                  </div>
-
-                  <SearchyArchitectureFlow />
-                </div>
-
-                {/* Security & Vault Invariants */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                  <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/40 p-4 space-y-1.5">
-                    <div className="flex items-center gap-2 font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">
-                      <KeyRound className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                      <span>OpenBao AppRole &amp; Transit Encryption</span>
-                    </div>
-                    <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                      Express authenticates to OpenBao via AppRole (<code className="font-mono text-emerald-600 dark:text-emerald-400">1h</code> TTL) with least-privilege policy access to <code className="font-mono">secret/data/searchy*</code> and encrypts third-party OAuth tokens using <code className="font-mono">transit/encrypt/searchy-app-key</code>.
                     </p>
                   </div>
-
-                  <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/40 p-4 space-y-1.5">
-                    <div className="flex items-center gap-2 font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">
-                      <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                      <span>Edge Bot Defense &amp; Auth Hardening</span>
+                  <AstryxBadge variant="green" label="AWS + Vercel" />
+                </div>
+                <AstryxDivider variant="subtle" />
+                <div className="space-y-6">
+                  <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-5 sm:p-6 space-y-4 dark:border-zinc-800 dark:bg-zinc-950">
+                    <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3">
+                      <div className="flex items-center gap-2 text-xs font-mono text-zinc-800 dark:text-zinc-300 font-semibold">
+                        <Workflow className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                        <span>Production Request &amp; Infra Graph</span>
+                      </div>
+                      <span className="text-[11px] font-mono text-zinc-500">Live Architecture</span>
                     </div>
-                    <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                      Combines Cloudflare Turnstile verification, Caddy <code className="font-mono">trust proxy</code> rate limiting, JWT + HttpOnly cookie sessions, 6-digit email OTP verification, and <code className="font-mono">otplib</code> QR 2FA.
-                    </p>
+
+                    <SearchyArchitectureFlow />
+                  </div>
+
+                  {/* Security & Vault Invariants */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/40 p-4 space-y-1.5">
+                      <div className="flex items-center gap-2 font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">
+                        <KeyRound className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                        <span>OpenBao AppRole &amp; Transit Encryption</span>
+                      </div>
+                      <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Express authenticates to OpenBao via AppRole (<code className="font-mono text-emerald-600 dark:text-emerald-400">1h</code> TTL) with least-privilege policy access to <code className="font-mono">secret/data/searchy*</code> and encrypts third-party OAuth tokens using <code className="font-mono">transit/encrypt/searchy-app-key</code>.
+                      </p>
+                    </div>
+
+                    <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/40 p-4 space-y-1.5">
+                      <div className="flex items-center gap-2 font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">
+                        <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                        <span>Edge Bot Defense &amp; Auth Hardening</span>
+                      </div>
+                      <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Combines Cloudflare Turnstile verification, Caddy <code className="font-mono">trust proxy</code> rate limiting, JWT + HttpOnly cookie sessions, 6-digit email OTP verification, and <code className="font-mono">otplib</code> QR 2FA.
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+            </AstryxCard>
           </section>
 
           {/* SECTION 3: Interactive Spec Explorer */}
           <section id="explorer" className="scroll-mt-24 space-y-6">
-            <Card className="bg-white border-zinc-200 shadow-sm dark:bg-zinc-900/40 dark:border-zinc-800/80 dark:shadow-none">
-              <CardHeader>
+            <AstryxCard variant="default" elevation="low" padding={6} width="100%">
+              <div className="space-y-6">
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <CardTitle className="text-lg">AWS Deployment, AI Agent &amp; Live API Explorer</CardTitle>
-                    <CardDescription className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+                    <h2 className="text-lg font-semibold">AWS Deployment, AI Agent &amp; Live API Explorer</h2>
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
                       Inspect the exact t3.micro container stack, AI tool-calling pipeline, Express route surface, and live edge health probe
-                    </CardDescription>
+                    </p>
                   </div>
-                  <Badge variant="outline" className="border-emerald-500/40 text-emerald-700 dark:text-emerald-300 font-mono text-[10px] shrink-0">
-                    Interactive Spec
-                  </Badge>
+                  <AstryxBadge variant="green" label="Interactive Spec" />
                 </div>
-              </CardHeader>
-              <CardContent>
+                <AstryxDivider variant="subtle" />
                 <SearchySpecExplorer />
-              </CardContent>
-            </Card>
+              </div>
+            </AstryxCard>
           </section>
         </div>
       </div>

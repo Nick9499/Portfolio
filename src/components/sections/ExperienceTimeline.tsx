@@ -70,19 +70,18 @@ export function ExperienceTimeline() {
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                    <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Calendar className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
+                        {exp.period}
+                      </span>
+                      <span className="text-zinc-300 dark:text-zinc-700">•</span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <MapPin className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
+                        {exp.location}
+                      </span>
                       <AstryxBadge
                         variant="neutral"
-                        icon={<Calendar className="h-3 w-3" />}
-                        label={exp.period}
-                      />
-                      <AstryxBadge
-                        variant="neutral"
-                        icon={<MapPin className="h-3 w-3" />}
-                        label={exp.location}
-                      />
-                      <AstryxBadge
-                        variant="green"
                         label={`${exp.highlights.length} highlights`}
                       />
                       <ChevronDown
