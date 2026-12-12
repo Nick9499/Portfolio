@@ -341,12 +341,38 @@ export function HairlineSystemFigure() {
                 ref={(el) => {
                   groupRefs.current[node.id] = el
                 }}
+                tabIndex={0}
+                role="link"
+                aria-label={`${node.label} (${node.role})`}
                 onClick={() => router.push(node.href)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault()
+                    router.push(node.href)
+                  }
+                }}
+                onFocus={() => {
+                  activeIdRef.current = node.id
+                  setActiveId(node.id)
+                  const shape = nodeShapes.find((s) => s.node.id === node.id)
+                  if (shape) {
+                    pointerRef.current = {
+                      active: true,
+                      x: shape.anchor[0],
+                      y: shape.anchor[1],
+                    }
+                    kickLoop()
+                  }
+                }}
+                onBlur={() => {
+                  pointerRef.current.active = false
+                  kickLoop()
+                }}
                 onPointerEnter={() => {
                   activeIdRef.current = node.id
                   setActiveId(node.id)
                 }}
-                className="cursor-pointer"
+                className="cursor-pointer focus:outline-none"
               >
                 <path
                   d={outerSilhouette}
