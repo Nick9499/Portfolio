@@ -90,7 +90,7 @@ export function ExperienceTimeline() {
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.25, ease: MOTION_EASE }}
+                      transition={{ duration: 0.35, ease: MOTION_EASE }}
                       className="overflow-hidden console-well border-t border-rule"
                     >
                       <ul className="px-5 sm:px-6 py-5 pl-5 sm:pl-14 space-y-2.5 text-xs sm:text-sm text-ink-2 leading-relaxed">

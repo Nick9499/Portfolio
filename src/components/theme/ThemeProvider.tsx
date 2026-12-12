@@ -7,6 +7,7 @@ type Theme = "dark" | "light" | "system"
 interface ThemeContextType {
   theme: Theme
   resolvedTheme: "dark" | "light"
+  hydrated: boolean
   setTheme: (theme: Theme) => void
   toggleTheme: () => void
 }
@@ -29,6 +30,7 @@ function applyThemeClass(resolved: "dark" | "light") {
     root.classList.remove("dark")
     root.classList.add("light")
   }
+  root.setAttribute("data-theme", resolved)
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
@@ -89,7 +91,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, [resolvedTheme, setTheme])
 
   return (
-    <ThemeContext.Provider value={{ theme, resolvedTheme, setTheme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, resolvedTheme, hydrated, setTheme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   )
