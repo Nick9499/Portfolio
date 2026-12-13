@@ -381,15 +381,15 @@ export function FirewallSimulator() {
           <div className="rounded-xl border border-rule bg-paper-2 p-4 font-mono text-[11px] text-ink-2 space-y-2">
             <div className="font-medium text-ink">Security Invariants:</div>
             <div className="flex items-start gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-ok shrink-0 mt-0.5" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-cool shrink-0 mt-0.5" />
               <span>Host page cannot query chrome.runtime APIs</span>
             </div>
             <div className="flex items-start gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-ok shrink-0 mt-0.5" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-cool shrink-0 mt-0.5" />
               <span>postMessage uses strict origin verification</span>
             </div>
             <div className="flex items-start gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-ok shrink-0 mt-0.5" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-cool shrink-0 mt-0.5" />
               <span>Service worker terminates stale connections</span>
             </div>
           </div>

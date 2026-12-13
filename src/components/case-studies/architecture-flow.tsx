@@ -4,7 +4,6 @@ import React, { useMemo, useState } from "react"
 import {
   ReactFlow,
   Background,
-  useReactFlow,
   type Node,
   type Edge,
 } from "@xyflow/react"
@@ -13,92 +12,53 @@ import {
   Shield,
   Lock,
   Server,
-  Plus,
-  Minus,
-  Maximize2,
-  RotateCcw,
 } from "lucide-react"
-import { useTheme } from "@/components/theme/ThemeProvider"
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
+  ConsoleFlowToolbar,
+  MobileArchitectureSteps,
+  type MobileArchitectureStep,
+} from "./mobile-architecture-steps"
+import { useTheme } from "@/components/theme/ThemeProvider"
 
-function CustomFlowToolbar() {
-  const { zoomIn, zoomOut, fitView } = useReactFlow()
-
-  return (
-    <TooltipProvider delayDuration={100}>
-      <div className="absolute bottom-4 left-4 z-20 flex flex-col rounded-xl border border-zinc-200 bg-white shadow-md dark:border-zinc-800 dark:bg-zinc-900 overflow-visible transition-colors">
-        {/* Zoom In */}
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              onClick={() => zoomIn({ duration: 300 })}
-              className="flex h-8 w-8 items-center justify-center text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white transition-colors border-b border-zinc-200 dark:border-zinc-800 rounded-t-xl"
-              aria-label="Zoom In"
-            >
-              <Plus className="h-4 w-4" />
-            </button>
-          </TooltipTrigger>
-          <TooltipContent side="right">Zoom In (+)</TooltipContent>
-        </Tooltip>
-
-        {/* Zoom Out */}
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              onClick={() => zoomOut({ duration: 300 })}
-              className="flex h-8 w-8 items-center justify-center text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white transition-colors border-b border-zinc-200 dark:border-zinc-800"
-              aria-label="Zoom Out"
-            >
-              <Minus className="h-4 w-4" />
-            </button>
-          </TooltipTrigger>
-          <TooltipContent side="right">Zoom Out (-)</TooltipContent>
-        </Tooltip>
-
-        {/* Fit View */}
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              onClick={() => fitView({ duration: 400, padding: 0.16 })}
-              className="flex h-8 w-8 items-center justify-center text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white transition-colors border-b border-zinc-200 dark:border-zinc-800"
-              aria-label="Fit to View"
-            >
-              <Maximize2 className="h-3.5 w-3.5" />
-            </button>
-          </TooltipTrigger>
-          <TooltipContent side="right">Fit to Canvas</TooltipContent>
-        </Tooltip>
-
-        {/* Reset / Center */}
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              onClick={() => fitView({ duration: 400, padding: 0.2 })}
-              className="flex h-8 w-8 items-center justify-center text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white transition-colors rounded-b-xl"
-              aria-label="Reset View"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-            </button>
-          </TooltipTrigger>
-          <TooltipContent side="right">Reset Orientation</TooltipContent>
-        </Tooltip>
-      </div>
-    </TooltipProvider>
-  )
-}
+const MOBILE_STEPS: MobileArchitectureStep[] = [
+  {
+    id: "1",
+    badge: "UNTRUSTED CONTEXT",
+    title: "Host Page DOM",
+    subtitle: "LinkedIn / Salesforce / Web — treated as adversarial host context.",
+  },
+  {
+    id: "2",
+    badge: "DOM BRIDGE",
+    title: "Content Script",
+    subtitle: "Scraper & MutationObserver forwarding events via verified postMessage.",
+  },
+  {
+    id: "3",
+    badge: "CSS & DOM ISOLATION",
+    title: "Sandboxed iFrame",
+    subtitle: "React + Tailwind UI with zero host-page style bleed.",
+    highlight: true,
+  },
+  {
+    id: "4",
+    badge: "ZERO-TRUST FIREWALL",
+    title: "Manifest V3 Service Worker",
+    subtitle: "Allowlist check & encrypted Bearer token vault.",
+    highlight: true,
+  },
+  {
+    id: "5",
+    badge: "SECURE ENTERPRISE API",
+    title: "Dedicated Backend API",
+    subtitle: "https://api.taghash.io/v1",
+  },
+]
 
 export function ArchitectureFlow() {
   const { resolvedTheme } = useTheme()
   const isDark = resolvedTheme === "dark"
+  const [showMobileGraph, setShowMobileGraph] = useState(false)
 
   const nodes = useMemo<Node[]>(() => {
     const cardBg = "var(--console-paper-2)"
@@ -319,8 +279,18 @@ export function ArchitectureFlow() {
         </div>
       </div>
 
+      <MobileArchitectureSteps
+        steps={MOBILE_STEPS}
+        showGraph={showMobileGraph}
+        onToggleGraph={() => setShowMobileGraph((v) => !v)}
+      />
+
       {/* Canvas Box */}
-      <div className="h-[380px] sm:h-[480px] lg:h-[540px] w-full rounded-[10px] border border-rule bg-paper overflow-hidden relative transition-colors duration-200">
+      <div
+        className={`${
+          showMobileGraph ? "block" : "hidden sm:block"
+        } h-[420px] sm:h-[480px] lg:h-[540px] w-full rounded-[10px] border border-rule bg-paper overflow-hidden relative transition-colors duration-200`}
+      >
         <ReactFlow
           key={resolvedTheme}
           nodes={nodes}
@@ -334,7 +304,7 @@ export function ArchitectureFlow() {
             gap={20}
             size={1.5}
           />
-          <CustomFlowToolbar />
+          <ConsoleFlowToolbar fitPadding={0.16} />
         </ReactFlow>
       </div>
 

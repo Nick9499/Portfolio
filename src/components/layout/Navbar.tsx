@@ -4,7 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import { SectionLink } from "./SectionLink"
 import { PROFILE_DATA } from "@/data/portfolio-data"
-import { FileDown, Menu, X } from "lucide-react"
+import { FileDown, Mail, Menu, X } from "lucide-react"
 import { ThemeToggle } from "@/components/theme/ThemeToggle"
 import { BrandLogo } from "@/components/brand/BrandLogo"
 
@@ -57,9 +57,10 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <a
             href={`mailto:${PROFILE_DATA.email}`}
-            className="hidden lg:inline-flex text-xs font-medium text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-console-accent transition-colors px-1.5"
+            className="hidden lg:inline-flex items-center gap-1.5 text-xs font-medium text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-console-accent transition-colors px-1.5"
           >
-            Contact
+            <Mail className="h-3.5 w-3.5 text-cool" />
+            <span>Contact</span>
           </a>
 
           <ThemeToggle />
@@ -117,21 +118,22 @@ export function Navbar() {
           >
             Architecture
           </SectionLink>
-          <div className="pt-3 mt-1 border-t border-rule flex gap-2">
+          <div className="pt-3 mt-1 border-t border-rule flex flex-col gap-2">
             <a
               href="/Subhajit_Sarkar_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="console-btn-primary flex-1 h-10 px-3 text-xs inline-flex items-center justify-center gap-1.5"
+              className="console-btn-primary sm:hidden w-full h-10 px-3 text-xs inline-flex items-center justify-center gap-1.5"
             >
               <FileDown className="h-3.5 w-3.5" />
               <span>Download Resume</span>
             </a>
             <a
               href={`mailto:${PROFILE_DATA.email}`}
-              className="console-btn-secondary h-10 px-3.5 text-xs inline-flex items-center justify-center"
+              className="console-btn-secondary w-full h-10 px-3.5 text-xs inline-flex items-center justify-center gap-1.5"
             >
-              Contact
+              <Mail className="h-3.5 w-3.5 text-cool" />
+              <span>Contact</span>
             </a>
           </div>
         </div>

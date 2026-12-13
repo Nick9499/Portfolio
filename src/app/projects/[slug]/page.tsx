@@ -26,16 +26,19 @@ const PROJECT_SECTIONS: SectionItem[] = [
     id: "overview",
     number: "01",
     title: "Overview & Stack",
+    shortTitle: "Overview",
   },
   {
     id: "architecture",
     number: "02",
     title: "AWS & Full-Stack HLD",
+    shortTitle: "HLD / Flow",
   },
   {
     id: "explorer",
     number: "03",
     title: "Infra, AI & Live API",
+    shortTitle: "Explorer",
   },
 ]
 
@@ -169,7 +172,7 @@ async function ProjectContent({
       </div>
 
       {/* Left Sticky Vertical Navigation + Content */}
-      <div className="flex-1 min-h-0 flex flex-col lg:flex-row gap-8 xl:gap-12 items-start mt-6">
+      <div className="flex-1 min-h-0 flex flex-col lg:flex-row gap-8 xl:gap-12 items-stretch lg:items-start mt-6">
         <CaseStudyNav sections={PROJECT_SECTIONS} label="Project Spec" />
 
         <div
@@ -298,24 +301,45 @@ async function ProjectContent({
 
                 {/* Security & Vault Invariants */}
                 <div className="console-panels grid-cols-1 md:grid-cols-2">
-                  <div className="console-panel-cell p-4 space-y-1.5">
-                    <div className="flex items-center gap-2 text-xs font-medium text-ink">
-                      <KeyRound className="h-4 w-4 text-cool" />
-                      <span>OpenBao AppRole &amp; Transit Encryption</span>
+                  <div className="console-panel-cell p-4 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-xs font-medium text-ink">
+                        <KeyRound className="h-4 w-4 text-cool shrink-0" />
+                        <span>OpenBao Vault &amp; Transit</span>
+                      </div>
+                      <span className="console-chip console-chip-cool console-measured shrink-0">
+                        1h TTL
+                      </span>
                     </div>
                     <p className="text-xs text-ink-2 leading-relaxed">
-                      Express authenticates to OpenBao via AppRole (<code className="console-measured text-cool">1h</code> TTL) with least-privilege policy access to <code className="console-measured">secret/data/searchy*</code> and encrypts third-party OAuth tokens using <code className="console-measured">transit/encrypt/searchy-app-key</code>.
+                      Scoped AppRole secrets access plus Transit encryption for OAuth tokens.
                     </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      <span className="console-chip console-measured">AppRole Auth</span>
+                      <span className="console-chip console-measured">KV v2 Policy</span>
+                      <span className="console-chip console-measured">Transit OAuth Keys</span>
+                    </div>
                   </div>
 
-                  <div className="console-panel-cell p-4 space-y-1.5">
-                    <div className="flex items-center gap-2 text-xs font-medium text-ink">
-                      <ShieldCheck className="h-4 w-4 text-console-accent" />
-                      <span>Edge Bot Defense &amp; Auth Hardening</span>
+                  <div className="console-panel-cell p-4 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-xs font-medium text-ink">
+                        <ShieldCheck className="h-4 w-4 text-console-accent shrink-0" />
+                        <span>Edge Bot &amp; Auth Defense</span>
+                      </div>
+                      <span className="console-chip console-chip-amber console-measured shrink-0">
+                        Zero-Trust
+                      </span>
                     </div>
                     <p className="text-xs text-ink-2 leading-relaxed">
-                      Combines Cloudflare Turnstile verification, Caddy <code className="console-measured">trust proxy</code> rate limiting, JWT + HttpOnly cookie sessions, 6-digit email OTP verification, and <code className="console-measured">otplib</code> QR 2FA.
+                      Layered edge bot checks, proxy rate limits, and multi-factor sessions.
                     </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      <span className="console-chip console-measured">Turnstile</span>
+                      <span className="console-chip console-measured">Caddy Rate Limit</span>
+                      <span className="console-chip console-measured">HttpOnly JWT</span>
+                      <span className="console-chip console-measured">Email OTP &amp; 2FA</span>
+                    </div>
                   </div>
                 </div>
               </CardContent>

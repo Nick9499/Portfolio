@@ -248,13 +248,6 @@
     background: var(--console-accent-soft);
     color: var(--console-accent);
   }
-
-  @media (pointer: coarse) {
-    .console-btn-primary,
-    .console-btn-secondary {
-      min-height: 44px;
-    }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

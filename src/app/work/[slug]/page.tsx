@@ -139,7 +139,7 @@ async function CaseStudyContent({
       </div>
 
       {/* Vertical Tabs Navigation & Unified Single-Page Sections */}
-      <div className="flex-1 min-h-0 flex flex-col lg:flex-row gap-8 xl:gap-12 items-start mt-6">
+      <div className="flex-1 min-h-0 flex flex-col lg:flex-row gap-8 xl:gap-12 items-stretch lg:items-start mt-6">
         <CaseStudyNav />
 
         <div
@@ -260,31 +260,31 @@ async function CaseStudyContent({
                                 <td className="py-2.5 pr-4 font-medium text-ink">Vendor JS Bundle (Gzip)</td>
                                 <td className="py-2.5 pr-4 text-muted-ink">~310 KB</td>
                                 <td className="py-2.5 pr-4 text-ink font-medium">~127 KB</td>
-                                <td className="py-2.5 text-ok font-medium whitespace-nowrap">-58.9%</td>
+                                <td className="py-2.5 text-cool font-medium whitespace-nowrap">-58.9%</td>
                               </tr>
                               <tr>
                                 <td className="py-2.5 pr-4 font-medium text-ink">Runtime CSS Injection</td>
                                 <td className="py-2.5 pr-4 text-muted-ink">45ms / mount (JSS)</td>
                                 <td className="py-2.5 pr-4 text-ink font-medium">0ms (Static Utilities)</td>
-                                <td className="py-2.5 text-ok font-medium whitespace-nowrap">Eliminated</td>
+                                <td className="py-2.5 text-cool font-medium whitespace-nowrap">Eliminated</td>
                               </tr>
                               <tr>
                                 <td className="py-2.5 pr-4 font-medium text-ink">Keystroke Latency (RTE)</td>
                                 <td className="py-2.5 pr-4 text-muted-ink">38ms average</td>
                                 <td className="py-2.5 pr-4 text-ink font-medium">&lt;8ms average</td>
-                                <td className="py-2.5 text-ok font-medium whitespace-nowrap">4.7x faster</td>
+                                <td className="py-2.5 text-cool font-medium whitespace-nowrap">4.7x faster</td>
                               </tr>
                               <tr>
                                 <td className="py-2.5 pr-4 font-medium text-ink">Dashboard Re-renders</td>
                                 <td className="py-2.5 pr-4 text-muted-ink">14 renders / toggle</td>
                                 <td className="py-2.5 pr-4 text-ink font-medium">2 renders (isolated)</td>
-                                <td className="py-2.5 text-ok font-medium whitespace-nowrap">-85.7%</td>
+                                <td className="py-2.5 text-cool font-medium whitespace-nowrap">-85.7%</td>
                               </tr>
                               <tr>
                                 <td className="py-2.5 pr-4 font-medium text-ink">React Core Version</td>
                                 <td className="py-2.5 pr-4 text-muted-ink">React 17 (MUI-pinned)</td>
                                 <td className="py-2.5 pr-4 text-ink font-medium">React 19</td>
-                                <td className="py-2.5 text-ok font-medium whitespace-nowrap">Upgraded</td>
+                                <td className="py-2.5 text-cool font-medium whitespace-nowrap">Upgraded</td>
                               </tr>
                             </tbody>
                           </table>

@@ -20,6 +20,12 @@ import {
   ShieldCheck,
   Terminal,
 } from "lucide-react"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 type ExplorerTab = "infra" | "ai" | "api"
 
@@ -43,7 +49,7 @@ const CONTAINERS = [
   {
     name: "openbao",
     image: "quay.io/openbao/openbao:latest",
-    exposure: "Port 8200 (Docker-only • 192MB Cap)",
+    exposure: "Port 8200 (192MB Cap)",
     role: "Raft storage backend. Issues 1h AppRole tokens, KV v2 runtime secrets, and Transit encryption (searchy-app-key).",
     icon: KeyRound,
     publicFacing: false,
@@ -151,49 +157,64 @@ export function SearchySpecExplorer() {
   }
 
   return (
-    <div className="rounded-2xl border border-rule bg-paper overflow-hidden transition-colors">
+    <div className="rounded-2xl border border-rule bg-paper transition-colors">
       {/* Minimalistic Sliding Underline Tabs Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-rule bg-paper-2 px-4 pt-1">
-        <div className="flex items-center gap-6 overflow-x-auto no-scrollbar relative">
-          {(
-            [
-              { id: "infra", label: "1. AWS EC2, Caddy & OpenBao", icon: Cloud },
-              { id: "ai", label: "2. AI Agent & Doc Synthesis", icon: Bot },
-              { id: "api", label: "3. API Routes & Live Ping", icon: Terminal },
-            ] as const
-          ).map((tab) => {
-            const isActive = activeTab === tab.id
-            const Icon = tab.icon
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`relative flex items-center gap-2 py-3 px-0.5 text-xs font-mono transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  isActive
-                    ? "text-ink font-medium"
-                    : "text-muted-ink hover:text-ink font-normal"
-                }`}
-              >
-                <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-console-accent" : "text-muted-ink"}`} />
-                <span>{tab.label}</span>
-                {isActive && (
-                  <motion.div
-                    layoutId="searchySpecActiveTab"
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-console-accent"
-                    transition={{ type: "spring", stiffness: 450, damping: 35 }}
-                  />
-                )}
-              </button>
-            )
-          })}
-        </div>
+      <TooltipProvider delayDuration={150}>
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-t-2xl border-b border-rule bg-paper-2 px-2 sm:px-4 pt-1">
+          <div className="grid grid-cols-3 w-full sm:w-auto sm:flex sm:items-center sm:gap-6 relative">
+            {(
+              [
+                { id: "infra", label: "1. AWS EC2, Caddy & OpenBao", tabletLabel: "1. AWS & OpenBao", icon: Cloud },
+                { id: "ai", label: "2. AI Agent & Doc Synthesis", tabletLabel: "2. AI & Docs", icon: Bot },
+                { id: "api", label: "3. API Routes & Live Ping", tabletLabel: "3. API & Ping", icon: Terminal },
+              ] as const
+            ).map((tab, idx) => {
+              const isActive = activeTab === tab.id
+              const Icon = tab.icon
+              const align = idx === 0 ? "start" : idx === 2 ? "end" : "center"
+              return (
+                <Tooltip key={tab.id} className="w-full sm:w-auto">
+                  <TooltipTrigger asChild>
+                    <button
+                      type="button"
+                      aria-label={tab.label}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`relative flex w-full sm:w-auto items-center justify-center sm:justify-start gap-2 py-3 px-2 sm:px-0.5 text-xs font-mono transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        isActive
+                          ? "text-ink font-medium"
+                          : "text-muted-ink hover:text-ink font-normal"
+                      }`}
+                    >
+                      <Icon className={`w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0 ${isActive ? "text-console-accent" : "text-muted-ink"}`} />
+                      <span className="hidden sm:inline xl:hidden">{tab.tabletLabel}</span>
+                      <span className="hidden xl:inline">{tab.label}</span>
+                      {isActive && (
+                        <motion.div
+                          layoutId="searchySpecActiveTab"
+                          className="absolute bottom-0 left-0 right-0 h-[2px] bg-console-accent"
+                          transition={{ type: "spring", stiffness: 450, damping: 35 }}
+                        />
+                      )}
+                    </button>
+                  </TooltipTrigger>
+                  <TooltipContent
+                    side="bottom"
+                    align={align}
+                    className="font-mono text-[11px] max-w-[calc(100vw-3rem)] truncate sm:hidden"
+                  >
+                    {tab.label}
+                  </TooltipContent>
+                </Tooltip>
+              )
+            })}
+          </div>
 
-        <span className="hidden sm:flex text-[11px] font-mono text-muted-ink items-center gap-1.5 whitespace-nowrap shrink-0 py-2">
-          <Activity className="w-3.5 h-3.5 text-ok shrink-0" />
-          <span>Production Blueprint</span>
-        </span>
-      </div>
+          <span className="hidden xl:flex text-[11px] font-mono text-muted-ink items-center gap-1.5 whitespace-nowrap shrink-0 py-2">
+            <Activity className="w-3.5 h-3.5 text-cool shrink-0" />
+            <span>Production Blueprint</span>
+          </span>
+        </div>
+      </TooltipProvider>
 
       {/* Tab Body */}
       <div className="p-3.5 sm:p-6">
@@ -220,16 +241,16 @@ export function SearchySpecExplorer() {
                 return (
                   <div
                     key={svc.name}
-                    className="console-panel-cell p-4 flex flex-col justify-between space-y-2.5"
+                    className="console-panel-cell min-w-0 p-4 flex flex-col justify-between space-y-2.5"
                   >
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2">
+                    <div className="space-y-2 min-w-0">
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
                         <div className="flex items-center gap-2 font-mono text-xs font-medium text-ink">
                           <Icon className="h-4 w-4 text-cool shrink-0" />
                           <span>{svc.name}</span>
                         </div>
                         <span
-                          className={`whitespace-nowrap ${
+                          className={`max-w-full truncate text-[11px] ${
                             svc.publicFacing ? "console-chip-amber" : "console-chip"
                           }`}
                         >
@@ -250,14 +271,14 @@ export function SearchySpecExplorer() {
               })}
 
               {/* AWS S3 External Storage Card */}
-              <div className="console-panel-cell bg-cool-soft p-4 flex flex-col justify-between space-y-2.5">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2">
+              <div className="console-panel-cell min-w-0 bg-cool-soft p-4 flex flex-col justify-between space-y-2.5">
+                <div className="space-y-2 min-w-0">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <div className="flex items-center gap-2 font-mono text-xs font-medium text-ink">
                       <HardDrive className="h-4 w-4 text-cool shrink-0" />
                       <span>aws-s3</span>
                     </div>
-                    <span className="console-chip-cool whitespace-nowrap">
+                    <span className="console-chip-cool max-w-full truncate text-[11px]">
                       Managed Storage
                     </span>
                   </div>
@@ -382,8 +403,8 @@ export function SearchySpecExplorer() {
                       </div>
                     </div>
 
-                    <div className="rounded-lg border border-rule-2 bg-ok-soft p-3 space-y-1">
-                      <div className="text-ok text-[10px] font-medium">
+                    <div className="rounded-lg border border-rule-2 bg-cool-soft p-3 space-y-1">
+                      <div className="text-cool text-[10px] font-medium">
                         STEP 3 • TOOL_RESULT STREAMED TO FRONTEND
                       </div>
                       <div className="text-ink">
@@ -395,7 +416,7 @@ export function SearchySpecExplorer() {
 
                 <div className="pt-2 border-t border-rule flex flex-wrap items-center justify-between gap-2 text-[10px] text-muted-ink">
                   <span>In-browser previews: docx-preview, pptx-preview, xlsx</span>
-                  <span className="text-ok font-medium">Heartbeat Keepalive</span>
+                  <span className="text-cool font-medium">Heartbeat Keepalive</span>
                 </div>
               </div>
             </div>
@@ -446,7 +467,7 @@ export function SearchySpecExplorer() {
                     className="console-panel-cell p-3.5 space-y-1"
                   >
                     <div className="flex items-center gap-1.5 font-mono text-xs font-medium text-ink">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-ok shrink-0" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-cool shrink-0" />
                       <span>{mod.path}</span>
                     </div>
                     <p className="text-[11px] text-ink-2 leading-snug">

@@ -374,7 +374,7 @@ export function ProblemImpactSection({ slug, title }: ProblemImpactProps) {
             <ul className="space-y-3 text-xs sm:text-sm text-ink-2">
               {spec.bottlenecks.map((item) => (
                 <li key={item.title} className="flex items-start gap-2.5">
-                  <span className="console-measured text-bad shrink-0 mt-0.5">–</span>
+                  <span className="console-measured text-console-accent shrink-0 mt-0.5">–</span>
                   <div>
                     <span className="text-ink font-medium block">
                       {item.title}
@@ -390,7 +390,7 @@ export function ProblemImpactSection({ slug, title }: ProblemImpactProps) {
 
           {/* Solution */}
           <div className="console-well p-4 sm:p-5 space-y-4">
-            <div className="flex items-center gap-2 text-ok text-xs font-medium">
+            <div className="flex items-center gap-2 text-cool text-xs font-medium">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>{spec.solutionTitle}</span>
             </div>
@@ -398,7 +398,7 @@ export function ProblemImpactSection({ slug, title }: ProblemImpactProps) {
             <ul className="space-y-3 text-xs sm:text-sm text-ink-2">
               {spec.solutions.map((item) => (
                 <li key={item.title} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-ok shrink-0 mt-1" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-cool shrink-0 mt-1" />
                   <div>
                     <span className="text-ink font-medium block">
                       {item.title}

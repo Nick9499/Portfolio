@@ -18,10 +18,12 @@ export function Tooltip({
   children,
   open: controlledOpen,
   onOpenChange,
+  className,
 }: {
   children: React.ReactNode
   open?: boolean
   onOpenChange?: (open: boolean) => void
+  className?: string
 }) {
   const [uncontrolledOpen, setUncontrolledOpen] = React.useState(false)
   const isControlled = controlledOpen !== undefined
@@ -39,7 +41,9 @@ export function Tooltip({
 
   return (
     <TooltipContext.Provider value={{ open, setOpen }}>
-      <div className="relative inline-flex items-center justify-center">{children}</div>
+      <div className={cn("relative inline-flex items-center justify-center", className)}>
+        {children}
+      </div>
     </TooltipContext.Provider>
   )
 }
@@ -96,11 +100,13 @@ export function TooltipTrigger({
 export function TooltipContent({
   children,
   side = "right",
+  align = "center",
   className,
   sideOffset = 8,
   ...props
 }: React.HTMLAttributes<HTMLDivElement> & {
   side?: "top" | "right" | "bottom" | "left"
+  align?: "start" | "center" | "end"
   sideOffset?: number
 }) {
   const context = React.useContext(TooltipContext)
@@ -112,10 +118,17 @@ export function TooltipContent({
 
   if (!open) return null
 
+  const horizontalAlign =
+    align === "start"
+      ? "left-0"
+      : align === "end"
+      ? "right-0"
+      : "left-1/2 -translate-x-1/2"
+
   const sideClasses = {
-    top: "bottom-full left-1/2 -translate-x-1/2 mb-2",
+    top: `bottom-full ${horizontalAlign} mb-2`,
     right: "left-full top-1/2 -translate-y-1/2 ml-2.5",
-    bottom: "top-full left-1/2 -translate-x-1/2 mt-2",
+    bottom: `top-full ${horizontalAlign} mt-2`,
     left: "right-full top-1/2 -translate-y-1/2 mr-2.5",
   }
 

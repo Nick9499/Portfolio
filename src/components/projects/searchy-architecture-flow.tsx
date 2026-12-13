@@ -1,25 +1,21 @@
 "use client"
 
-import React, { useMemo } from "react"
+import React, { useMemo, useState } from "react"
 import {
   ReactFlow,
   Background,
   useNodesState,
   useEdgesState,
-  useReactFlow,
   BackgroundVariant,
   type Edge,
 } from "@xyflow/react"
 import "@xyflow/react/dist/style.css"
 import { CustomArchitectureNode, type CustomNode } from "@/components/case-studies/flow-node"
-import { useTheme } from "@/components/theme/ThemeProvider"
-import { Plus, Minus, Maximize2, RotateCcw } from "lucide-react"
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
+  ConsoleFlowToolbar,
+  MobileArchitectureSteps,
+} from "@/components/case-studies/mobile-architecture-steps"
+import { useTheme } from "@/components/theme/ThemeProvider"
 
 const nodeTypes = {
   customNode: CustomArchitectureNode,
@@ -123,85 +119,24 @@ const initialNodes: CustomNode[] = [
   },
 ]
 
-function SearchyFlowToolbar() {
-  const { zoomIn, zoomOut, fitView, setViewport } = useReactFlow()
-
-  return (
-    <TooltipProvider delayDuration={100}>
-      <div className="absolute bottom-4 left-4 z-20 flex flex-col rounded-xl border border-zinc-200 bg-white shadow-md dark:border-zinc-800 dark:bg-zinc-900 overflow-visible transition-colors">
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              onClick={() => zoomIn()}
-              className="p-2 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white border-b border-zinc-200 dark:border-zinc-800 transition-colors rounded-t-xl cursor-pointer"
-              aria-label="Zoom in"
-            >
-              <Plus className="h-4 w-4" />
-            </button>
-          </TooltipTrigger>
-          <TooltipContent side="right">
-            <p className="font-mono text-xs">Zoom In</p>
-          </TooltipContent>
-        </Tooltip>
-
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              onClick={() => zoomOut()}
-              className="p-2 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white border-b border-zinc-200 dark:border-zinc-800 transition-colors cursor-pointer"
-              aria-label="Zoom out"
-            >
-              <Minus className="h-4 w-4" />
-            </button>
-          </TooltipTrigger>
-          <TooltipContent side="right">
-            <p className="font-mono text-xs">Zoom Out</p>
-          </TooltipContent>
-        </Tooltip>
-
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              onClick={() => fitView({ padding: 0.16, duration: 400 })}
-              className="p-2 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white border-b border-zinc-200 dark:border-zinc-800 transition-colors cursor-pointer"
-              aria-label="Fit view"
-            >
-              <Maximize2 className="h-4 w-4" />
-            </button>
-          </TooltipTrigger>
-          <TooltipContent side="right">
-            <p className="font-mono text-xs">Fit to Screen</p>
-          </TooltipContent>
-        </Tooltip>
-
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              onClick={() => setViewport({ x: 0, y: 0, zoom: 0.72 }, { duration: 400 })}
-              className="p-2 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white transition-colors rounded-b-xl cursor-pointer"
-              aria-label="Reset diagram view"
-            >
-              <RotateCcw className="h-4 w-4" />
-            </button>
-          </TooltipTrigger>
-          <TooltipContent side="right">
-            <p className="font-mono text-xs">Reset View</p>
-          </TooltipContent>
-        </Tooltip>
-      </div>
-    </TooltipProvider>
-  )
-}
-
 export function SearchyArchitectureFlow() {
   const { resolvedTheme } = useTheme()
   const isDark = resolvedTheme === "dark"
+  const [showMobileGraph, setShowMobileGraph] = useState(false)
 
   const [nodes, , onNodesChange] = useNodesState(initialNodes)
+  const mobileSteps = useMemo(
+    () =>
+      initialNodes.map((n) => ({
+        id: n.id,
+        title: n.data.title,
+        subtitle: n.data.subtitle,
+        badge: n.data.badge ?? "NODE",
+        metrics: n.data.metrics,
+        highlight: n.data.badgeVariant === "emerald",
+      })),
+    []
+  )
 
   const edges: Edge[] = useMemo(() => {
     const emeraldStroke = "var(--console-cool)"
@@ -282,7 +217,17 @@ export function SearchyArchitectureFlow() {
         </div>
       </div>
 
-      <div className="h-[380px] sm:h-[520px] lg:h-[640px] w-full rounded-[10px] border border-rule bg-paper overflow-hidden relative transition-colors">
+      <MobileArchitectureSteps
+        steps={mobileSteps}
+        showGraph={showMobileGraph}
+        onToggleGraph={() => setShowMobileGraph((v) => !v)}
+      />
+
+      <div
+        className={`${
+          showMobileGraph ? "block" : "hidden sm:block"
+        } h-[420px] sm:h-[520px] lg:h-[640px] w-full rounded-[10px] border border-rule bg-paper overflow-hidden relative transition-colors`}
+      >
         <ReactFlow
           key={resolvedTheme}
           nodes={nodes}
@@ -300,7 +245,7 @@ export function SearchyArchitectureFlow() {
             size={1.5}
             color="var(--console-rule)"
           />
-          <SearchyFlowToolbar />
+          <ConsoleFlowToolbar fitPadding={0.16} />
         </ReactFlow>
 
         <div className="hidden sm:block console-measured absolute top-4 right-4 z-10 pointer-events-none bg-paper-2/90 border border-rule px-3 py-1 rounded-[6px] text-[11px] text-muted-ink backdrop-blur">
