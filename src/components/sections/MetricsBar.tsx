@@ -13,7 +13,7 @@ export function MetricsBar() {
             <motion.div
               key={metric.label}
               {...scrollReveal(index * 0.05)}
-              className="console-panel-cell px-5 py-5 sm:px-6 sm:py-6 flex flex-col justify-between"
+              className="console-panel-cell px-4 py-4 sm:px-6 sm:py-6 flex flex-col justify-between"
             >
               <div className="console-measured text-xl sm:text-2xl font-normal tracking-[-0.03em] text-ink">
                 {metric.value}

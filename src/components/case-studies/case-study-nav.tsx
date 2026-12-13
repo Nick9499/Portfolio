@@ -8,6 +8,7 @@ export interface SectionItem {
   id: string
   number: string
   title: string
+  shortTitle?: string
   subtitle?: string
 }
 
@@ -16,18 +17,21 @@ const DEFAULT_SECTIONS: SectionItem[] = [
     id: "overview",
     number: "01",
     title: "Problem & Impact",
+    shortTitle: "Overview",
     subtitle: "Challenge, Solution & Impact",
   },
   {
     id: "architecture",
     number: "02",
     title: "HLD / LLD Architecture",
+    shortTitle: "Architecture",
     subtitle: "Topology & System Design",
   },
   {
     id: "demo",
     number: "03",
     title: "Interactive PoC Sandbox",
+    shortTitle: "Sandbox",
     subtitle: "Live Functional Prototype",
   },
 ]
@@ -75,7 +79,7 @@ export function CaseStudyNav({
     const el = document.getElementById(id)
 
     if (el) {
-      const topOffset = 84
+      const topOffset = window.innerWidth < 1024 ? 112 : 84
       const elementPosition = el.getBoundingClientRect().top
       const offsetPosition = elementPosition + window.pageYOffset - topOffset
 
@@ -89,8 +93,8 @@ export function CaseStudyNav({
   return (
     <>
       {/* Mobile Sticky Quick Navigation (< lg) - Console Animated Underline */}
-      <div className="lg:hidden sticky top-16 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 mb-6 backdrop-blur-md bg-paper-2/95 border-b border-rule transition-colors">
-        <div className="flex items-center gap-5 overflow-x-auto no-scrollbar relative">
+      <div className="lg:hidden self-stretch sticky top-14 z-30 -mx-4 sm:-mx-6 px-3 sm:px-6 mb-6 bg-paper-2 border-b border-rule transition-colors">
+        <div className="grid grid-cols-3 sm:flex sm:items-center sm:gap-5 w-full relative">
           {sections.map((sec) => {
             const isActive = activeSection === sec.id
             return (
@@ -98,7 +102,7 @@ export function CaseStudyNav({
                 key={sec.id}
                 type="button"
                 onClick={() => scrollToSection(sec.id)}
-                className={`relative flex items-center gap-1.5 py-3 px-0.5 text-xs whitespace-nowrap transition-colors shrink-0 cursor-pointer ${
+                className={`relative flex items-center justify-center sm:justify-start gap-1 sm:gap-1.5 py-3 px-1 sm:px-0.5 text-[11px] sm:text-xs whitespace-nowrap transition-colors shrink-0 cursor-pointer ${
                   isActive
                     ? "text-ink font-medium"
                     : "text-muted-ink hover:text-ink"
@@ -107,7 +111,8 @@ export function CaseStudyNav({
                 <span className={`console-measured ${isActive ? "text-console-accent font-medium" : "text-cool"}`}>
                   {sec.number}.
                 </span>
-                <span>{sec.title}</span>
+                <span className="sm:hidden truncate">{sec.shortTitle ?? sec.title}</span>
+                <span className="hidden sm:inline">{sec.title}</span>
                 {isActive && (
                   <motion.div
                     layoutId="caseStudyActiveMobileTab"

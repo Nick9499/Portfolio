@@ -132,6 +132,14 @@
     outline: 2px solid var(--console-focus);
     outline-offset: 2px;
   }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
 }
 
 @layer components {

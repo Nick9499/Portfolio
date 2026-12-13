@@ -139,7 +139,7 @@ async function CaseStudyContent({
       </div>
 
       {/* Vertical Tabs Navigation & Unified Single-Page Sections */}
-      <div className="flex-1 min-h-0 flex flex-col lg:flex-row gap-8 xl:gap-12 items-start mt-6">
+      <div className="flex-1 min-h-0 flex flex-col lg:flex-row gap-8 xl:gap-12 items-stretch lg:items-start mt-6">
         <CaseStudyNav />
 
         <div
@@ -147,7 +147,7 @@ async function CaseStudyContent({
           className="flex-1 min-w-0 w-full space-y-12 sm:space-y-16 pb-12 scroll-smooth"
         >
           {/* SECTION 1: Problem & Impact (Visual Architecture Breakdown) */}
-          <section id="overview" className="scroll-mt-6 space-y-6">
+          <section id="overview" className="scroll-mt-28 lg:scroll-mt-24 space-y-6">
             <ProblemImpactSection
               slug={study.slug}
               title={study.title}
@@ -157,25 +157,25 @@ async function CaseStudyContent({
           </section>
 
           {/* SECTION 2: HLD / LLD Architecture */}
-          <section id="architecture" className="scroll-mt-24 space-y-6">
+          <section id="architecture" className="scroll-mt-28 lg:scroll-mt-24 space-y-6">
             <Card className="bg-paper-2 border-rule shadow-none rounded-[10px]">
-              <CardHeader>
-                <div className="flex items-center justify-between gap-4">
+              <CardHeader className="p-4 sm:p-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
                   <div>
                     <CardTitle className="text-lg font-medium text-ink">System Design Specifications (HLD / LLD)</CardTitle>
                     <CardDescription className="text-xs text-muted-ink mt-1">
                       Structural topology, isolation boundaries, and runtime state flow
                     </CardDescription>
                   </div>
-                  <span className="console-chip console-chip-cool console-measured shrink-0">
+                  <span className="console-chip console-chip-cool console-measured w-fit shrink-0">
                     System Architecture
                   </span>
                 </div>
               </CardHeader>
-              <CardContent className="space-y-6">
+              <CardContent className="px-4 pb-4 pt-0 sm:p-6 sm:pt-0 space-y-5 sm:space-y-6">
                 {/* Visual Architecture Diagram Box */}
-                <div className="rounded-[10px] border border-rule console-well p-6 space-y-4">
-                  <div className="flex items-center justify-between border-b border-rule pb-3">
+                <div className="rounded-[10px] border border-rule console-well p-3.5 sm:p-6 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-3">
                     <div className="flex items-center gap-2 text-xs font-medium text-ink">
                       <Workflow className="h-4 w-4 text-cool" />
                       <span>Architecture Topology Breakdown</span>
@@ -189,8 +189,8 @@ async function CaseStudyContent({
                       <DesignSystemFlow />
 
                       {/* Multi-Sprint Coexistence Strategy Table */}
-                      <div className="rounded-[10px] border border-rule bg-paper-2 p-4 sm:p-5 space-y-3 font-sans">
-                        <div className="flex items-center justify-between pb-2 border-b border-rule">
+                      <div className="rounded-[10px] border border-rule bg-paper-2 p-3.5 sm:p-5 space-y-3 font-sans">
+                        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-rule">
                           <h4 className="text-xs font-medium text-ink">
                             Multi-Sprint Coexistence Strategy (Material-UI v4 to Tailwind)
                           </h4>
@@ -200,34 +200,34 @@ async function CaseStudyContent({
                         </div>
 
                         <div className="overflow-x-auto">
-                          <table className="w-full text-left text-xs">
+                          <table className="w-full min-w-[480px] text-left text-xs">
                             <thead>
                               <tr className="border-b border-rule text-xs font-medium text-muted-ink">
-                                <th className="pb-2 font-medium">Sprint</th>
-                                <th className="pb-2 font-medium">Scope</th>
+                                <th className="pb-2 pr-4 font-medium whitespace-nowrap">Sprint</th>
+                                <th className="pb-2 pr-4 font-medium">Scope</th>
                                 <th className="pb-2 font-medium">Isolation Strategy</th>
                               </tr>
                             </thead>
                             <tbody className="divide-y divide-rule console-measured text-[12px]">
                               <tr>
-                                <td className="py-2.5 font-medium text-ink">Sprint 1</td>
-                                <td className="py-2.5 text-ink-2">Design token contract + Base Primitives (Button, Input, Dialog, Checkbox)</td>
-                                <td className="py-2.5 text-muted-ink">Published to in-house private registry. Tailwind Preflight wrapped in scoped root class.</td>
+                                <td className="py-2.5 pr-4 font-medium text-ink whitespace-nowrap align-top">Sprint 1</td>
+                                <td className="py-2.5 pr-4 text-ink-2 align-top">Design token contract + Base Primitives (Button, Input, Dialog, Checkbox)</td>
+                                <td className="py-2.5 text-muted-ink align-top">Published to in-house private registry. Tailwind Preflight wrapped in scoped root class.</td>
                               </tr>
                               <tr>
-                                <td className="py-2.5 font-medium text-ink">Sprint 2</td>
-                                <td className="py-2.5 text-ink-2">Secondary pages (Settings, User Profiles, Auth views)</td>
-                                <td className="py-2.5 text-muted-ink">Coexisted with MUI JSS via StylesProvider injectFirst to prevent CSS collisions.</td>
+                                <td className="py-2.5 pr-4 font-medium text-ink whitespace-nowrap align-top">Sprint 2</td>
+                                <td className="py-2.5 pr-4 text-ink-2 align-top">Secondary pages (Settings, User Profiles, Auth views)</td>
+                                <td className="py-2.5 text-muted-ink align-top">Coexisted with MUI JSS via StylesProvider injectFirst to prevent CSS collisions.</td>
                               </tr>
                               <tr>
-                                <td className="py-2.5 font-medium text-ink">Sprint 3</td>
-                                <td className="py-2.5 text-ink-2">High-density core screens (Data tables, Task views, Rich Text inputs)</td>
-                                <td className="py-2.5 text-muted-ink">Migrated tables and inputs to in-house components; replaced Quill with TipTap.</td>
+                                <td className="py-2.5 pr-4 font-medium text-ink whitespace-nowrap align-top">Sprint 3</td>
+                                <td className="py-2.5 pr-4 text-ink-2 align-top">High-density core screens (Data tables, Task views, Rich Text inputs)</td>
+                                <td className="py-2.5 text-muted-ink align-top">Migrated tables and inputs to in-house components; replaced Quill with TipTap.</td>
                               </tr>
                               <tr>
-                                <td className="py-2.5 font-medium text-console-accent">Sprint 4</td>
-                                <td className="py-2.5 text-ink-2">Complete MUI eradication &amp; Engine Upgrade</td>
-                                <td className="py-2.5 text-muted-ink">Removed @material-ui/core and JSS dependencies. Upgraded project to React 19.</td>
+                                <td className="py-2.5 pr-4 font-medium text-console-accent whitespace-nowrap align-top">Sprint 4</td>
+                                <td className="py-2.5 pr-4 text-ink-2 align-top">Complete MUI eradication &amp; Engine Upgrade</td>
+                                <td className="py-2.5 text-muted-ink align-top">Removed @material-ui/core and JSS dependencies. Upgraded project to React 19.</td>
                               </tr>
                             </tbody>
                           </table>
@@ -235,8 +235,8 @@ async function CaseStudyContent({
                       </div>
 
                       {/* Quantifiable Engineering Wins & Benchmarks */}
-                      <div className="rounded-[10px] border border-rule bg-paper-2 p-4 sm:p-5 space-y-3 font-sans">
-                        <div className="flex items-center justify-between pb-2 border-b border-rule">
+                      <div className="rounded-[10px] border border-rule bg-paper-2 p-3.5 sm:p-5 space-y-3 font-sans">
+                        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-rule">
                           <h4 className="text-xs font-medium text-ink">
                             Production Telemetry Benchmarks
                           </h4>
@@ -246,45 +246,45 @@ async function CaseStudyContent({
                         </div>
 
                         <div className="overflow-x-auto">
-                          <table className="w-full text-left text-xs">
+                          <table className="w-full min-w-[520px] text-left text-xs">
                             <thead>
                               <tr className="border-b border-rule text-xs font-medium text-muted-ink">
-                                <th className="pb-2 font-medium">Metric</th>
-                                <th className="pb-2 font-medium">Before (MUI v4 + Quill)</th>
-                                <th className="pb-2 font-medium">After (Tailwind + TipTap + React 19)</th>
-                                <th className="pb-2 font-medium">Improvement</th>
+                                <th className="pb-2 pr-4 font-medium">Metric</th>
+                                <th className="pb-2 pr-4 font-medium">Before (MUI v4 + Quill)</th>
+                                <th className="pb-2 pr-4 font-medium">After (Tailwind + TipTap + React 19)</th>
+                                <th className="pb-2 font-medium whitespace-nowrap">Improvement</th>
                               </tr>
                             </thead>
                             <tbody className="divide-y divide-rule console-measured text-[12px]">
                               <tr>
-                                <td className="py-2.5 font-medium text-ink">Vendor JS Bundle (Gzip)</td>
-                                <td className="py-2.5 text-muted-ink">~310 KB</td>
-                                <td className="py-2.5 text-ink font-medium">~127 KB</td>
-                                <td className="py-2.5 text-ok font-medium">-58.9%</td>
+                                <td className="py-2.5 pr-4 font-medium text-ink">Vendor JS Bundle (Gzip)</td>
+                                <td className="py-2.5 pr-4 text-muted-ink">~310 KB</td>
+                                <td className="py-2.5 pr-4 text-ink font-medium">~127 KB</td>
+                                <td className="py-2.5 text-cool font-medium whitespace-nowrap">-58.9%</td>
                               </tr>
                               <tr>
-                                <td className="py-2.5 font-medium text-ink">Runtime CSS Injection</td>
-                                <td className="py-2.5 text-muted-ink">45ms / mount (JSS)</td>
-                                <td className="py-2.5 text-ink font-medium">0ms (Static Utilities)</td>
-                                <td className="py-2.5 text-ok font-medium">Eliminated</td>
+                                <td className="py-2.5 pr-4 font-medium text-ink">Runtime CSS Injection</td>
+                                <td className="py-2.5 pr-4 text-muted-ink">45ms / mount (JSS)</td>
+                                <td className="py-2.5 pr-4 text-ink font-medium">0ms (Static Utilities)</td>
+                                <td className="py-2.5 text-cool font-medium whitespace-nowrap">Eliminated</td>
                               </tr>
                               <tr>
-                                <td className="py-2.5 font-medium text-ink">Keystroke Latency (RTE)</td>
-                                <td className="py-2.5 text-muted-ink">38ms average</td>
-                                <td className="py-2.5 text-ink font-medium">&lt;8ms average</td>
-                                <td className="py-2.5 text-ok font-medium">4.7x faster</td>
+                                <td className="py-2.5 pr-4 font-medium text-ink">Keystroke Latency (RTE)</td>
+                                <td className="py-2.5 pr-4 text-muted-ink">38ms average</td>
+                                <td className="py-2.5 pr-4 text-ink font-medium">&lt;8ms average</td>
+                                <td className="py-2.5 text-cool font-medium whitespace-nowrap">4.7x faster</td>
                               </tr>
                               <tr>
-                                <td className="py-2.5 font-medium text-ink">Dashboard Re-renders</td>
-                                <td className="py-2.5 text-muted-ink">14 renders / toggle</td>
-                                <td className="py-2.5 text-ink font-medium">2 renders (isolated)</td>
-                                <td className="py-2.5 text-ok font-medium">-85.7%</td>
+                                <td className="py-2.5 pr-4 font-medium text-ink">Dashboard Re-renders</td>
+                                <td className="py-2.5 pr-4 text-muted-ink">14 renders / toggle</td>
+                                <td className="py-2.5 pr-4 text-ink font-medium">2 renders (isolated)</td>
+                                <td className="py-2.5 text-cool font-medium whitespace-nowrap">-85.7%</td>
                               </tr>
                               <tr>
-                                <td className="py-2.5 font-medium text-ink">React Core Version</td>
-                                <td className="py-2.5 text-muted-ink">React 17 (MUI-pinned)</td>
-                                <td className="py-2.5 text-ink font-medium">React 19</td>
-                                <td className="py-2.5 text-ok font-medium">Upgraded</td>
+                                <td className="py-2.5 pr-4 font-medium text-ink">React Core Version</td>
+                                <td className="py-2.5 pr-4 text-muted-ink">React 17 (MUI-pinned)</td>
+                                <td className="py-2.5 pr-4 text-ink font-medium">React 19</td>
+                                <td className="py-2.5 text-cool font-medium whitespace-nowrap">Upgraded</td>
                               </tr>
                             </tbody>
                           </table>
@@ -298,8 +298,8 @@ async function CaseStudyContent({
                       <GenBIArchitectureFlow />
 
                       {/* 3-Tier Execution Architecture */}
-                      <div className="rounded-[10px] border border-rule bg-paper-2 p-4 sm:p-5 space-y-4 font-sans">
-                        <div className="flex items-center justify-between pb-2 border-b border-rule">
+                      <div className="rounded-[10px] border border-rule bg-paper-2 p-3.5 sm:p-5 space-y-4 font-sans">
+                        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-rule">
                           <h4 className="text-xs font-medium text-ink">
                             Three-Tier Multi-Modal Routing Pipeline
                           </h4>
@@ -325,8 +325,8 @@ async function CaseStudyContent({
                       </div>
 
                       {/* Key Architectural Decisions & Trade-offs Table */}
-                      <div className="rounded-[10px] border border-rule bg-paper-2 p-4 sm:p-5 space-y-3 font-sans">
-                        <div className="flex items-center justify-between pb-2 border-b border-rule">
+                      <div className="rounded-[10px] border border-rule bg-paper-2 p-3.5 sm:p-5 space-y-3 font-sans">
+                        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-rule">
                           <h4 className="text-xs font-medium text-ink">
                             Key Architectural Decisions &amp; Trade-offs
                           </h4>
@@ -336,45 +336,45 @@ async function CaseStudyContent({
                         </div>
 
                         <div className="overflow-x-auto">
-                          <table className="w-full text-left text-xs">
+                          <table className="w-full min-w-[540px] text-left text-xs">
                             <thead>
                               <tr className="border-b border-rule text-xs font-medium text-muted-ink">
-                                <th className="pb-2 font-medium">Architectural Decision</th>
-                                <th className="pb-2 font-medium">Why We Chose It</th>
+                                <th className="pb-2 pr-4 font-medium">Architectural Decision</th>
+                                <th className="pb-2 pr-4 font-medium">Why We Chose It</th>
                                 <th className="pb-2 font-medium">Trade-off Managed</th>
                               </tr>
                             </thead>
                             <tbody className="divide-y divide-rule console-measured text-[12px]">
                               <tr>
-                                <td className="py-2.5 font-medium text-ink">
+                                <td className="py-2.5 pr-4 font-medium text-ink align-top">
                                   Cube.js Query Emission vs. LLM Raw Numbers
                                 </td>
-                                <td className="py-2.5 text-ink-2">
+                                <td className="py-2.5 pr-4 text-ink-2 align-top">
                                   Ensures 100% mathematical accuracy and leverages semantic caching and role-based permissions on the data layer.
                                 </td>
-                                <td className="py-2.5 text-muted-ink">
+                                <td className="py-2.5 text-muted-ink align-top">
                                   Requires strict TypeScript/Zod schema validation on frontend before passing LLM-generated query JSON to chart renderer.
                                 </td>
                               </tr>
                               <tr>
-                                <td className="py-2.5 font-medium text-ink">
+                                <td className="py-2.5 pr-4 font-medium text-ink align-top">
                                   sandbox=&quot;allow-scripts&quot; without allow-same-origin
                                 </td>
-                                <td className="py-2.5 text-ink-2">
+                                <td className="py-2.5 pr-4 text-ink-2 align-top">
                                   Guarantees AI-generated dashboard HTML/JS cannot access parent localStorage, cookies, or React state even if prompt-injected.
                                 </td>
-                                <td className="py-2.5 text-muted-ink">
+                                <td className="py-2.5 text-muted-ink align-top">
                                   Prevents iframe from making direct authenticated fetch() calls, requiring a custom postMessage IPC bridge.
                                 </td>
                               </tr>
                               <tr>
-                                <td className="py-2.5 font-medium text-cool">
+                                <td className="py-2.5 pr-4 font-medium text-cool align-top">
                                   Dual Allowlist (Host IPC + Backend Gateway)
                                 </td>
-                                <td className="py-2.5 text-ink-2">
+                                <td className="py-2.5 pr-4 text-ink-2 align-top">
                                   Defense-in-depth ensures that even if a malformed message bypasses client checks, the backend drops unauthorized egress endpoints.
                                 </td>
-                                <td className="py-2.5 text-muted-ink">
+                                <td className="py-2.5 text-muted-ink align-top">
                                   Slightly higher latency (~5–10ms) for postMessage serialization, offset by TanStack Query caching on the host.
                                 </td>
                               </tr>
@@ -384,8 +384,8 @@ async function CaseStudyContent({
                       </div>
 
                       {/* Production Security Pattern: Host IPC Proxy Contract */}
-                      <div className="rounded-[10px] border border-rule bg-paper-2 p-4 sm:p-5 space-y-3 font-sans">
-                        <div className="flex items-center justify-between pb-2 border-b border-rule">
+                      <div className="rounded-[10px] border border-rule bg-paper-2 p-3.5 sm:p-5 space-y-3 font-sans">
+                        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-rule">
                           <h4 className="text-xs font-medium text-ink">
                             Host IPC Proxy Contract
                           </h4>
@@ -477,22 +477,22 @@ const res = await fetch(data.endpoint, {
           </section>
 
           {/* SECTION 3: Interactive PoC Sandbox */}
-          <section id="demo" className="scroll-mt-24 space-y-6">
+          <section id="demo" className="scroll-mt-28 lg:scroll-mt-24 space-y-6">
             <Card className="bg-paper-2 border-rule shadow-none rounded-[10px]">
-              <CardHeader>
-                <div className="flex items-center justify-between gap-4">
+              <CardHeader className="p-4 sm:p-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
                   <div>
                     <CardTitle className="text-lg font-medium text-ink">Interactive Case Study Sandbox</CardTitle>
                     <CardDescription className="text-xs text-muted-ink mt-1">
                       Live client-side proof-of-concept simulating production mechanics
                     </CardDescription>
                   </div>
-                  <span className="console-chip console-chip-amber shrink-0">
+                  <span className="console-chip console-chip-amber w-fit shrink-0">
                     Interactive PoC
                   </span>
                 </div>
               </CardHeader>
-              <CardContent>
+              <CardContent className="px-4 pb-4 pt-0 sm:p-6 sm:pt-0">
                 {slug === "multi-app-design-system-migration" && (
                   <div className="space-y-8">
                     <TipTapPlayground />

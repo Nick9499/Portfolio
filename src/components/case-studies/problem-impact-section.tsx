@@ -299,8 +299,8 @@ export function ProblemImpactSection({ slug, title }: ProblemImpactProps) {
   return (
     <div className="space-y-8 font-sans">
       {/* Problem Statement Card */}
-      <div className="rounded-[10px] border border-rule bg-paper-2 p-5 sm:p-6 space-y-3">
-        <div className="flex items-center justify-between gap-2">
+      <div className="rounded-[10px] border border-rule bg-paper-2 p-4 sm:p-6 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs font-medium text-console-accent">
             Problem Statement &amp; Scope
           </span>
@@ -333,13 +333,13 @@ export function ProblemImpactSection({ slug, title }: ProblemImpactProps) {
             return (
               <div
                 key={m.label}
-                className="console-panel-cell p-4 sm:p-5 flex flex-col justify-between"
+                className="console-panel-cell p-3.5 sm:p-5 flex flex-col justify-between"
               >
                 <div className="flex items-center justify-between text-muted-ink mb-2">
                   <Icon className="w-4 h-4 text-cool shrink-0" />
                   <span className="text-[11px] text-muted-ink">{m.label}</span>
                 </div>
-                <div className="console-measured text-2xl sm:text-3xl font-normal tracking-[-0.03em] text-ink">
+                <div className="console-measured text-xl sm:text-3xl font-normal tracking-[-0.03em] text-ink">
                   {m.value}
                 </div>
                 <div className="text-xs text-ink-2 mt-1">
@@ -365,7 +365,7 @@ export function ProblemImpactSection({ slug, title }: ProblemImpactProps) {
 
         <div className="console-panels grid-cols-1 md:grid-cols-2">
           {/* Bottlenecks */}
-          <div className="console-panel-cell p-5 space-y-4">
+          <div className="console-panel-cell p-4 sm:p-5 space-y-4">
             <div className="flex items-center gap-2 text-ink text-xs font-medium">
               <AlertTriangle className="w-4 h-4 text-console-accent shrink-0" />
               <span>{spec.bottleneckTitle}</span>
@@ -374,7 +374,7 @@ export function ProblemImpactSection({ slug, title }: ProblemImpactProps) {
             <ul className="space-y-3 text-xs sm:text-sm text-ink-2">
               {spec.bottlenecks.map((item) => (
                 <li key={item.title} className="flex items-start gap-2.5">
-                  <span className="console-measured text-bad shrink-0 mt-0.5">–</span>
+                  <span className="console-measured text-console-accent shrink-0 mt-0.5">–</span>
                   <div>
                     <span className="text-ink font-medium block">
                       {item.title}
@@ -389,8 +389,8 @@ export function ProblemImpactSection({ slug, title }: ProblemImpactProps) {
           </div>
 
           {/* Solution */}
-          <div className="console-well p-5 space-y-4">
-            <div className="flex items-center gap-2 text-ok text-xs font-medium">
+          <div className="console-well p-4 sm:p-5 space-y-4">
+            <div className="flex items-center gap-2 text-cool text-xs font-medium">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>{spec.solutionTitle}</span>
             </div>
@@ -398,7 +398,7 @@ export function ProblemImpactSection({ slug, title }: ProblemImpactProps) {
             <ul className="space-y-3 text-xs sm:text-sm text-ink-2">
               {spec.solutions.map((item) => (
                 <li key={item.title} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-ok shrink-0 mt-1" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-cool shrink-0 mt-1" />
                   <div>
                     <span className="text-ink font-medium block">
                       {item.title}
@@ -416,7 +416,7 @@ export function ProblemImpactSection({ slug, title }: ProblemImpactProps) {
 
       {/* Extra Figma-to-Code visual breakdown for CS-01 */}
       {slug === "multi-app-design-system-migration" && (
-        <div className="rounded-[10px] border border-rule bg-paper-2 p-5 sm:p-6 space-y-4">
+        <div className="rounded-[10px] border border-rule bg-paper-2 p-4 sm:p-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3">
             <div className="flex items-center gap-2">
               <Boxes className="w-4 h-4 text-cool" />

@@ -381,15 +381,15 @@ export function FirewallSimulator() {
           <div className="rounded-xl border border-rule bg-paper-2 p-4 font-mono text-[11px] text-ink-2 space-y-2">
             <div className="font-medium text-ink">Security Invariants:</div>
             <div className="flex items-start gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-ok shrink-0 mt-0.5" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-cool shrink-0 mt-0.5" />
               <span>Host page cannot query chrome.runtime APIs</span>
             </div>
             <div className="flex items-start gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-ok shrink-0 mt-0.5" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-cool shrink-0 mt-0.5" />
               <span>postMessage uses strict origin verification</span>
             </div>
             <div className="flex items-start gap-1.5">
-              <CheckCircle2 className="h-3.5 w-3.5 text-ok shrink-0 mt-0.5" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-cool shrink-0 mt-0.5" />
               <span>Service worker terminates stale connections</span>
             </div>
           </div>
@@ -398,7 +398,7 @@ export function FirewallSimulator() {
         {/* Live Event Stream Terminal */}
         <div className="lg:col-span-2 console-well rounded-xl p-4 font-mono text-xs flex flex-col justify-between min-h-[300px] transition-colors">
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-rule mb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-rule mb-3">
               <div className="flex items-center gap-2 text-ink">
                 <Terminal className="h-4 w-4 text-cool" />
                 <span className="font-medium">Live IPC Inspector &amp; Audit Stream</span>
@@ -447,7 +447,7 @@ export function FirewallSimulator() {
             </div>
           </div>
 
-          <div className="pt-3 border-t border-rule text-[11px] text-muted-ink flex items-center justify-between">
+          <div className="pt-3 border-t border-rule text-[11px] text-muted-ink flex flex-wrap items-center justify-between gap-2">
             <span>Isolation Audit: Enforced</span>
             <span className="console-measured">Manifest V3 Compliance: 100%</span>
           </div>

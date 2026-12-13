@@ -205,12 +205,42 @@ export const EXPERIENCE_DATA = [
     role: "Engineering Lead / Senior Frontend & Mobile Engineer",
     period: "Aug 2021 – Present",
     highlights: [
-      "Engineering Leadership & Delivery: Lead a team of 7 frontend and mobile developers; drive sprint planning, write PRDs, define High-Level (HLD) and Low-Level Designs (LLD), and enforce high engineering standards via code reviews.",
-      "UI Modernization & Design System: Spearheaded the architectural migration of the core web platform and 3 Chrome extensions from Material-UI (v4) to an in-house Tailwind CSS component system, establishing a unified design language and reducing third-party dependency overhead across 4 apps.",
-      "GenAI Interface Development: Architected the front-end for Taghash AI, implementing interactive workflows for document analysis, automatic file generation/summarization, and dynamic rendering of data visualizations, charts, and dashboards.",
-      "Data Fetching & State Architecture: Engineered reliable, performant client-side architecture using TanStack Query for asynchronous server-state caching/synchronization and Redux for global application state.",
-      "Core Product Systems: Designed and built an enterprise Task Management System with complex hierarchical data (statuses, progress indicators, subtasks, file attachments) and a versatile List & Bookmarking System for batch-organizing entities.",
-      "Mobile & Extension Releases: Maintained and expanded the company’s cross-platform Flutter mobile app for over a year; continuously handled production release cycles for 100+ active enterprise users across the Chrome Web Store, Google Play Store, and iOS App Store.",
+      {
+        title: "Engineering Leadership",
+        badge: "7 Devs",
+        detail:
+          "Lead 7 frontend & mobile engineers across PRDs, HLD/LLD specs, sprint planning, and reviews.",
+      },
+      {
+        title: "UI Modernization",
+        badge: "4 Apps",
+        detail:
+          "Migrated core web app and 3 Chrome extensions from MUI v4 to in-house Tailwind components.",
+      },
+      {
+        title: "GenAI Workspace",
+        badge: "Taghash AI",
+        detail:
+          "Built document analysis, file generation, and dynamic chart/dashboard UIs for Taghash AI.",
+      },
+      {
+        title: "State & Data Sync",
+        badge: "Query + Redux",
+        detail:
+          "Engineered server-state caching and sync via TanStack Query paired with Redux global state.",
+      },
+      {
+        title: "Task & List Engines",
+        badge: "Core Product",
+        detail:
+          "Built hierarchical task management (subtasks, attachments, progress) and batch list bookmarking.",
+      },
+      {
+        title: "Multi-Store Releases",
+        badge: "100+ Users",
+        detail:
+          "Maintained Flutter mobile app and shipped releases across Chrome, Google Play, and iOS App Store.",
+      },
     ],
   },
   {
@@ -219,9 +249,24 @@ export const EXPERIENCE_DATA = [
     role: "Lead Software Consultant (Web & Mobile)",
     period: "Aug 2025 – Aug 2026",
     highlights: [
-      "Team Direction & Delivery: Directed an agile team of 5 engineers from initial discovery through production delivery for a full-scale e-commerce and CRM platform.",
-      "CRM & Telephony Platform: Built high-converting checkout funnels, comprehensive reporting dashboards, and integrated telephony workflows inspired by platforms like Checkout Champ.",
-      "Companion Mobile Application: Designed and deployed a cross-platform Flutter application for the CRM, enabling remote access to live sales metrics, customer communications, and lead pipelines.",
+      {
+        title: "Team Direction",
+        badge: "5 Engineers",
+        detail:
+          "Directed a 5-engineer agile team from discovery through launch on an e-commerce & CRM platform.",
+      },
+      {
+        title: "CRM & Telephony",
+        badge: "Web Platform",
+        detail:
+          "Built high-converting checkout funnels, reporting dashboards, and integrated telephony workflows.",
+      },
+      {
+        title: "Companion Mobile App",
+        badge: "Flutter",
+        detail:
+          "Shipped cross-platform Flutter CRM app for live sales metrics, customer comms, and lead pipelines.",
+      },
     ],
   },
 ];

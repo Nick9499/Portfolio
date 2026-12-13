@@ -5,9 +5,9 @@ import { BrandLogo } from "@/components/brand/BrandLogo"
 
 export function Footer() {
   return (
-    <footer className="border-t border-rule bg-paper-3 text-muted-ink py-12 sm:py-14 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
+    <footer className="border-t border-rule bg-paper-3 text-muted-ink pt-10 pb-6 sm:pt-12 sm:pb-8 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
       <div className="mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-rule">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 pb-8 border-b border-rule">
           <div className="sm:col-span-2 space-y-3">
             <div className="flex flex-wrap items-center gap-2.5">
               <BrandLogo size={22} />
@@ -105,11 +105,11 @@ export function Footer() {
         </div>
 
         {/* Colophon */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-ink text-center sm:text-left">
+        <div className="pt-5 sm:pt-6 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4 text-xs text-muted-ink text-center sm:text-left">
           <div className="console-measured flex items-center justify-center sm:justify-start gap-2">
             <Terminal className="h-3.5 w-3.5 text-cool shrink-0" />
             <span>
-              Next.js App Router / Console System / ReactFlow
+              Next.js / Console System / ReactFlow
             </span>
           </div>
           <div className="console-measured">

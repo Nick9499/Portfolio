@@ -38,10 +38,10 @@ export function CaseStudyGrid() {
             >
               <Link
                 href={`/work/${study.slug}`}
-                className="flex flex-col justify-between w-full p-6 sm:p-7 group"
+                className="flex flex-col justify-between w-full p-4 sm:p-6 lg:p-7 group"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="console-chip console-chip-cool console-measured">
                       {study.id}
                     </span>
@@ -79,7 +79,7 @@ export function CaseStudyGrid() {
                   <ul className="space-y-1.5 text-xs text-ink-2">
                     {study.metrics.slice(0, 2).map((metric, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-ok shrink-0 mt-0.5" />
+                        <CheckCircle2 className="h-3.5 w-3.5 text-cool shrink-0 mt-0.5" />
                         <span className="line-clamp-2 leading-snug console-measured">
                           {metric}
                         </span>

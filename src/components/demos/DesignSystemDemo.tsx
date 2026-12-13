@@ -5,7 +5,7 @@ import { Flame, Gauge, RefreshCw, Zap } from "lucide-react"
 
 export function DesignSystemDemo() {
   const [activeSystem, setActiveSystem] = React.useState<"tailwind" | "mui">("tailwind")
-  const [activeTheme, setActiveTheme] = React.useState<"zinc" | "emerald" | "contrast">("zinc")
+  const [activeTheme, setActiveTheme] = React.useState<"neutral" | "amber" | "cool">("neutral")
   const [isSimulating, setIsSimulating] = React.useState(false)
 
   const metrics = {
@@ -21,15 +21,15 @@ export function DesignSystemDemo() {
   }
 
   const themeColors = {
-    zinc: {
-      primary: "bg-paper-3 text-ink border border-rule-2 hover:bg-paper",
+    neutral: {
+      primary: "bg-ink text-paper hover:opacity-90",
       accent: "console-chip console-measured",
     },
-    emerald: {
+    amber: {
       primary: "bg-console-accent text-accent-ink hover:opacity-90",
       accent: "console-chip console-chip-amber console-measured",
     },
-    contrast: {
+    cool: {
       primary: "bg-cool-soft text-cool border border-cool hover:opacity-90",
       accent: "console-chip console-chip-cool console-measured",
     },
@@ -72,16 +72,16 @@ export function DesignSystemDemo() {
         <div className="flex items-center justify-between sm:justify-end gap-3 pt-1 sm:pt-0">
           <div className="flex items-center gap-1.5">
             <span className="text-xs font-medium text-muted-ink">Tokens:</span>
-            {(["zinc", "emerald", "contrast"] as const).map((t) => (
+            {(["neutral", "amber", "cool"] as const).map((t) => (
               <button
                 key={t}
                 type="button"
                 onClick={() => setActiveTheme(t)}
                 aria-label={`Select ${t} token theme`}
                 className={`h-5 w-5 rounded-full border-2 transition-colors cursor-pointer ${
-                  t === "zinc"
+                  t === "neutral"
                     ? "bg-muted-ink"
-                    : t === "emerald"
+                    : t === "amber"
                     ? "bg-console-accent"
                     : "bg-cool"
                 } ${activeTheme === t ? "border-ink scale-110" : "border-transparent opacity-60 hover:opacity-100"}`}
@@ -111,7 +111,7 @@ export function DesignSystemDemo() {
           <div className="console-measured mt-2 text-2xl font-normal text-ink">
             {activeSystem === "tailwind" ? metrics.tailwind.bundle : metrics.mui.bundle}
           </div>
-          <div className="mt-1 text-xs text-muted-ink">
+          <div className={`mt-1 text-xs ${activeSystem === "tailwind" ? "text-cool" : "text-muted-ink"}`}>
             {activeSystem === "tailwind"
               ? "↓ 92% reduction (zero runtime CSS-in-JS)"
               : "Includes Material-UI core & JSS runtime"}
@@ -126,7 +126,7 @@ export function DesignSystemDemo() {
           <div className="console-measured mt-2 text-2xl font-normal text-ink">
             {activeSystem === "tailwind" ? metrics.tailwind.renderTime : metrics.mui.renderTime}
           </div>
-          <div className="mt-1 text-xs text-muted-ink">
+          <div className={`mt-1 text-xs ${activeSystem === "tailwind" ? "text-cool" : "text-muted-ink"}`}>
             {activeSystem === "tailwind"
               ? "Pure class concatenation via twMerge"
               : "Evaluates style objects on render"}
@@ -141,7 +141,7 @@ export function DesignSystemDemo() {
           <div className="console-measured mt-2 text-2xl font-normal text-ink">
             {activeSystem === "tailwind" ? metrics.tailwind.styleRecalcs : metrics.mui.styleRecalcs}
           </div>
-          <div className="mt-1 text-xs text-muted-ink">
+          <div className={`mt-1 text-xs ${activeSystem === "tailwind" ? "text-cool" : "text-bad"}`}>
             {activeSystem === "tailwind"
               ? "No <style> tags injected into extension DOM"
               : "Dynamic style injection per component mount"}
@@ -150,8 +150,8 @@ export function DesignSystemDemo() {
       </div>
 
       {/* Component Visual Spec Preview */}
-      <div className="rounded-[10px] border border-rule console-well p-6 space-y-6 transition-colors">
-        <div className="flex items-center justify-between border-b border-rule pb-4">
+      <div className="rounded-[10px] border border-rule console-well p-4 sm:p-6 space-y-6 transition-colors">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-4">
           <div>
             <h4 className="text-sm font-medium text-ink">
               Interactive Design System Component Preview
@@ -161,7 +161,7 @@ export function DesignSystemDemo() {
             </p>
           </div>
           <span className={currentTheme.accent}>
-            Active Theme: {activeTheme}
+            Active Token: {activeTheme}
           </span>
         </div>
 

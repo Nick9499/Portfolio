@@ -203,7 +203,7 @@ export function GenAiStreamDemo() {
 
           <div className="pt-3 border-t border-rule flex items-center justify-between text-[11px] text-muted-ink">
             <span>Buffer: 60 FPS requestAnimationFrame batching</span>
-            <span className="text-ok font-medium">Zero UI frame drops</span>
+            <span className="text-cool font-medium">Zero UI frame drops</span>
           </div>
         </div>
 

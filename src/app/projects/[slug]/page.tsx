@@ -26,16 +26,19 @@ const PROJECT_SECTIONS: SectionItem[] = [
     id: "overview",
     number: "01",
     title: "Overview & Stack",
+    shortTitle: "Overview",
   },
   {
     id: "architecture",
     number: "02",
     title: "AWS & Full-Stack HLD",
+    shortTitle: "HLD / Flow",
   },
   {
     id: "explorer",
     number: "03",
     title: "Infra, AI & Live API",
+    shortTitle: "Explorer",
   },
 ]
 
@@ -169,7 +172,7 @@ async function ProjectContent({
       </div>
 
       {/* Left Sticky Vertical Navigation + Content */}
-      <div className="flex-1 min-h-0 flex flex-col lg:flex-row gap-8 xl:gap-12 items-start mt-6">
+      <div className="flex-1 min-h-0 flex flex-col lg:flex-row gap-8 xl:gap-12 items-stretch lg:items-start mt-6">
         <CaseStudyNav sections={PROJECT_SECTIONS} label="Project Spec" />
 
         <div
@@ -177,10 +180,10 @@ async function ProjectContent({
           className="flex-1 min-w-0 w-full space-y-12 sm:space-y-16 pb-12 scroll-smooth"
         >
           {/* SECTION 1: Overview & Full-Stack Capabilities */}
-          <section id="overview" className="scroll-mt-24 space-y-6">
+          <section id="overview" className="scroll-mt-28 lg:scroll-mt-24 space-y-6">
             {/* Problem & Product Statement Card */}
-            <div className="rounded-[10px] border border-rule bg-paper-2 p-5 sm:p-6 space-y-3">
-              <div className="flex items-center justify-between">
+            <div className="rounded-[10px] border border-rule bg-paper-2 p-4 sm:p-6 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-medium text-console-accent">
                   Full-Stack Product Scope
                 </span>
@@ -220,7 +223,7 @@ async function ProjectContent({
 
             {/* Three-Column Stack Breakdown */}
             <div className="console-panels grid-cols-1 md:grid-cols-3">
-              <div className="console-panel-cell p-5 space-y-3">
+              <div className="console-panel-cell p-4 sm:p-5 space-y-3">
                 <div className="text-sm flex items-center gap-2 font-medium text-ink">
                   <Layers className="h-4 w-4 text-cool" />
                   <span>Frontend (Vercel)</span>
@@ -234,7 +237,7 @@ async function ProjectContent({
                 </div>
               </div>
 
-              <div className="console-panel-cell p-5 space-y-3">
+              <div className="console-panel-cell p-4 sm:p-5 space-y-3">
                 <div className="text-sm flex items-center gap-2 font-medium text-ink">
                   <Server className="h-4 w-4 text-cool" />
                   <span>Backend Engine</span>
@@ -248,7 +251,7 @@ async function ProjectContent({
                 </div>
               </div>
 
-              <div className="console-panel-cell p-5 space-y-3">
+              <div className="console-panel-cell p-4 sm:p-5 space-y-3">
                 <div className="text-sm flex items-center gap-2 font-medium text-ink">
                   <Cloud className="h-4 w-4 text-console-accent" />
                   <span>AWS &amp; DevOps</span>
@@ -268,24 +271,24 @@ async function ProjectContent({
           </section>
 
           {/* SECTION 2: AWS & Full-Stack HLD */}
-          <section id="architecture" className="scroll-mt-24 space-y-6">
+          <section id="architecture" className="scroll-mt-28 lg:scroll-mt-24 space-y-6">
             <Card className="bg-paper-2 border-rule shadow-none rounded-[10px]">
-              <CardHeader>
-                <div className="flex items-center justify-between gap-4">
+              <CardHeader className="p-4 sm:p-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
                   <div>
                     <CardTitle className="text-lg font-medium text-ink">Full-Stack &amp; AWS Cloud Architecture (HLD)</CardTitle>
                     <CardDescription className="text-xs text-muted-ink mt-1">
                       Edge rewrites on Vercel, Caddy TLS proxy on AWS EC2 t3.micro, OpenBao Vault, S3 object storage, and BullMQ background queues
                     </CardDescription>
                   </div>
-                  <span className="console-chip console-chip-cool console-measured shrink-0">
+                  <span className="console-chip console-chip-cool console-measured w-fit shrink-0">
                     AWS + Vercel
                   </span>
                 </div>
               </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="rounded-[10px] border border-rule console-well p-5 sm:p-6 space-y-4">
-                  <div className="flex items-center justify-between border-b border-rule pb-3">
+              <CardContent className="px-4 pb-4 pt-0 sm:p-6 sm:pt-0 space-y-5 sm:space-y-6">
+                <div className="rounded-[10px] border border-rule console-well p-3.5 sm:p-6 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-3">
                     <div className="flex items-center gap-2 text-xs font-medium text-ink">
                       <Workflow className="h-4 w-4 text-cool" />
                       <span>Production Request &amp; Infra Graph</span>
@@ -298,24 +301,45 @@ async function ProjectContent({
 
                 {/* Security & Vault Invariants */}
                 <div className="console-panels grid-cols-1 md:grid-cols-2">
-                  <div className="console-panel-cell p-4 space-y-1.5">
-                    <div className="flex items-center gap-2 text-xs font-medium text-ink">
-                      <KeyRound className="h-4 w-4 text-cool" />
-                      <span>OpenBao AppRole &amp; Transit Encryption</span>
+                  <div className="console-panel-cell p-4 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-xs font-medium text-ink">
+                        <KeyRound className="h-4 w-4 text-cool shrink-0" />
+                        <span>OpenBao Vault &amp; Transit</span>
+                      </div>
+                      <span className="console-chip console-chip-cool console-measured shrink-0">
+                        1h TTL
+                      </span>
                     </div>
                     <p className="text-xs text-ink-2 leading-relaxed">
-                      Express authenticates to OpenBao via AppRole (<code className="console-measured text-cool">1h</code> TTL) with least-privilege policy access to <code className="console-measured">secret/data/searchy*</code> and encrypts third-party OAuth tokens using <code className="console-measured">transit/encrypt/searchy-app-key</code>.
+                      Scoped AppRole secrets access plus Transit encryption for OAuth tokens.
                     </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      <span className="console-chip console-measured">AppRole Auth</span>
+                      <span className="console-chip console-measured">KV v2 Policy</span>
+                      <span className="console-chip console-measured">Transit OAuth Keys</span>
+                    </div>
                   </div>
 
-                  <div className="console-panel-cell p-4 space-y-1.5">
-                    <div className="flex items-center gap-2 text-xs font-medium text-ink">
-                      <ShieldCheck className="h-4 w-4 text-console-accent" />
-                      <span>Edge Bot Defense &amp; Auth Hardening</span>
+                  <div className="console-panel-cell p-4 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-xs font-medium text-ink">
+                        <ShieldCheck className="h-4 w-4 text-console-accent shrink-0" />
+                        <span>Edge Bot &amp; Auth Defense</span>
+                      </div>
+                      <span className="console-chip console-chip-amber console-measured shrink-0">
+                        Zero-Trust
+                      </span>
                     </div>
                     <p className="text-xs text-ink-2 leading-relaxed">
-                      Combines Cloudflare Turnstile verification, Caddy <code className="console-measured">trust proxy</code> rate limiting, JWT + HttpOnly cookie sessions, 6-digit email OTP verification, and <code className="console-measured">otplib</code> QR 2FA.
+                      Layered edge bot checks, proxy rate limits, and multi-factor sessions.
                     </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      <span className="console-chip console-measured">Turnstile</span>
+                      <span className="console-chip console-measured">Caddy Rate Limit</span>
+                      <span className="console-chip console-measured">HttpOnly JWT</span>
+                      <span className="console-chip console-measured">Email OTP &amp; 2FA</span>
+                    </div>
                   </div>
                 </div>
               </CardContent>
@@ -323,22 +347,22 @@ async function ProjectContent({
           </section>
 
           {/* SECTION 3: Interactive Spec Explorer */}
-          <section id="explorer" className="scroll-mt-24 space-y-6">
+          <section id="explorer" className="scroll-mt-28 lg:scroll-mt-24 space-y-6">
             <Card className="bg-paper-2 border-rule shadow-none rounded-[10px]">
-              <CardHeader>
-                <div className="flex items-center justify-between gap-4">
+              <CardHeader className="p-4 sm:p-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
                   <div>
                     <CardTitle className="text-lg font-medium text-ink">AWS Deployment, AI Agent &amp; Live API Explorer</CardTitle>
                     <CardDescription className="text-xs text-muted-ink mt-1">
                       Inspect the exact t3.micro container stack, AI tool-calling pipeline, Express route surface, and live edge health probe
                     </CardDescription>
                   </div>
-                  <span className="console-chip console-chip-amber shrink-0">
+                  <span className="console-chip console-chip-amber w-fit shrink-0">
                     Interactive Spec
                   </span>
                 </div>
               </CardHeader>
-              <CardContent>
+              <CardContent className="px-4 pb-4 pt-0 sm:p-6 sm:pt-0">
                 <SearchySpecExplorer />
               </CardContent>
             </Card>

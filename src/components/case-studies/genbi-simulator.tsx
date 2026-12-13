@@ -20,6 +20,12 @@ import {
   Sparkles,
   RefreshCw,
 } from "lucide-react"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { useTheme } from "@/components/theme/ThemeProvider"
 import {
   ResponsiveContainer,
@@ -303,56 +309,71 @@ export function GenBISimulator() {
   const axisStroke = isDark ? "#87847c" : "#646158"
 
   return (
-    <div className="rounded-2xl border border-rule bg-paper overflow-hidden transition-colors">
+    <div className="rounded-2xl border border-rule bg-paper transition-colors">
       {/* Mode Switcher Header - Animated Sliding Underline Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-rule bg-paper-2 px-4 pt-1">
-        <div className="flex items-center gap-6 overflow-x-auto no-scrollbar relative">
-          {(
-            [
-              { id: "chat", label: "1. SSE Token Stream", icon: MessageSquare },
-              { id: "cube", label: "2. Cube.js Semantic Query", icon: BarChart3 },
-              { id: "iframe", label: "3. Sandboxed iFrame & IPC Firewall", icon: ShieldCheck },
-            ] as const
-          ).map((mode) => {
-            const isActive = activeMode === mode.id
-            const Icon = mode.icon
-            return (
-              <button
-                key={mode.id}
-                type="button"
-                onClick={() => setActiveMode(mode.id)}
-                className={`relative flex items-center gap-2 py-3 px-0.5 text-xs font-mono transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  isActive
-                    ? "text-ink font-medium"
-                    : "text-muted-ink hover:text-ink font-normal"
-                }`}
-              >
-                <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-console-accent" : "text-muted-ink"}`} />
-                <span>{mode.label}</span>
-                {isActive && (
-                  <motion.div
-                    layoutId="genbiModeIndicator"
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-console-accent"
-                    transition={{ type: "spring", stiffness: 450, damping: 35 }}
-                  />
-                )}
-              </button>
-            )
-          })}
-        </div>
+      <TooltipProvider delayDuration={150}>
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-t-2xl border-b border-rule bg-paper-2 px-2 sm:px-4 pt-1">
+          <div className="grid grid-cols-3 w-full sm:w-auto sm:flex sm:items-center sm:gap-6 relative">
+            {(
+              [
+                { id: "chat", label: "1. SSE Token Stream", tabletLabel: "1. SSE Stream", icon: MessageSquare },
+                { id: "cube", label: "2. Cube.js Semantic Query", tabletLabel: "2. Cube.js Query", icon: BarChart3 },
+                { id: "iframe", label: "3. Sandboxed iFrame & IPC Firewall", tabletLabel: "3. iFrame Sandbox", icon: ShieldCheck },
+              ] as const
+            ).map((mode, idx) => {
+              const isActive = activeMode === mode.id
+              const Icon = mode.icon
+              const align = idx === 0 ? "start" : idx === 2 ? "end" : "center"
+              return (
+                <Tooltip key={mode.id} className="w-full sm:w-auto">
+                  <TooltipTrigger asChild>
+                    <button
+                      type="button"
+                      aria-label={mode.label}
+                      onClick={() => setActiveMode(mode.id)}
+                      className={`relative flex w-full sm:w-auto items-center justify-center sm:justify-start gap-2 py-3 px-2 sm:px-0.5 text-xs font-mono transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        isActive
+                          ? "text-ink font-medium"
+                          : "text-muted-ink hover:text-ink font-normal"
+                      }`}
+                    >
+                      <Icon className={`w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0 ${isActive ? "text-console-accent" : "text-muted-ink"}`} />
+                      <span className="hidden sm:inline xl:hidden">{mode.tabletLabel}</span>
+                      <span className="hidden xl:inline">{mode.label}</span>
+                      {isActive && (
+                        <motion.div
+                          layoutId="genbiModeIndicator"
+                          className="absolute bottom-0 left-0 right-0 h-[2px] bg-console-accent"
+                          transition={{ type: "spring", stiffness: 450, damping: 35 }}
+                        />
+                      )}
+                    </button>
+                  </TooltipTrigger>
+                  <TooltipContent
+                    side="bottom"
+                    align={align}
+                    className="font-mono text-[11px] max-w-[calc(100vw-3rem)] truncate sm:hidden"
+                  >
+                    {mode.label}
+                  </TooltipContent>
+                </Tooltip>
+              )
+            })}
+          </div>
 
-        <span className="text-[11px] font-mono text-muted-ink flex items-center gap-1.5 whitespace-nowrap shrink-0 py-2">
-          <Activity className="w-3.5 h-3.5 text-ok shrink-0" />
-          <span>Interactive GenBI Sandbox</span>
-        </span>
-      </div>
+          <span className="hidden xl:flex text-[11px] font-mono text-muted-ink items-center gap-1.5 whitespace-nowrap shrink-0 py-2">
+            <Activity className="w-3.5 h-3.5 text-cool shrink-0" />
+            <span>Interactive GenBI Sandbox</span>
+          </span>
+        </div>
+      </TooltipProvider>
 
       {/* Interactive Canvas Viewport */}
-      <div className="p-5 sm:p-6 min-h-[360px] flex flex-col justify-center">
+      <div className="p-3.5 sm:p-6 min-h-[320px] sm:min-h-[360px] flex flex-col justify-center">
         {/* MODE 1: CHUNKED SSE STREAM */}
         {activeMode === "chat" && (
           <div className="space-y-4 max-w-3xl">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="console-chip">
                   HTTP/SSE STREAM (CHUNKS)
@@ -387,11 +408,11 @@ export function GenBISimulator() {
 
             <div className="flex flex-wrap items-center gap-4 text-[11px] font-mono text-muted-ink pt-1">
               <span className="flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-ok" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-cool" />
                 <span>Zero Frame Drops (requestAnimationFrame batching)</span>
               </span>
               <span className="flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-ok" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-cool" />
                 <span>TanStack Query Invalidation hooks mounted</span>
               </span>
             </div>
@@ -443,7 +464,7 @@ export function GenBISimulator() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={replayChartAnimation}
@@ -453,7 +474,7 @@ export function GenBISimulator() {
                   <RefreshCw className="w-3 h-3 text-cool" />
                   <span>Replay Animation</span>
                 </button>
-                <span className="console-chip-cool whitespace-nowrap shrink-0">
+                <span className="console-chip-cool max-w-full truncate">
                   100% Math Verification Guarantee
                 </span>
               </div>

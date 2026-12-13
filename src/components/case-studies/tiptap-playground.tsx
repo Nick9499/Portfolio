@@ -111,7 +111,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Priya Sharma",
     email: "priya.sharma@taghash.io",
     role: "Senior QA Automation",
-    avatarColor: "bg-ok-soft text-ok border border-rule-2",
+    avatarColor: "bg-paper-3 text-ink border border-rule-2",
     initials: "PS",
   },
   {
@@ -143,7 +143,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Maya Patel",
     email: "maya.patel@taghash.io",
     role: "Design Systems Engineer",
-    avatarColor: "bg-ok-soft text-ok border border-rule-2",
+    avatarColor: "bg-paper-3 text-ink border border-rule-2",
     initials: "MP",
   },
   {
@@ -175,7 +175,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Sofia Gomez",
     email: "sofia.g@taghash.io",
     role: "Full Stack Engineer",
-    avatarColor: "bg-ok-soft text-ok border border-rule-2",
+    avatarColor: "bg-paper-3 text-ink border border-rule-2",
     initials: "SG",
   },
   {
@@ -352,11 +352,11 @@ export function TipTapPlayground() {
           <li>Unblock React 19 compiler with zero downtime</li>
         </ol>
         <div class="task-item" data-type="task-item" style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
-          <input type="checkbox" checked contenteditable="false" style="width: 1rem; height: 1rem; accent-color: #10b981; cursor: pointer;" />
+          <input type="checkbox" checked contenteditable="false" style="width: 1rem; height: 1rem; accent-color: var(--console-accent); cursor: pointer;" />
           <span contenteditable="true" style="flex: 1; outline: none; text-decoration: line-through; opacity: 0.7;">Eliminate Quill monolithic bundle overhead (-85KB gzip)</span>
         </div>
         <div class="task-item" data-type="task-item" style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
-          <input type="checkbox" contenteditable="false" style="width: 1rem; height: 1rem; accent-color: #10b981; cursor: pointer;" />
+          <input type="checkbox" contenteditable="false" style="width: 1rem; height: 1rem; accent-color: var(--console-accent); cursor: pointer;" />
           <span contenteditable="true" style="flex: 1; outline: none;">Integrate react-scan profiling for zero wasted renders</span>
         </div>
       `
@@ -598,7 +598,7 @@ export function TipTapPlayground() {
         newCheckbox.type = "checkbox"
         newCheckbox.setAttribute("contenteditable", "false")
         newCheckbox.style.cssText =
-          "width: 1rem; height: 1rem; accent-color: #10b981; cursor: pointer;"
+          "width: 1rem; height: 1rem; accent-color: var(--console-accent); cursor: pointer;"
 
         const newSpan = document.createElement("span")
         newSpan.setAttribute("contenteditable", "true")
@@ -856,7 +856,7 @@ export function TipTapPlayground() {
     if (type === "task") {
       const checklistHtml = `
         <div class="task-item" data-type="task-item" style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem; margin-bottom: 0.5rem;">
-          <input type="checkbox" contenteditable="false" style="width: 1rem; height: 1rem; accent-color: #10b981; cursor: pointer;" />
+          <input type="checkbox" contenteditable="false" style="width: 1rem; height: 1rem; accent-color: var(--console-accent); cursor: pointer;" />
           <span contenteditable="true" style="flex: 1; outline: none;"><br></span>
         </div>
       `
@@ -918,7 +918,7 @@ export function TipTapPlayground() {
     restoreSavedRange()
     const checklistHtml = `
       <div class="task-item" data-type="task-item" style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem; margin-bottom: 0.5rem;">
-        <input type="checkbox" contenteditable="false" style="width: 1rem; height: 1rem; accent-color: #10b981; cursor: pointer;" />
+        <input type="checkbox" contenteditable="false" style="width: 1rem; height: 1rem; accent-color: var(--console-accent); cursor: pointer;" />
         <span contenteditable="true" style="flex: 1; outline: none;">New verification task item...</span>
       </div>
     `
@@ -1021,7 +1021,7 @@ export function TipTapPlayground() {
             <div className="console-measured text-base font-medium text-ink mt-0.5">
               {activeEngine === "tiptap" ? "127 KB (-58.9%)" : "310 KB (Monolithic)"}
             </div>
-            <div className={`text-[10px] font-mono mt-1 ${activeEngine === "tiptap" ? "text-ok" : "text-muted-ink"}`}>
+            <div className={`text-[10px] font-mono mt-1 ${activeEngine === "tiptap" ? "text-cool" : "text-muted-ink"}`}>
               {activeEngine === "tiptap" ? "Tree-shakable extensions" : "Heavy global stylesheets"}
             </div>
           </div>
@@ -1031,7 +1031,7 @@ export function TipTapPlayground() {
             <div className="console-measured text-base font-medium text-ink mt-0.5">
               {activeEngine === "tiptap" ? "< 8ms (4.7x faster)" : "38ms (DOM Thrashing)"}
             </div>
-            <div className={`text-[10px] font-mono mt-1 ${activeEngine === "tiptap" ? "text-ok" : "text-muted-ink"}`}>
+            <div className={`text-[10px] font-mono mt-1 ${activeEngine === "tiptap" ? "text-cool" : "text-muted-ink"}`}>
               {activeEngine === "tiptap" ? "Isolated AST state updates" : "Parent sidebar re-renders"}
             </div>
           </div>
@@ -1041,7 +1041,7 @@ export function TipTapPlayground() {
             <div className="console-measured text-base font-medium text-ink mt-0.5">
               {activeEngine === "tiptap" ? "0 ms (Tailwind)" : "45 ms (MUI JSS Inject)"}
             </div>
-            <div className={`text-[10px] font-mono mt-1 ${activeEngine === "tiptap" ? "text-ok" : "text-muted-ink"}`}>
+            <div className={`text-[10px] font-mono mt-1 ${activeEngine === "tiptap" ? "text-cool" : "text-muted-ink"}`}>
               {activeEngine === "tiptap" ? "Zero runtime CSS-in-JS" : "Blocks React 19 compiler"}
             </div>
           </div>
@@ -1051,7 +1051,7 @@ export function TipTapPlayground() {
             <div className="console-measured text-base font-medium text-ink mt-0.5">
               {activeEngine === "tiptap" ? "React 19 (Unblocked)" : "React 17 (Pinned by MUI)"}
             </div>
-            <div className={`text-[10px] font-mono mt-1 ${activeEngine === "tiptap" ? "text-ok" : "text-muted-ink"}`}>
+            <div className={`text-[10px] font-mono mt-1 ${activeEngine === "tiptap" ? "text-cool" : "text-muted-ink"}`}>
               {activeEngine === "tiptap" ? "Server actions & Auto-memo" : "Blocked by legacy JSS hooks"}
             </div>
           </div>
@@ -1244,6 +1244,8 @@ export function TipTapPlayground() {
             </div>
           </div>
 
+          {/* THE SINGLE UNIFIED CONTENTEDITABLE INPUT CANVAS */}
+          <div className="relative">
           {/* FLOATING POPOVER 1: Team Mention (@) Popover */}
           <AnimatePresence>
             {showMentionPopover && (
@@ -1253,7 +1255,7 @@ export function TipTapPlayground() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.98 }}
                 transition={{ duration: 0.15 }}
-                className="absolute top-12 left-4 sm:left-8 z-30 w-[380px] sm:w-[420px] max-w-[calc(100%-2rem)] rounded-xl border border-rule-2 bg-paper p-3 shadow-xl"
+                className="absolute top-2 inset-x-2 sm:inset-x-auto sm:left-6 z-30 w-auto sm:w-[420px] rounded-xl border border-rule-2 bg-paper p-3 shadow-lg"
               >
                 <div className="flex items-center gap-2 px-1.5 pb-2.5 mb-1.5 border-b border-rule">
                   <Search className="w-3.5 h-3.5 text-muted-ink shrink-0" />
@@ -1315,7 +1317,7 @@ export function TipTapPlayground() {
                   </button>
                 </div>
 
-                <div className="max-h-72 sm:max-h-80 overflow-y-auto hover-scrollbar px-1.5 py-1 space-y-1">
+                <div className="max-h-56 sm:max-h-72 overflow-y-auto hover-scrollbar px-1.5 py-1 space-y-1">
                   {filteredMembers.length === 0 ? (
                     <div className="text-center py-4 text-xs text-muted-ink font-mono">
                       No team members found
@@ -1389,13 +1391,13 @@ export function TipTapPlayground() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.98 }}
                 transition={{ duration: 0.15 }}
-                className="absolute top-12 left-12 sm:left-32 z-30 w-80 sm:w-[340px] max-w-[calc(100%-2rem)] rounded-xl border border-rule-2 bg-paper p-2.5 shadow-xl"
+                className="absolute top-2 inset-x-2 sm:inset-x-auto sm:left-28 z-30 w-auto sm:w-[340px] rounded-xl border border-rule-2 bg-paper p-2.5 shadow-lg"
               >
                 <div className="text-[11px] font-mono font-medium text-cool px-1.5 py-1 mb-1">
                   Insert Block Element
                 </div>
 
-                <div className="space-y-1 max-h-72 overflow-y-auto hover-scrollbar px-1.5 py-0.5">
+                <div className="space-y-1 max-h-56 sm:max-h-72 overflow-y-auto hover-scrollbar px-1.5 py-0.5">
                   {SLASH_COMMANDS.map((cmd, idx) => {
                     const isSelected = idx === selectedSlashIndex
                     const IconComponent = cmd.icon
@@ -1441,8 +1443,6 @@ export function TipTapPlayground() {
             )}
           </AnimatePresence>
 
-          {/* THE SINGLE UNIFIED CONTENTEDITABLE INPUT CANVAS */}
-          <div className="relative">
             {isEmpty && (
               <div className="pointer-events-none absolute top-5 left-5 right-5 select-none text-muted-ink font-sans leading-relaxed z-10">
                 {/* Primary inline line (aligned with initial cursor) */}
@@ -1505,6 +1505,7 @@ export function TipTapPlayground() {
               ref={editorRef}
               contentEditable
               suppressContentEditableWarning
+              spellCheck={false}
               onKeyDown={(e) => {
                 handleKeyDown(e)
                 saveCurrentRange()
@@ -1528,9 +1529,19 @@ export function TipTapPlayground() {
           {/* Bottom Live Telemetry Status Bar */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between border-t border-rule bg-paper-2 px-4 py-2.5 text-xs text-muted-ink gap-2">
             <div className="flex items-center gap-3">
-              <span className="flex items-center gap-1.5 text-ok font-medium">
-                <span className="h-2 w-2 rounded-full bg-ok" />
-                TipTap Headless Core Active
+              <span
+                className={`flex items-center gap-1.5 font-medium ${
+                  activeEngine === "tiptap" ? "text-cool" : "text-bad"
+                }`}
+              >
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    activeEngine === "tiptap" ? "bg-cool" : "bg-bad"
+                  }`}
+                />
+                {activeEngine === "tiptap"
+                  ? "TipTap Headless Core Active"
+                  : "Legacy Quill (v1) Active"}
               </span>
               <span className="hidden sm:inline text-muted-ink">•</span>
               <span className="text-ink-2 text-[11px]">
@@ -1541,7 +1552,11 @@ export function TipTapPlayground() {
             <div className="console-measured text-[11px] text-muted-ink flex items-center gap-3">
               <span>Characters: {charCount}</span>
               <span>•</span>
-              <span className="text-ok font-medium">
+              <span
+                className={`font-medium ${
+                  activeEngine === "tiptap" ? "text-cool" : "text-bad"
+                }`}
+              >
                 Latency: {activeEngine === "tiptap" ? "<8ms" : "38ms"}
               </span>
             </div>

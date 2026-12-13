@@ -260,7 +260,7 @@ export function HairlineInfraStackFigure({
       onPointerLeave={handleContainerLeave}
       className={`${className} ${
         embedded
-          ? "console-well p-6 sm:p-7"
+          ? "console-well p-4 sm:p-6 lg:p-7"
           : "rounded-[10px] border border-rule bg-paper-2 p-4 sm:p-5"
       } flex flex-col justify-between space-y-3 select-none`}
     >
@@ -383,7 +383,7 @@ export function HairlineInfraStackFigure({
                     {tier.badge}
                   </span>
                 </div>
-                <p className="text-xs text-muted-ink mt-0.5 truncate">
+                <p className="text-xs text-muted-ink mt-0.5 line-clamp-2 sm:truncate">
                   {tier.detail}
                 </p>
               </div>
