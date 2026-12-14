@@ -5,6 +5,7 @@ import { PERSONAL_PROJECTS_DATA } from "@/data/portfolio-data"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { CaseStudyNav, type SectionItem } from "@/components/case-studies/case-study-nav"
 import { SearchyArchitectureFlow } from "@/components/projects/searchy-architecture-flow"
+import { SearchyDemoModalTrigger, SearchyDemoPlayer } from "@/components/projects/searchy-demo-player"
 import { SearchySpecExplorer } from "@/components/projects/searchy-spec-explorer"
 import { HairlineInfraStackFigure } from "@/components/visuals/HairlineInfraStackFigure"
 import {
@@ -18,6 +19,7 @@ import {
   Layers,
   Server,
   ShieldCheck,
+  Video,
   Workflow,
 } from "lucide-react"
 
@@ -29,14 +31,20 @@ const PROJECT_SECTIONS: SectionItem[] = [
     shortTitle: "Overview",
   },
   {
-    id: "architecture",
+    id: "walkthrough",
     number: "02",
+    title: "Platform Demo Video",
+    shortTitle: "Demo",
+  },
+  {
+    id: "architecture",
+    number: "03",
     title: "AWS & Full-Stack HLD",
     shortTitle: "HLD / Flow",
   },
   {
     id: "explorer",
-    number: "03",
+    number: "04",
     title: "Infra, AI & Live API",
     shortTitle: "Explorer",
   },
@@ -135,13 +143,19 @@ async function ProjectContent({
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <SearchyDemoModalTrigger
+              label="Watch Demo"
+              variant="primary"
+              className="h-8 px-3.5 text-xs"
+            />
+
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="console-btn-primary inline-flex h-8 px-3.5 text-xs items-center gap-1.5 whitespace-nowrap shrink-0"
+              className="console-btn-secondary inline-flex h-8 px-3.5 text-xs items-center gap-1.5 whitespace-nowrap shrink-0"
             >
-              <Globe className="h-3.5 w-3.5" />
+              <Globe className="h-3.5 w-3.5 text-cool" />
               <span>Live App</span>
               <ExternalLink className="h-3 w-3 opacity-70" />
             </a>
@@ -270,7 +284,32 @@ async function ProjectContent({
             <HairlineInfraStackFigure href="#architecture" className="w-full" />
           </section>
 
-          {/* SECTION 2: AWS & Full-Stack HLD */}
+          {/* SECTION 2: Platform Demo Video Walkthrough */}
+          <section id="walkthrough" className="scroll-mt-28 lg:scroll-mt-24 space-y-6">
+            <Card className="bg-paper-2 border-rule shadow-none rounded-[10px]">
+              <CardHeader className="p-4 sm:p-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
+                  <div>
+                    <CardTitle className="text-lg font-medium text-ink flex items-center gap-2">
+                      <Video className="h-4 w-4 text-cool shrink-0" />
+                      <span>Platform Walkthrough (Gated Auth Preview)</span>
+                    </CardTitle>
+                    <CardDescription className="text-xs text-muted-ink mt-1">
+                      Full tour behind authentication: TOTP 2FA login, S3 Drive/Trash &amp; Google Drive sync, AI XLSX/DOCX/PDF/Image generation, and Recharts usage analytics
+                    </CardDescription>
+                  </div>
+                  <span className="console-chip console-chip-amber console-measured w-fit shrink-0">
+                    4m 14s • No Login Required
+                  </span>
+                </div>
+              </CardHeader>
+              <CardContent className="px-4 pb-4 pt-0 sm:p-6 sm:pt-0">
+                <SearchyDemoPlayer />
+              </CardContent>
+            </Card>
+          </section>
+
+          {/* SECTION 3: AWS & Full-Stack HLD */}
           <section id="architecture" className="scroll-mt-28 lg:scroll-mt-24 space-y-6">
             <Card className="bg-paper-2 border-rule shadow-none rounded-[10px]">
               <CardHeader className="p-4 sm:p-6">
@@ -346,7 +385,7 @@ async function ProjectContent({
             </Card>
           </section>
 
-          {/* SECTION 3: Interactive Spec Explorer */}
+          {/* SECTION 4: Interactive Spec Explorer */}
           <section id="explorer" className="scroll-mt-28 lg:scroll-mt-24 space-y-6">
             <Card className="bg-paper-2 border-rule shadow-none rounded-[10px]">
               <CardHeader className="p-4 sm:p-6">
