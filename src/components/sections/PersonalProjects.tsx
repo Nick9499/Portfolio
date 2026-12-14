@@ -5,6 +5,7 @@ import { motion } from "framer-motion"
 import { PERSONAL_PROJECTS_DATA } from "@/data/portfolio-data"
 import { scrollReveal } from "@/lib/motion"
 import { HairlineInfraStackFigure } from "@/components/visuals/HairlineInfraStackFigure"
+import { SearchyDemoModalTrigger } from "@/components/projects/searchy-demo-player"
 import {
   ArrowUpRight,
   ChevronRight,
@@ -120,6 +121,12 @@ export function PersonalProjects() {
                       <span>Read Full-Stack Spec</span>
                       <ChevronRight className="h-3.5 w-3.5" />
                     </Link>
+
+                    <SearchyDemoModalTrigger
+                      label="Watch Demo"
+                      variant="secondary"
+                      className="h-9 px-3.5 text-xs"
+                    />
 
                     <a
                       href={project.liveUrl}
