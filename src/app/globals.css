@@ -248,6 +248,50 @@
     background: var(--console-accent-soft);
     color: var(--console-accent);
   }
+
+  .console-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgb(0 0 0 / 0.72);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+
+  .console-dialog-frame {
+    background-color: var(--console-paper);
+    border-style: solid;
+    border-color: var(--console-dialog-border);
+    border-top-width: 4px;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    box-shadow: var(--console-dialog-shadow);
+  }
+
+  @media (min-width: 640px) {
+    .console-dialog-frame {
+      border-width: 4px;
+      border-radius: 16px;
+    }
+  }
+
+  .console-rte-editor {
+    width: 100%;
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .console-rte-editor * {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

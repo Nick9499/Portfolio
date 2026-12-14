@@ -3,13 +3,14 @@
 import * as React from "react"
 import Link from "next/link"
 import { SectionLink } from "./SectionLink"
-import { PROFILE_DATA } from "@/data/portfolio-data"
 import { FileDown, Mail, Menu, X } from "lucide-react"
 import { ThemeToggle } from "@/components/theme/ThemeToggle"
 import { BrandLogo } from "@/components/brand/BrandLogo"
+import { useContactModal } from "@/components/contact/ContactModalProvider"
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
+  const { openContact } = useContactModal()
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-rule bg-paper transition-colors duration-200">
@@ -55,13 +56,14 @@ export function Navbar() {
 
         {/* Operator Action Controls */}
         <div className="flex items-center gap-2">
-          <a
-            href={`mailto:${PROFILE_DATA.email}`}
-            className="hidden lg:inline-flex items-center gap-1.5 text-xs font-medium text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-console-accent transition-colors px-1.5"
+          <button
+            type="button"
+            onClick={() => openContact()}
+            className="hidden lg:inline-flex items-center gap-1.5 text-xs font-medium text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-console-accent transition-colors px-1.5 cursor-pointer"
           >
             <Mail className="h-3.5 w-3.5 text-cool" />
             <span>Contact</span>
-          </a>
+          </button>
 
           <ThemeToggle />
 
@@ -128,13 +130,17 @@ export function Navbar() {
               <FileDown className="h-3.5 w-3.5" />
               <span>Download Resume</span>
             </a>
-            <a
-              href={`mailto:${PROFILE_DATA.email}`}
-              className="console-btn-secondary w-full h-10 px-3.5 text-xs inline-flex items-center justify-center gap-1.5"
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false)
+                openContact()
+              }}
+              className="console-btn-secondary w-full h-10 px-3.5 text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Mail className="h-3.5 w-3.5 text-cool" />
               <span>Contact</span>
-            </a>
+            </button>
           </div>
         </div>
       )}
