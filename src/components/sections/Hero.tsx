@@ -5,6 +5,7 @@ import { SectionLink } from "@/components/layout/SectionLink"
 import { PROFILE_DATA } from "@/data/portfolio-data"
 import { mountReveal } from "@/lib/motion"
 import { HairlineSystemFigure } from "@/components/visuals/HairlineSystemFigure"
+import { OpenContactButton } from "@/components/contact/ContactModalProvider"
 import { ChevronRight, FileDown, ShieldCheck } from "lucide-react"
 
 export function Hero() {
@@ -70,12 +71,9 @@ export function Hero() {
                 <span>Resume (PDF)</span>
               </a>
 
-              <a
-                href={`mailto:${PROFILE_DATA.email}`}
-                className="inline-flex items-center min-h-10 text-sm font-medium text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-console-accent transition-colors px-2"
-              >
+              <OpenContactButton className="inline-flex items-center min-h-10 text-sm font-medium text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-console-accent transition-colors px-2 cursor-pointer">
                 Email directly
-              </a>
+              </OpenContactButton>
             </motion.div>
           </div>
 

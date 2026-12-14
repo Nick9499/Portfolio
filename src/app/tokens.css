@@ -32,6 +32,8 @@
   --console-scrollbar: oklch(70% 0.006 250 / 0.45);
   --console-scrollbar-hover: oklch(50% 0.008 250 / 0.7);
   --console-shadow-soft: 0 2px 8px oklch(18% 0.008 250 / 0.06);
+  --console-dialog-border: hsl(240 20% 97.5%);
+  --console-dialog-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
 
   /* Cool = Instrument / Measurement / Telemetry */
   --console-cool: oklch(50% 0.14 250);
@@ -82,6 +84,8 @@
   --console-scrollbar: oklch(55% 0.01 250 / 0.45);
   --console-scrollbar-hover: oklch(71% 0.01 250 / 0.7);
   --console-shadow-soft: none;
+  --console-dialog-border: hsl(240 3.7% 17%);
+  --console-dialog-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.55);
 }
 
 ::selection {
@@ -108,6 +112,7 @@
   --color-ok-soft: var(--console-ok-soft);
   --color-bad: var(--console-bad);
   --color-bad-soft: var(--console-bad-soft);
+  --color-dialog-border: var(--console-dialog-border);
 
   --font-display: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: "Atkinson Hyperlegible Mono", ui-monospace, monospace;

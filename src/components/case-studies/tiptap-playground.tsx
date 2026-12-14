@@ -3,17 +3,13 @@
 import * as React from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import {
-  Bold,
-  Italic,
-  Strikethrough,
-  Code,
-  List,
-  ListOrdered,
   CheckSquare,
   Command,
   AtSign,
   AlertCircle,
   FileCode,
+  List,
+  ListOrdered,
   Search,
   Check,
   User,
@@ -26,6 +22,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import { RichTextCoreToolbar } from "@/components/ui/rich-text-toolbar"
 
 interface TeamMember {
   id: string
@@ -1059,126 +1056,35 @@ export function TipTapPlayground() {
 
         {/* Unified Rich Text Editor Container */}
         <div className="relative rounded-xl border border-rule bg-paper overflow-hidden transition-colors">
-          {/* Toolbar with shadcn Tooltips */}
+          {/* Toolbar with shared core controls & AST popovers */}
           <div className="flex flex-wrap items-center gap-1 border-b border-rule bg-paper-2 p-2 text-xs">
-            {/* Bold */}
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => formatText("bold")}
-                  className="p-1.5 rounded text-ink-2 hover:bg-paper-3 hover:text-ink transition-colors cursor-pointer"
-                  aria-label="Bold"
-                >
-                  <Bold className="w-4 h-4" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">Bold (Ctrl+B)</TooltipContent>
-            </Tooltip>
-
-            {/* Italic */}
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => formatText("italic")}
-                  className="p-1.5 rounded text-ink-2 hover:bg-paper-3 hover:text-ink transition-colors cursor-pointer"
-                  aria-label="Italic"
-                >
-                  <Italic className="w-4 h-4" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">Italic (Ctrl+I)</TooltipContent>
-            </Tooltip>
-
-            {/* Strikethrough */}
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => formatText("strikeThrough")}
-                  className="p-1.5 rounded text-ink-2 hover:bg-paper-3 hover:text-ink transition-colors cursor-pointer"
-                  aria-label="Strikethrough"
-                >
-                  <Strikethrough className="w-4 h-4" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">Strikethrough</TooltipContent>
-            </Tooltip>
-
-            {/* Inline Code */}
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => {
-                    const sel = window.getSelection()?.toString() || "code"
-                    insertHtmlAtCursor(
-                      `<code style="background: rgba(14, 165, 233, 0.1); color: #0284c7; padding: 0.1rem 0.35rem; border-radius: 0.25rem; font-family: monospace; font-size: 0.8em;">${sel}</code>&nbsp;`
-                    )
-                  }}
-                  className="p-1.5 rounded text-ink-2 hover:bg-paper-3 hover:text-ink transition-colors cursor-pointer"
-                  aria-label="Inline Code"
-                >
-                  <Code className="w-4 h-4" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">Inline Code (`code`)</TooltipContent>
-            </Tooltip>
-
-            <div className="h-4 w-px bg-rule mx-1.5" />
-
-            {/* Bullet List */}
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={handleInsertBulletList}
-                  className="p-1.5 rounded text-ink-2 hover:bg-paper-3 hover:text-ink transition-colors cursor-pointer"
-                  aria-label="Bullet List"
-                >
-                  <List className="w-4 h-4" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">Bullet List (•)</TooltipContent>
-            </Tooltip>
-
-            {/* Ordered List */}
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={handleInsertNumberedList}
-                  className="p-1.5 rounded text-ink-2 hover:bg-paper-3 hover:text-ink transition-colors cursor-pointer"
-                  aria-label="Numbered List"
-                >
-                  <ListOrdered className="w-4 h-4" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">Numbered List (1.)</TooltipContent>
-            </Tooltip>
-
-            {/* Checklist */}
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={handleInsertChecklist}
-                  className="p-1.5 rounded text-ink-2 hover:bg-paper-3 hover:text-ink transition-colors cursor-pointer"
-                  aria-label="Task Checklist"
-                >
-                  <CheckSquare className="w-4 h-4" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">Task Checklist ([ ])</TooltipContent>
-            </Tooltip>
+            <RichTextCoreToolbar
+              onFormat={formatText}
+              onInsertInlineCode={() => {
+                const sel = window.getSelection()?.toString() || "code"
+                insertHtmlAtCursor(
+                  `<code style="background: rgba(14, 165, 233, 0.1); color: #0284c7; padding: 0.1rem 0.35rem; border-radius: 0.25rem; font-family: monospace; font-size: 0.8em;">${sel}</code>&nbsp;`
+                )
+              }}
+              onInsertBulletList={handleInsertBulletList}
+              onInsertOrderedList={handleInsertNumberedList}
+            >
+              {/* Checklist */}
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button
+                    type="button"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={handleInsertChecklist}
+                    className="p-1.5 rounded text-ink-2 hover:bg-paper-3 hover:text-ink transition-colors cursor-pointer"
+                    aria-label="Task Checklist"
+                  >
+                    <CheckSquare className="w-4 h-4" />
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent side="bottom">Task Checklist ([ ])</TooltipContent>
+              </Tooltip>
+            </RichTextCoreToolbar>
 
             <div className="h-4 w-px bg-rule mx-1.5" />
 

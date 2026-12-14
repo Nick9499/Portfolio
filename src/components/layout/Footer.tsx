@@ -2,6 +2,7 @@ import { SectionLink } from "./SectionLink"
 import { PROFILE_DATA } from "@/data/portfolio-data"
 import { Mail, Phone, MapPin, Terminal } from "lucide-react"
 import { BrandLogo } from "@/components/brand/BrandLogo"
+import { OpenContactButton } from "@/components/contact/ContactModalProvider"
 
 export function Footer() {
   return (
@@ -83,13 +84,13 @@ export function Footer() {
             </h4>
             <ul className="space-y-2.5 console-measured text-xs">
               <li>
-                <a
-                  href={`mailto:${PROFILE_DATA.email}`}
-                  className="flex items-center gap-2 text-ink underline decoration-rule-2 underline-offset-4 hover:text-console-accent transition-colors"
+                <OpenContactButton
+                  ariaLabel={`Send email to ${PROFILE_DATA.email}`}
+                  className="flex items-center gap-2 text-left text-ink underline decoration-rule-2 underline-offset-4 hover:text-console-accent transition-colors cursor-pointer"
                 >
                   <Mail className="h-3.5 w-3.5 text-console-accent shrink-0" />
                   <span className="break-all sm:break-normal">{PROFILE_DATA.email}</span>
-                </a>
+                </OpenContactButton>
               </li>
               <li>
                 <a
