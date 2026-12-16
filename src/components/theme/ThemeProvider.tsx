@@ -13,12 +13,35 @@ interface ThemeContextType {
 }
 
 const STORAGE_KEY = "portfolio-theme"
+const THEME_EVENT = "portfolio-theme-change"
 
 const ThemeContext = React.createContext<ThemeContextType | undefined>(undefined)
 
 function resolveSystemTheme(): "dark" | "light" {
   if (typeof window === "undefined") return "dark"
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+}
+
+function getStoredTheme(): Theme {
+  if (typeof window === "undefined") return "dark"
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY)
+    if (stored === "dark" || stored === "light") {
+      return stored
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+  return "dark"
+}
+
+function subscribeTheme(onStoreChange: () => void) {
+  window.addEventListener("storage", onStoreChange)
+  window.addEventListener(THEME_EVENT, onStoreChange)
+  return () => {
+    window.removeEventListener("storage", onStoreChange)
+    window.removeEventListener(THEME_EVENT, onStoreChange)
+  }
 }
 
 function applyThemeClass(resolved: "dark" | "light") {
@@ -34,52 +57,33 @@ function applyThemeClass(resolved: "dark" | "light") {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = React.useState<Theme>("system")
-  const [resolvedTheme, setResolvedTheme] = React.useState<"dark" | "light">("dark")
-  const [hydrated, setHydrated] = React.useState(false)
+  const theme = React.useSyncExternalStore<Theme>(
+    subscribeTheme,
+    getStoredTheme,
+    () => "dark"
+  )
+  const hydrated = React.useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  )
 
-  // Step 1: Read stored user choice once on mount (never overwrite before reading)
-  React.useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY)
-      if (stored === "dark" || stored === "light" || stored === "system") {
-        setThemeState(stored)
-      } else {
-        setThemeState("system")
-      }
-    } catch {
-      setThemeState("system")
-    }
-    setHydrated(true)
-  }, [])
+  const resolvedTheme: "dark" | "light" =
+    theme === "system" ? resolveSystemTheme() : theme
 
-  // Step 2: Apply DOM class & listen for system changes when theme === "system"
   React.useEffect(() => {
     if (!hydrated) return
-
-    const update = () => {
-      const resolved = theme === "system" ? resolveSystemTheme() : theme
-      setResolvedTheme(resolved)
-      applyThemeClass(resolved)
-    }
-
-    update()
-
-    if (theme === "system") {
-      const media = window.matchMedia("(prefers-color-scheme: dark)")
-      media.addEventListener("change", update)
-      return () => media.removeEventListener("change", update)
-    }
-  }, [theme, hydrated])
+    applyThemeClass(resolvedTheme)
+  }, [resolvedTheme, hydrated])
 
   const setTheme = React.useCallback((newTheme: Theme) => {
-    setThemeState(newTheme)
     try {
       if (newTheme === "system") {
         localStorage.removeItem(STORAGE_KEY)
       } else {
         localStorage.setItem(STORAGE_KEY, newTheme)
       }
+      window.dispatchEvent(new Event(THEME_EVENT))
     } catch {
       // Ignore storage write errors
     }

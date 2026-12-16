@@ -1,12 +1,11 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { SectionLink } from "@/components/layout/SectionLink"
 import { PROFILE_DATA } from "@/data/portfolio-data"
 import { mountReveal } from "@/lib/motion"
 import { HairlineSystemFigure } from "@/components/visuals/HairlineSystemFigure"
 import { OpenContactButton } from "@/components/contact/ContactModalProvider"
-import { ChevronRight, FileDown, ShieldCheck } from "lucide-react"
+import { FileDown, Mail, ShieldCheck } from "lucide-react"
 
 export function Hero() {
   return (
@@ -52,14 +51,10 @@ export function Hero() {
               {...mountReveal(0.18)}
               className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1"
             >
-              <SectionLink
-                sectionId="case-studies"
-                href="#case-studies"
-                className="console-btn-primary inline-flex h-11 sm:h-10 px-4 text-sm items-center gap-2 whitespace-nowrap"
-              >
-                <span>Explore Case Studies</span>
-                <ChevronRight className="h-4 w-4" />
-              </SectionLink>
+              <OpenContactButton className="console-btn-primary inline-flex h-11 sm:h-10 px-4 text-sm items-center gap-2 whitespace-nowrap cursor-pointer">
+                <Mail className="h-4 w-4" />
+                <span>Email directly</span>
+              </OpenContactButton>
 
               <a
                 href="/Subhajit_Sarkar_Resume.pdf"
@@ -70,10 +65,6 @@ export function Hero() {
                 <FileDown className="h-4 w-4 text-cool" />
                 <span>Resume (PDF)</span>
               </a>
-
-              <OpenContactButton className="inline-flex items-center min-h-10 text-sm font-medium text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-console-accent transition-colors px-2 cursor-pointer">
-                Email directly
-              </OpenContactButton>
             </motion.div>
           </div>
 

@@ -337,19 +337,6 @@ export function ContactComposeDialog({
                 />
               </label>
 
-              {/* Reused RTE Formatting Bar */}
-              <div className="flex flex-wrap items-center gap-1 border-b border-rule bg-paper-2 px-3 py-1.5 text-xs shrink-0">
-                <RichTextCoreToolbar
-                  onFormat={formatText}
-                  onInsertInlineCode={insertInlineCode}
-                  onInsertBulletList={insertBulletList}
-                  onInsertOrderedList={insertOrderedList}
-                />
-                <span className="ml-auto console-measured text-[10px] text-muted-ink hidden sm:inline">
-                  Ctrl/Cmd+Enter to send
-                </span>
-              </div>
-
               {/* Gmail Compose Body */}
               <div className="relative flex-1 min-h-0 min-w-0 overflow-y-auto overflow-x-hidden hover-scrollbar">
                 {isEmpty && (
@@ -401,6 +388,19 @@ export function ContactComposeDialog({
                   <span>{errorMessage}</span>
                 </div>
               )}
+
+              {/* Reused RTE Formatting Bar */}
+              <div className="flex flex-wrap items-center gap-1 border-t border-rule bg-paper-2 px-3 py-1.5 text-xs shrink-0">
+                <RichTextCoreToolbar
+                  onFormat={formatText}
+                  onInsertInlineCode={insertInlineCode}
+                  onInsertBulletList={insertBulletList}
+                  onInsertOrderedList={insertOrderedList}
+                />
+                <span className="ml-auto console-measured text-[10px] text-muted-ink hidden sm:inline">
+                  Ctrl/Cmd+Enter to send
+                </span>
+              </div>
 
               {/* Bottom Send Bar */}
               <div className="flex items-center justify-between gap-3 border-t border-rule bg-paper-2 px-4 py-3 shrink-0">

@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
 }
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('portfolio-theme');var r=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var d=document.documentElement;d.classList.remove('light','dark');d.classList.add(r);d.setAttribute('data-theme',r);}catch(e){}})();`
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('portfolio-theme');var r=(t==='light'||t==='dark')?t:'dark';var d=document.documentElement;d.classList.remove('light','dark');d.classList.add(r);d.setAttribute('data-theme',r);}catch(e){var d=document.documentElement;d.classList.remove('light');d.classList.add('dark');d.setAttribute('data-theme','dark');}})();`
 
 export default function RootLayout({
   children,
@@ -42,7 +42,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className="scroll-smooth antialiased"
+      className="dark scroll-smooth antialiased"
     >
       <head>
         <link

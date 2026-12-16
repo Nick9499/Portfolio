@@ -5,7 +5,7 @@ import { motion } from "framer-motion"
 import { PERSONAL_PROJECTS_DATA } from "@/data/portfolio-data"
 import { scrollReveal } from "@/lib/motion"
 import { HairlineInfraStackFigure } from "@/components/visuals/HairlineInfraStackFigure"
-import { SearchyDemoModalTrigger } from "@/components/projects/searchy-demo-player"
+import { SearchyDemoPlayer } from "@/components/projects/searchy-demo-player"
 import {
   ArrowUpRight,
   ChevronRight,
@@ -65,9 +65,11 @@ export function PersonalProjects() {
                       </p>
                     </div>
 
-                    <p className="text-sm text-ink-2 leading-relaxed">
-                      {project.description}
-                    </p>
+                    {project.slug !== "searchy" && (
+                      <p className="text-sm text-ink-2 leading-relaxed">
+                        {project.description}
+                      </p>
+                    )}
 
                     {/* Stack Rows */}
                     <div className="space-y-3 sm:space-y-2.5 pt-1">
@@ -122,12 +124,6 @@ export function PersonalProjects() {
                       <ChevronRight className="h-3.5 w-3.5" />
                     </Link>
 
-                    <SearchyDemoModalTrigger
-                      label="Watch Demo"
-                      variant="secondary"
-                      className="h-9 px-3.5 text-xs"
-                    />
-
                     <a
                       href={project.liveUrl}
                       target="_blank"
@@ -169,6 +165,13 @@ export function PersonalProjects() {
                   embedded
                   className="lg:col-span-5"
                 />
+
+                {/* Full-width Inline Demo Walkthrough */}
+                {project.slug === "searchy" && (
+                  <div className="console-panel-cell lg:col-span-12 p-4 sm:p-6 lg:p-8">
+                    <SearchyDemoPlayer autoPlayOnView />
+                  </div>
+                )}
               </div>
             </motion.div>
           ))}

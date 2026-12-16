@@ -260,9 +260,9 @@ export function HairlineInfraStackFigure({
       onPointerLeave={handleContainerLeave}
       className={`${className} ${
         embedded
-          ? "console-well p-4 sm:p-6 lg:p-7"
-          : "rounded-[10px] border border-rule bg-paper-2 p-4 sm:p-5"
-      } flex flex-col justify-between space-y-3 select-none`}
+          ? "console-well p-4 sm:p-6 lg:p-7 space-y-4"
+          : "rounded-[10px] border border-rule bg-paper-2 p-4 sm:p-5 justify-between space-y-3"
+      } flex flex-col select-none`}
     >
       <div className="flex items-center justify-between border-b border-rule pb-2.5 text-xs">
         <span className="font-medium text-ink">
@@ -274,7 +274,11 @@ export function HairlineInfraStackFigure({
       </div>
 
       {/* Isometric 4-Tier Hairline Stack */}
-      <div className="h-[175px] w-full flex items-center justify-center rounded-[8px] border border-rule bg-paper overflow-hidden">
+      <div
+        className={`${
+          embedded ? "h-[175px] lg:flex-1 lg:min-h-[175px]" : "h-[175px]"
+        } w-full flex items-center justify-center rounded-[8px] border border-rule bg-paper overflow-hidden`}
+      >
         <svg
           ref={svgRef}
           viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}

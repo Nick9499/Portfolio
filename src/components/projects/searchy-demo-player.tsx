@@ -57,11 +57,46 @@ export const SEARCHY_DEMO_CHAPTERS: DemoChapter[] = [
 ]
 
 /** Embedded video walkthrough player with clickable timestamp chapters for the Searchy demo. */
-export function SearchyDemoPlayer({ autoPlay = false }: { autoPlay?: boolean }) {
+export function SearchyDemoPlayer({
+  autoPlay = false,
+  autoPlayOnView = false,
+}: {
+  autoPlay?: boolean
+  autoPlayOnView?: boolean
+}) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const pendingSwitchRef = useRef<{ time: number; resume: boolean } | null>(null)
+  const userPausedRef = useRef(false)
+  const autoPausedRef = useRef(false)
   const [activeChapterIdx, setActiveChapterIdx] = useState(0)
   const [quality, setQuality] = useState<VideoQuality>("1080p")
+
+  useEffect(() => {
+    if (!autoPlayOnView) return
+    const video = videoRef.current
+    if (!video || typeof IntersectionObserver === "undefined") return
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0]
+        if (!entry) return
+        if (entry.isIntersecting) {
+          if (!userPausedRef.current && video.paused) {
+            video.muted = true
+            void video.play().catch(() => {})
+          }
+        } else if (!video.paused) {
+          autoPausedRef.current = true
+          video.pause()
+        }
+      },
+      { threshold: 0.35 }
+    )
+
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [autoPlayOnView])
 
   const handleTimeUpdate = () => {
     const current = videoRef.current?.currentTime ?? 0
@@ -114,8 +149,21 @@ export function SearchyDemoPlayer({ autoPlay = false }: { autoPlay?: boolean }) 
           poster="/demos/searchy-poster.webp"
           controls
           autoPlay={autoPlay}
+          muted={autoPlay || autoPlayOnView}
           playsInline
           preload="metadata"
+          onPlay={() => {
+            userPausedRef.current = false
+          }}
+          onPause={() => {
+            if (autoPausedRef.current) {
+              autoPausedRef.current = false
+              return
+            }
+            if (!videoRef.current?.ended) {
+              userPausedRef.current = true
+            }
+          }}
           onTimeUpdate={handleTimeUpdate}
           onLoadedMetadata={handleLoadedMetadata}
           className="w-full h-auto block"
